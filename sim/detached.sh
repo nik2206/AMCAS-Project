@@ -16,6 +16,9 @@ unit=$1; log=$2; shift 2
 root=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$(dirname "$root/$log")"
 cmd=$(printf '%q ' "$@")
-systemd-run --user --unit="$unit" --collect --working-directory="$root" \
+# Optional memory cap (e.g. MEMMAX=60G): the kernel kills only this unit if it goes over.
+props=()
+[ -n "${MEMMAX:-}" ] && props+=(-p "MemoryMax=$MEMMAX" -p MemorySwapMax=0)
+systemd-run --user --unit="$unit" --collect --working-directory="$root" "${props[@]}" \
   bash -c "source \$HOME/ramulator2/ramulator2-venv/bin/activate && { $cmd; echo \"$unit DONE rc=\$? \$(date)\"; } >> $(printf '%q' "$root/$log") 2>&1"
 echo "started $unit; log: $root/$log"

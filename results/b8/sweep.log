@@ -1,0 +1,372 @@
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a1_c4K_s30_r32.trace: {'requests': 1000000, 'unique_lines': 888896, 'span_bytes': 268353536, 'avg_run_lines': 64.00819304871024}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a0_seq_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 64000000, 'avg_run_lines': 1000000.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a0_seq_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 64000000, 'avg_run_lines': 1000000.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a0_rand_s32_r32.trace: {'requests': 1000000, 'unique_lines': 889820, 'span_bytes': 268434944, 'avg_run_lines': 1.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a0_seq_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268435456, 'avg_run_lines': 500000.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a1_c4K_s32_r32.trace: {'requests': 1000000, 'unique_lines': 892416, 'span_bytes': 268406784, 'avg_run_lines': 64.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b8_scattered_whole_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304384, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a0_rand_s31_r32.trace: {'requests': 1000000, 'unique_lines': 889819, 'span_bytes': 268435200, 'avg_run_lines': 1.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a1_c256_s31_r32.trace: {'requests': 1000000, 'unique_lines': 889496, 'span_bytes': 268433920, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a0_rand_s30_r32.trace: {'requests': 1000000, 'unique_lines': 889217, 'span_bytes': 268434752, 'avg_run_lines': 1.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a1_c256_s32_r32.trace: {'requests': 1000000, 'unique_lines': 889776, 'span_bytes': 268434944, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a1_c256_s30_r32.trace: {'requests': 1000000, 'unique_lines': 888764, 'span_bytes': 268430336, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a1_c4K_s31_r32.trace: {'requests': 1000000, 'unique_lines': 887296, 'span_bytes': 268406784, 'avg_run_lines': 64.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b8_scattered_whole_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268353536, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b8_scattered_whole_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268369920, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b32_scattered_whole_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304384, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b16_scattered_per_head_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238592, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b32_scattered_whole_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238848, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b16_scattered_whole_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238848, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b16_scattered_per_head_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268205568, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b32_scattered_whole_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268042240, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b16_scattered_whole_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268206080, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b32_scattered_per_head_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B4_whole_s30_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 268042240, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b16_scattered_whole_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268206080, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b32_scattered_per_head_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268303872, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b16_scattered_per_head_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268336640, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a2_b32_scattered_per_head_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238592, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B4_whole_s31_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 268075008, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B4_whole_s32_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 267976704, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_whole_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268206080, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_whole_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268337152, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_whole_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238848, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67076096, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_i256_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67076096, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_i256_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_per_head_i256_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238592, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_per_head_i256_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268336896, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_per_head_i256_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268205824, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_per_head_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_i256_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_per_head_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108608, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_per_head_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t1_uniform_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 132663296, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t16_uniform_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t1_uniform_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 99108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t16_uniform_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t1_uniform_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266881024, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t16_uniform_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t4_zipf_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 200179712, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t4_zipf_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242443264, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t4_zipf_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 263602176, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B1_ctx1K_s30_r32.trace: {'requests': 1000000, 'unique_lines': 358400, 'span_bytes': 160432128, 'avg_run_lines': 17.029972752043598}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t16_uniform_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265363456, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B1_ctx1K_s32_r32.trace: {'requests': 1000000, 'unique_lines': 377408, 'span_bytes': 160432128, 'avg_run_lines': 17.029972752043598}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t16_uniform_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265363456, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B1_ctx1K_s31_r32.trace: {'requests': 1000000, 'unique_lines': 334400, 'span_bytes': 160432128, 'avg_run_lines': 17.029972752043598}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_s32_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_s31_r32.trace: {'requests': 1000000, 'unique_lines': 470032, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B64_ctx1K_s30_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t16_uniform_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 261231616, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B64_ctx1K_s31_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B64_ctx1K_s32_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_s30_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_overlap_B16_ctx1K_s30_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_overlap_B16_ctx1K_s31_r32.trace: {'requests': 1000000, 'unique_lines': 470720, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_overlap_B16_ctx1K_s32_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx8K_s30_r32.trace: {'requests': 1000000, 'unique_lines': 897024, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_i256_s30_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_i256_s32_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_i256_s31_r32.trace: {'requests': 1000000, 'unique_lines': 470024, 'span_bytes': 160432128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B4_whole_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 267976704, 'avg_run_lines': 16.036177616703284}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B4_whole_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 268075008, 'avg_run_lines': 16.02332996843404}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx8K_s31_r32.trace: {'requests': 1000000, 'unique_lines': 884736, 'span_bytes': 160038912, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B4_whole_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 268042240, 'avg_run_lines': 16.030265140585424}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx8K_s32_r32.trace: {'requests': 1000000, 'unique_lines': 903168, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_whole_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268337152, 'avg_run_lines': 16.001024065540193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_whole_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268206080, 'avg_run_lines': 16.00153614747016}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_whole_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238848, 'avg_run_lines': 16.000512016384523}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.000256004096066}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_i256_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_i256_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67076096, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_per_head_i256_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238592, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_i256_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.000016000064}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_whole_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67076096, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_per_head_i256_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268205824, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_per_head_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108608, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_per_head_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t1_uniform_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 99376128, 'avg_run_lines': 16.1350178291947}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B64_per_head_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a3_B16_per_head_i256_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268336896, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t1_uniform_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266893312, 'avg_run_lines': 16.00640256102441}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t1_uniform_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 133169152, 'avg_run_lines': 16.25725479995448}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t16_uniform_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242993152, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t4_zipf_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 200224768, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B1_ctx1K_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 377408, 'span_bytes': 160432128, 'avg_run_lines': 17.03780689349667}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t4_zipf_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 263634944, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t16_uniform_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242800640, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B1_ctx1K_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 334400, 'span_bytes': 160432128, 'avg_run_lines': 17.03490451936017}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B1_ctx1K_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 358400, 'span_bytes': 160432128, 'avg_run_lines': 17.03954879274797}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e8k2_t16_uniform_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242809856, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t16_uniform_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265352192, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t16_uniform_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265356288, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t4_zipf_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242442240, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a4_e64k8_t16_uniform_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 261208064, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 470016, 'span_bytes': 160432128, 'avg_run_lines': 16.000256004096066}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.000768036865768}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.000768036865768}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_overlap_B16_ctx1K_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B64_ctx1K_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B64_ctx1K_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B64_ctx1K_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_overlap_B16_ctx1K_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_overlap_B16_ctx1K_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 470704, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx8K_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 897024, 'span_bytes': 160432128, 'avg_run_lines': 16.004865479105646}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_i256_dr02_s30_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 4.000256016385048}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_i256_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 470020, 'span_bytes': 160432128, 'avg_run_lines': 4.000176007744341}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx8K_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 903168, 'span_bytes': 160432128, 'avg_run_lines': 16.002560409665545}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx1K_i256_dr02_s32_r32.trace: {'requests': 1000000, 'unique_lines': 475136, 'span_bytes': 160432128, 'avg_run_lines': 4.0002080108165625}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b8/a5_serial_B16_ctx8K_dr02_s31_r32.trace: {'requests': 1000000, 'unique_lines': 884736, 'span_bytes': 160038912, 'avg_run_lines': 16.000512016384523}
+[b8] remapping 246 traces for candidate mappers
+[b8] 246 runs to do, 0 already done, 14 parallel
+  [1/246] a0_seq s30 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34399
+  [2/246] a0_seq s32 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34397
+  [3/246] a0_seq s31 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34364
+  [4/246] a0_seq s31 KVX128      Adaptive   hit=0.932 conf=0.008 bw=534482
+  [5/246] a0_seq s30 KVX128      Adaptive   hit=0.932 conf=0.008 bw=536786
+  [6/246] a0_seq s32 KVX128      Adaptive   hit=0.932 conf=0.008 bw=539477
+  [7/246] a1_c256 s30 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26421
+  [8/246] a0_rand s32 KVX128      Adaptive   hit=0.471 conf=0.474 bw=15919
+  [9/246] a0_rand s30 KVX128      Adaptive   hit=0.471 conf=0.474 bw=15926
+  [10/246] a1_c256 s31 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26295
+  [11/246] a0_rand s31 KVX128      Adaptive   hit=0.471 conf=0.474 bw=15919
+  [12/246] a1_c256 s30 KVX128      Adaptive   hit=0.004 conf=0.959 bw=181992
+  [13/246] a0_rand s32 KVX128      Adaptive   hit=0.004 conf=0.954 bw=168834
+  [14/246] a1_c4K s30 KVX128      Adaptive   hit=0.851 conf=0.015 bw=32576
+  [15/246] a0_rand s31 KVX128      Adaptive   hit=0.004 conf=0.954 bw=168131
+  [16/246] a1_c4K s30 KVX128      Adaptive   hit=0.739 conf=0.010 bw=424562
+  [17/246] a1_c256 s32 KVX128      Adaptive   hit=0.740 conf=0.010 bw=26429
+  [18/246] a1_c4K s32 KVX128      Adaptive   hit=0.851 conf=0.016 bw=32281
+  [19/246] a0_rand s30 KVX128      Adaptive   hit=0.004 conf=0.954 bw=168481
+  [20/246] a1_c4K s31 KVX128      Adaptive   hit=0.851 conf=0.016 bw=32436
+  [21/246] a2_b8_scattered_whole s30 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34188
+  [22/246] a1_c256 s31 KVX128      Adaptive   hit=0.004 conf=0.959 bw=182794
+  [23/246] a2_b8_scattered_whole s31 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34289
+  [24/246] a1_c256 s32 KVX128      Adaptive   hit=0.004 conf=0.959 bw=182196
+  [25/246] a2_b8_scattered_whole s32 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34277
+  [26/246] a2_b16_scattered_whole s30 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34242
+  [27/246] a1_c4K s32 KVX128      Adaptive   hit=0.739 conf=0.010 bw=422247
+  [28/246] a2_b16_scattered_whole s31 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34238
+  [29/246] a2_b16_scattered_whole s30 KVX128      Adaptive   hit=0.746 conf=0.004 bw=470966
+  [30/246] a2_b8_scattered_whole s30 KVX128      Adaptive   hit=0.731 conf=0.019 bw=359578
+  [31/246] a2_b16_scattered_whole s32 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34293
+  [32/246] a2_b8_scattered_whole s31 KVX128      Adaptive   hit=0.731 conf=0.019 bw=356631
+  [33/246] a1_c4K s31 KVX128      Adaptive   hit=0.739 conf=0.010 bw=428425
+  [34/246] a2_b16_scattered_whole s31 KVX128      Adaptive   hit=0.745 conf=0.005 bw=462455
+  [35/246] a2_b16_scattered_whole s32 KVX128      Adaptive   hit=0.744 conf=0.005 bw=457950
+  [36/246] a2_b32_scattered_whole s31 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34274
+  [37/246] a2_b8_scattered_whole s32 KVX128      Adaptive   hit=0.730 conf=0.019 bw=355135
+  [38/246] a2_b32_scattered_whole s30 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34318
+  [39/246] a2_b32_scattered_whole s31 KVX128      Adaptive   hit=0.851 conf=0.017 bw=482973
+  [40/246] a2_b32_scattered_whole s32 KVX128      Adaptive   hit=0.934 conf=0.008 bw=34383
+  [41/246] a2_b32_scattered_whole s30 KVX128      Adaptive   hit=0.850 conf=0.017 bw=481748
+  [42/246] a2_b16_scattered_per_head s30 KVX128      Adaptive   hit=0.868 conf=0.006 bw=35343
+  [43/246] a2_b16_scattered_per_head s31 KVX128      Adaptive   hit=0.868 conf=0.006 bw=35008
+  [44/246] a2_b32_scattered_whole s32 KVX128      Adaptive   hit=0.853 conf=0.016 bw=487998
+  [45/246] a2_b16_scattered_per_head s32 KVX128      Adaptive   hit=0.866 conf=0.007 bw=34439
+  [46/246] a2_b32_scattered_per_head s31 KVX128      Adaptive   hit=0.870 conf=0.004 bw=36952
+  [47/246] a2_b32_scattered_per_head s30 KVX128      Adaptive   hit=0.869 conf=0.005 bw=36645
+  [48/246] a3_B4_whole s30 KVX128      Adaptive   hit=0.807 conf=0.068 bw=24379
+  [49/246] a3_B4_whole s30 KVX128      Adaptive   hit=0.737 conf=0.013 bw=449292
+  [50/246] a2_b32_scattered_per_head s32 KVX128      Adaptive   hit=0.870 conf=0.004 bw=36944
+  [51/246] a3_B4_whole s31 KVX128      Adaptive   hit=0.785 conf=0.047 bw=25904
+  [52/246] a2_b32_scattered_per_head s30 KVX128      Adaptive   hit=0.462 conf=0.471 bw=138320
+  [53/246] a3_B4_whole s31 KVX128      Adaptive   hit=0.738 conf=0.012 bw=448545
+  [54/246] a3_B4_whole s32 KVX128      Adaptive   hit=0.739 conf=0.010 bw=457638
+  [55/246] a2_b32_scattered_per_head s31 KVX128      Adaptive   hit=0.461 conf=0.470 bw=135893
+  [56/246] a3_B4_whole s32 KVX128      Adaptive   hit=0.824 conf=0.069 bw=25513
+  [57/246] a2_b16_scattered_per_head s30 KVX128      Adaptive   hit=0.001 conf=0.955 bw=91103
+  [58/246] a2_b16_scattered_per_head s31 KVX128      Adaptive   hit=0.001 conf=0.955 bw=91257
+  [59/246] a2_b16_scattered_per_head s32 KVX128      Adaptive   hit=0.009 conf=0.946 bw=89641
+  [60/246] a2_b32_scattered_per_head s32 KVX128      Adaptive   hit=0.464 conf=0.471 bw=138559
+  [61/246] a3_B16_whole s30 KVX128      Adaptive   hit=0.712 conf=0.057 bw=435048
+  [62/246] a3_B16_whole s32 KVX128      Adaptive   hit=0.742 conf=0.014 bw=27887
+  [63/246] a3_B16_whole s30 KVX128      Adaptive   hit=0.742 conf=0.010 bw=28045
+  [64/246] a3_B16_whole s31 KVX128      Adaptive   hit=0.716 conf=0.052 bw=438766
+  [65/246] a3_B64_whole s30 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28162
+  [66/246] a3_B16_whole s32 KVX128      Adaptive   hit=0.716 conf=0.051 bw=433898
+  [67/246] a3_B64_whole s31 KVX128      Adaptive   hit=0.742 conf=0.007 bw=28141
+  [68/246] a3_B16_whole s31 KVX128      Adaptive   hit=0.745 conf=0.017 bw=28441
+  [69/246] a3_B64_whole s32 KVX128      Adaptive   hit=0.742 conf=0.007 bw=27950
+  [70/246] a3_B64_whole s30 KVX128      Adaptive   hit=0.586 conf=0.281 bw=334341
+  [71/246] a3_B64_whole s31 KVX128      Adaptive   hit=0.594 conf=0.266 bw=341709
+  [72/246] a3_B64_whole_i256 s30 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26262
+  [73/246] a3_B64_whole_i256 s31 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26391
+  [74/246] a3_B64_whole s32 KVX128      Adaptive   hit=0.592 conf=0.269 bw=339712
+  [75/246] a3_B16_per_head_i256 s30 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26628
+  [76/246] a3_B64_whole_i256 s30 KVX128      Adaptive   hit=0.407 conf=0.479 bw=254810
+  [77/246] a3_B64_whole_i256 s32 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26390
+  [78/246] a3_B64_whole_i256 s31 KVX128      Adaptive   hit=0.437 conf=0.440 bw=266321
+  [79/246] a3_B16_per_head_i256 s32 KVX128      Adaptive   hit=0.740 conf=0.010 bw=26797
+  [80/246] a3_B16_per_head_i256 s31 KVX128      Adaptive   hit=0.740 conf=0.010 bw=26956
+  [81/246] a3_B64_per_head s31 KVX128      Adaptive   hit=0.744 conf=0.005 bw=29538
+  [82/246] a3_B64_whole_i256 s32 KVX128      Adaptive   hit=0.430 conf=0.447 bw=264813
+  [83/246] a3_B64_per_head s30 KVX128      Adaptive   hit=0.744 conf=0.006 bw=29188
+  [84/246] a3_B64_per_head s32 KVX128      Adaptive   hit=0.744 conf=0.005 bw=29533
+  [85/246] a3_B16_per_head_i256 s30 KVX128      Adaptive   hit=0.021 conf=0.940 bw=99283
+  [86/246] a4_e8k2_t1_uniform s32 KVX128      Adaptive   hit=0.932 conf=0.006 bw=37455
+  [87/246] a4_e8k2_t1_uniform s31 KVX128      Adaptive   hit=0.932 conf=0.006 bw=37643
+  [88/246] a4_e8k2_t1_uniform s30 KVX128      Adaptive   hit=0.734 conf=0.021 bw=21513
+  [89/246] a4_e8k2_t1_uniform s30 KVX128      Adaptive   hit=0.741 conf=0.042 bw=350537
+  [90/246] a4_e8k2_t16_uniform s30 KVX128      Adaptive   hit=0.745 conf=0.005 bw=28266
+  [91/246] a3_B16_per_head_i256 s32 KVX128      Adaptive   hit=0.022 conf=0.939 bw=99331
+  [92/246] a3_B16_per_head_i256 s31 KVX128      Adaptive   hit=0.031 conf=0.931 bw=100676
+  [93/246] a3_B64_per_head s30 KVX128      Adaptive   hit=0.017 conf=0.948 bw=98060
+  [94/246] a3_B64_per_head s31 KVX128      Adaptive   hit=0.020 conf=0.946 bw=98373
+  [95/246] a4_e8k2_t1_uniform s31 KVX128      Adaptive   hit=0.741 conf=0.023 bw=390372
+  [96/246] a4_e8k2_t1_uniform s32 KVX128      Adaptive   hit=0.743 conf=0.021 bw=405184
+  [97/246] a4_e8k2_t16_uniform s30 KVX128      Adaptive   hit=0.729 conf=0.021 bw=373217
+  [98/246] a4_e8k2_t16_uniform s31 KVX128      Adaptive   hit=0.745 conf=0.005 bw=28266
+  [99/246] a3_B64_per_head s32 KVX128      Adaptive   hit=0.016 conf=0.950 bw=98341
+  [100/246] a4_e64k8_t4_zipf s30 KVX128      Adaptive   hit=0.740 conf=0.010 bw=27112
+  [101/246] a4_e8k2_t16_uniform s32 KVX128      Adaptive   hit=0.745 conf=0.005 bw=28266
+  [102/246] a4_e64k8_t4_zipf s30 KVX128      Adaptive   hit=0.737 conf=0.012 bw=504894
+  [103/246] a4_e8k2_t16_uniform s31 KVX128      Adaptive   hit=0.729 conf=0.021 bw=373217
+  [104/246] a4_e8k2_t16_uniform s32 KVX128      Adaptive   hit=0.729 conf=0.021 bw=373217
+  [105/246] a4_e64k8_t4_zipf s31 KVX128      Adaptive   hit=0.745 conf=0.005 bw=29874
+  [106/246] a4_e64k8_t4_zipf s32 KVX128      Adaptive   hit=0.743 conf=0.006 bw=29086
+  [107/246] a4_e64k8_t4_zipf s32 KVX128      Adaptive   hit=0.733 conf=0.015 bw=486847
+  [108/246] a4_e64k8_t16_uniform s30 KVX128      Adaptive   hit=0.738 conf=0.011 bw=483568
+  [109/246] a4_e64k8_t4_zipf s31 KVX128      Adaptive   hit=0.736 conf=0.013 bw=517166
+  [110/246] a4_e64k8_t16_uniform s31 KVX128      Adaptive   hit=0.738 conf=0.010 bw=479807
+  [111/246] a4_e64k8_t16_uniform s30 KVX128      Adaptive   hit=0.733 conf=0.016 bw=25053
+  [112/246] a4_e64k8_t16_uniform s32 KVX128      Adaptive   hit=0.738 conf=0.010 bw=479166
+  [113/246] a4_e64k8_t16_uniform s32 KVX128      Adaptive   hit=0.733 conf=0.016 bw=24755
+  [114/246] a4_e64k8_t16_uniform s31 KVX128      Adaptive   hit=0.733 conf=0.017 bw=24763
+  [115/246] a5_serial_B1_ctx1K s31 KVX128      Adaptive   hit=0.764 conf=0.032 bw=28479
+  [116/246] a5_serial_B1_ctx1K s30 KVX128      Adaptive   hit=0.766 conf=0.038 bw=27801
+  [117/246] a5_serial_B1_ctx1K s32 KVX128      Adaptive   hit=0.763 conf=0.035 bw=27477
+  [118/246] a5_serial_B16_ctx1K s30 KVX128      Adaptive   hit=0.745 conf=0.005 bw=30970
+  [119/246] a5_serial_B1_ctx1K s31 KVX128      Adaptive   hit=0.783 conf=0.049 bw=437174
+  [120/246] a5_serial_B1_ctx1K s30 KVX128      Adaptive   hit=0.782 conf=0.046 bw=451800
+  [121/246] a5_serial_B16_ctx1K s31 KVX128      Adaptive   hit=0.746 conf=0.018 bw=29543
+  [122/246] a5_serial_B1_ctx1K s32 KVX128      Adaptive   hit=0.782 conf=0.048 bw=428087
+  [123/246] a5_serial_B16_ctx1K s32 KVX128      Adaptive   hit=0.745 conf=0.005 bw=30869
+  [124/246] a5_serial_B16_ctx1K s30 KVX128      Adaptive   hit=0.610 conf=0.257 bw=318198
+  [125/246] a5_serial_B64_ctx1K s30 KVX128      Adaptive   hit=0.744 conf=0.006 bw=29518
+  [126/246] a5_serial_B64_ctx1K s32 KVX128      Adaptive   hit=0.744 conf=0.006 bw=29429
+  [127/246] a5_serial_B16_ctx1K s32 KVX128      Adaptive   hit=0.610 conf=0.260 bw=310106
+  [128/246] a5_serial_B64_ctx1K s31 KVX128      Adaptive   hit=0.744 conf=0.006 bw=29372
+  [129/246] a5_serial_B64_ctx1K s30 KVX128      Adaptive   hit=0.569 conf=0.322 bw=304503
+  [130/246] a5_serial_B64_ctx1K s31 KVX128      Adaptive   hit=0.579 conf=0.308 bw=305548
+  [131/246] a5_overlap_B16_ctx1K s30 KVX128      Adaptive   hit=0.745 conf=0.005 bw=30813
+  [132/246] a5_overlap_B16_ctx1K s31 KVX128      Adaptive   hit=0.745 conf=0.004 bw=30897
+  [133/246] a5_serial_B64_ctx1K s32 KVX128      Adaptive   hit=0.569 conf=0.321 bw=296562
+  [134/246] a5_serial_B16_ctx1K s31 KVX128      Adaptive   hit=0.605 conf=0.273 bw=302289
+  [135/246] a5_overlap_B16_ctx1K s32 KVX128      Adaptive   hit=0.745 conf=0.004 bw=31091
+  [136/246] a5_serial_B16_ctx8K s30 KVX128      Adaptive   hit=0.745 conf=0.012 bw=29263
+  [137/246] a5_serial_B16_ctx8K s31 KVX128      Adaptive   hit=0.745 conf=0.023 bw=28531
+  [138/246] a5_overlap_B16_ctx1K s30 KVX128      Adaptive   hit=0.555 conf=0.334 bw=300272
+  [139/246] a5_serial_B16_ctx1K_i256 s30 KVX128      Adaptive   hit=0.744 conf=0.005 bw=30830
+  [140/246] a5_overlap_B16_ctx1K s31 KVX128      Adaptive   hit=0.542 conf=0.353 bw=281573
+  [141/246] a5_overlap_B16_ctx1K s32 KVX128      Adaptive   hit=0.554 conf=0.333 bw=286603
+  [142/246] a5_serial_B16_ctx8K s31 KVX128      Adaptive   hit=0.669 conf=0.144 bw=369844
+  [143/246] a5_serial_B16_ctx8K s32 KVX128      Adaptive   hit=0.744 conf=0.007 bw=29777
+  [144/246] a5_serial_B16_ctx1K_i256 s32 KVX128      Adaptive   hit=0.745 conf=0.005 bw=31430
+  [145/246] a5_serial_B16_ctx8K s32 KVX128      Adaptive   hit=0.664 conf=0.153 bw=371026
+  [146/246] a5_serial_B16_ctx1K_i256 s31 KVX128      Adaptive   hit=0.745 conf=0.026 bw=28969
+  [147/246] a5_serial_B16_ctx1K_i256 s30 KVX128      Adaptive   hit=0.483 conf=0.395 bw=279022
+  [148/246] a3_B4_whole_dr02 s30 KVX128      Adaptive   hit=0.808 conf=0.053 bw=25402
+  [149/246] a3_B4_whole_dr02 s31 KVX128      Adaptive   hit=0.787 conf=0.050 bw=25061
+  [150/246] a5_serial_B16_ctx1K_i256 s31 KVX128      Adaptive   hit=0.473 conf=0.412 bw=265537
+  [151/246] a5_serial_B16_ctx8K s30 KVX128      Adaptive   hit=0.659 conf=0.163 bw=360674
+  [152/246] a3_B4_whole_dr02 s30 KVX128      Adaptive   hit=0.737 conf=0.015 bw=438442
+  [153/246] a3_B4_whole_dr02 s32 KVX128      Adaptive   hit=0.808 conf=0.056 bw=25336
+  [154/246] a5_serial_B16_ctx1K_i256 s32 KVX128      Adaptive   hit=0.486 conf=0.396 bw=266981
+  [155/246] a3_B4_whole_dr02 s31 KVX128      Adaptive   hit=0.737 conf=0.013 bw=448556
+  [156/246] a3_B4_whole_dr02 s32 KVX128      Adaptive   hit=0.738 conf=0.012 bw=451286
+  [157/246] a3_B16_whole_dr02 s31 KVX128      Adaptive   hit=0.743 conf=0.012 bw=27805
+  [158/246] a3_B16_whole_dr02 s30 KVX128      Adaptive   hit=0.743 conf=0.011 bw=27993
+  [159/246] a3_B16_whole_dr02 s31 KVX128      Adaptive   hit=0.711 conf=0.059 bw=427261
+  [160/246] a3_B16_whole_dr02 s32 KVX128      Adaptive   hit=0.743 conf=0.011 bw=28082
+  [161/246] a3_B16_whole_dr02 s30 KVX128      Adaptive   hit=0.710 conf=0.059 bw=431428
+  [162/246] a3_B16_whole_dr02 s32 KVX128      Adaptive   hit=0.713 conf=0.058 bw=432876
+  [163/246] a3_B64_whole_dr02 s30 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28039
+  [164/246] a3_B64_whole_dr02 s31 KVX128      Adaptive   hit=0.742 conf=0.007 bw=28171
+  [165/246] a3_B64_whole_i256_dr02 s31 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26313
+  [166/246] a3_B64_whole_dr02 s32 KVX128      Adaptive   hit=0.742 conf=0.008 bw=27921
+  [167/246] a3_B64_whole_dr02 s30 KVX128      Adaptive   hit=0.578 conf=0.295 bw=324996
+  [168/246] a3_B64_whole_dr02 s31 KVX128      Adaptive   hit=0.580 conf=0.292 bw=331981
+  [169/246] a3_B64_whole_i256_dr02 s30 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26360
+  [170/246] a3_B64_whole_i256_dr02 s31 KVX128      Adaptive   hit=0.403 conf=0.518 bw=284957
+  [171/246] a3_B64_whole_dr02 s32 KVX128      Adaptive   hit=0.577 conf=0.297 bw=325375
+  [172/246] a3_B64_whole_i256_dr02 s30 KVX128      Adaptive   hit=0.406 conf=0.516 bw=287297
+  [173/246] a3_B64_whole_i256_dr02 s32 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26310
+  [174/246] a3_B16_per_head_i256_dr02 s30 KVX128      Adaptive   hit=0.740 conf=0.010 bw=26628
+  [175/246] a3_B16_per_head_i256_dr02 s31 KVX128      Adaptive   hit=0.740 conf=0.010 bw=26671
+  [176/246] a3_B64_whole_i256_dr02 s32 KVX128      Adaptive   hit=0.404 conf=0.518 bw=284248
+  [177/246] a3_B16_per_head_i256_dr02 s32 KVX128      Adaptive   hit=0.740 conf=0.010 bw=26634
+  [178/246] a3_B64_per_head_dr02 s31 KVX128      Adaptive   hit=0.744 conf=0.005 bw=29438
+  [179/246] a4_e8k2_t1_uniform_dr02 s31 KVX128      Adaptive   hit=0.910 conf=0.024 bw=32438
+  [180/246] a3_B64_per_head_dr02 s32 KVX128      Adaptive   hit=0.744 conf=0.005 bw=29412
+  [181/246] a3_B64_per_head_dr02 s30 KVX128      Adaptive   hit=0.744 conf=0.006 bw=29505
+  [182/246] a3_B16_per_head_i256_dr02 s30 KVX128      Adaptive   hit=0.017 conf=0.944 bw=102304
+  [183/246] a4_e8k2_t1_uniform_dr02 s30 KVX128      Adaptive   hit=0.872 conf=0.026 bw=470201
+  [184/246] a4_e8k2_t1_uniform_dr02 s30 KVX128      Adaptive   hit=0.876 conf=0.033 bw=29236
+  [185/246] a3_B16_per_head_i256_dr02 s31 KVX128      Adaptive   hit=0.019 conf=0.941 bw=102021
+  [186/246] a3_B16_per_head_i256_dr02 s32 KVX128      Adaptive   hit=0.015 conf=0.945 bw=101622
+  [187/246] a4_e8k2_t1_uniform_dr02 s32 KVX128      Adaptive   hit=0.879 conf=0.030 bw=475701
+  [188/246] a4_e8k2_t1_uniform_dr02 s32 KVX128      Adaptive   hit=0.876 conf=0.034 bw=29009
+  [189/246] a3_B64_per_head_dr02 s30 KVX128      Adaptive   hit=0.017 conf=0.946 bw=101665
+  [190/246] a4_e8k2_t1_uniform_dr02 s31 KVX128      Adaptive   hit=0.746 conf=0.036 bw=358522
+  [191/246] a4_e8k2_t16_uniform_dr02 s31 KVX128      Adaptive   hit=0.751 conf=0.025 bw=26419
+  [192/246] a3_B64_per_head_dr02 s32 KVX128      Adaptive   hit=0.015 conf=0.949 bw=102090
+  [193/246] a4_e8k2_t16_uniform_dr02 s30 KVX128      Adaptive   hit=0.751 conf=0.023 bw=27045
+  [194/246] a4_e8k2_t16_uniform_dr02 s32 KVX128      Adaptive   hit=0.750 conf=0.020 bw=27276
+  [195/246] a4_e8k2_t16_uniform_dr02 s30 KVX128      Adaptive   hit=0.726 conf=0.034 bw=329164
+  [196/246] a4_e64k8_t4_zipf_dr02 s30 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28518
+  [197/246] a4_e8k2_t16_uniform_dr02 s32 KVX128      Adaptive   hit=0.726 conf=0.033 bw=346627
+  [198/246] a4_e64k8_t4_zipf_dr02 s30 KVX128      Adaptive   hit=0.694 conf=0.087 bw=420732
+  [199/246] a4_e64k8_t4_zipf_dr02 s31 KVX128      Adaptive   hit=0.742 conf=0.009 bw=27731
+  [200/246] a4_e64k8_t4_zipf_dr02 s32 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28128
+  [201/246] a4_e64k8_t4_zipf_dr02 s31 KVX128      Adaptive   hit=0.708 conf=0.063 bw=438455
+  [202/246] a4_e64k8_t4_zipf_dr02 s32 KVX128      Adaptive   hit=0.708 conf=0.064 bw=447727
+  [203/246] a4_e64k8_t16_uniform_dr02 s31 KVX128      Adaptive   hit=0.742 conf=0.007 bw=28398
+  [204/246] a4_e64k8_t16_uniform_dr02 s30 KVX128      Adaptive   hit=0.742 conf=0.007 bw=28295
+  [205/246] a3_B64_per_head_dr02 s31 KVX128      Adaptive   hit=0.015 conf=0.949 bw=101830
+  [206/246] a4_e64k8_t16_uniform_dr02 s30 KVX128      Adaptive   hit=0.606 conf=0.243 bw=358105
+  [207/246] a4_e64k8_t16_uniform_dr02 s32 KVX128      Adaptive   hit=0.742 conf=0.007 bw=28451
+  [208/246] a5_serial_B1_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.763 conf=0.038 bw=26565
+  [209/246] a5_serial_B1_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.762 conf=0.031 bw=27446
+  [210/246] a5_serial_B1_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.783 conf=0.047 bw=452573
+  [211/246] a4_e8k2_t16_uniform_dr02 s31 KVX128      Adaptive   hit=0.724 conf=0.036 bw=337690
+  [212/246] a4_e64k8_t16_uniform_dr02 s32 KVX128      Adaptive   hit=0.598 conf=0.259 bw=345637
+  [213/246] a4_e64k8_t16_uniform_dr02 s31 KVX128      Adaptive   hit=0.601 conf=0.253 bw=355890
+  [214/246] a5_serial_B1_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.761 conf=0.033 bw=26868
+  [215/246] a5_serial_B1_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.785 conf=0.051 bw=443106
+  [216/246] a5_serial_B16_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28235
+  [217/246] a5_serial_B16_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.743 conf=0.012 bw=28068
+  [218/246] a5_serial_B1_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.783 conf=0.048 bw=435298
+  [219/246] a5_serial_B16_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.742 conf=0.007 bw=28301
+  [220/246] a5_serial_B16_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.624 conf=0.235 bw=351875
+  [221/246] a5_serial_B16_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.618 conf=0.249 bw=326595
+  [222/246] a5_serial_B64_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.743 conf=0.007 bw=28507
+  [223/246] a5_serial_B64_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28199
+  [224/246] a5_overlap_B16_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28294
+  [225/246] a5_serial_B64_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.742 conf=0.007 bw=28080
+  [226/246] a5_serial_B64_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.581 conf=0.306 bw=309671
+  [227/246] a5_serial_B16_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.619 conf=0.248 bw=335912
+  [228/246] a5_serial_B64_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.581 conf=0.304 bw=316149
+  [229/246] a5_overlap_B16_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.743 conf=0.007 bw=28295
+  [230/246] a5_serial_B64_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.580 conf=0.307 bw=317251
+  [231/246] a5_overlap_B16_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.742 conf=0.008 bw=28179
+  [232/246] a5_overlap_B16_ctx1K_dr02 s30 KVX128      Adaptive   hit=0.561 conf=0.326 bw=316735
+  [233/246] a5_serial_B16_ctx8K_dr02 s30 KVX128      Adaptive   hit=0.743 conf=0.026 bw=27447
+  [234/246] a5_serial_B16_ctx8K_dr02 s31 KVX128      Adaptive   hit=0.743 conf=0.010 bw=28206
+  [235/246] a5_serial_B16_ctx8K_dr02 s30 KVX128      Adaptive   hit=0.667 conf=0.150 bw=379884
+  [236/246] a5_overlap_B16_ctx1K_dr02 s32 KVX128      Adaptive   hit=0.557 conf=0.332 bw=303321
+  [237/246] a5_serial_B16_ctx8K_dr02 s32 KVX128      Adaptive   hit=0.742 conf=0.011 bw=28043
+  [238/246] a5_serial_B16_ctx8K_dr02 s31 KVX128      Adaptive   hit=0.675 conf=0.138 bw=390843
+  [239/246] a5_serial_B16_ctx1K_i256_dr02 s30 KVX128      Adaptive   hit=0.739 conf=0.010 bw=26458
+  [240/246] a5_overlap_B16_ctx1K_dr02 s31 KVX128      Adaptive   hit=0.561 conf=0.325 bw=316219
+  [241/246] a5_serial_B16_ctx8K_dr02 s32 KVX128      Adaptive   hit=0.670 conf=0.144 bw=394523
+  [242/246] a5_serial_B16_ctx1K_i256_dr02 s30 KVX128      Adaptive   hit=0.511 conf=0.383 bw=317576
+  [243/246] a5_serial_B16_ctx1K_i256_dr02 s31 KVX128      Adaptive   hit=0.740 conf=0.013 bw=26556
+  [244/246] a5_serial_B16_ctx1K_i256_dr02 s32 KVX128      Adaptive   hit=0.740 conf=0.010 bw=26716
+  [245/246] a5_serial_B16_ctx1K_i256_dr02 s31 KVX128      Adaptive   hit=0.506 conf=0.398 bw=302730
+  [246/246] a5_serial_B16_ctx1K_i256_dr02 s32 KVX128      Adaptive   hit=0.508 conf=0.396 bw=310850
+[b8] results in /home/abhinav_vk/Documents/AMCAS_Project/results/b8/results.csv

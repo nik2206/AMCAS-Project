@@ -1,0 +1,30 @@
+# A3: batched decode. B sequences of 256 tokens each, block size 16, block
+# tables drawn at random from one shared pool (B = 64 fills it). The sequences'
+# reads are interleaved round-robin at 1 KB, as a proxy for concurrent CTAs.
+# 1 KB is exactly one RoBaRaCoCh row, which hides inter-sequence interference
+# for that mapper, so the B > 1 traces are repeated at 256 B interleaving (_i256).
+# Per-bank conflict heatmaps come from the offline model (sim/dram_model.py).
+exp: a3
+
+traces:
+  - {name: B1_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 1}}
+  - {name: B4_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 4}}
+  - {name: B16_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 16}}
+  - {name: B64_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64}}
+  - {name: B1_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 1}}
+  - {name: B4_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 4}}
+  - {name: B16_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 16}}
+  - {name: B64_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 64}}
+
+  - {name: B4_whole_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 4, interleave_bytes: 256}}
+  - {name: B16_whole_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 16, interleave_bytes: 256}}
+  - {name: B64_whole_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64, interleave_bytes: 256}}
+  - {name: B4_per_head_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 4, interleave_bytes: 256}}
+  - {name: B16_per_head_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 16, interleave_bytes: 256}}
+  - {name: B64_per_head_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 64, interleave_bytes: 256}}
+
+seeds: [0, 1, 2]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, ChRaBaRoCo, MOP4CLXOR]
+policies: [Open, Closed, ClosedCAP4]

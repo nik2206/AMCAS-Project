@@ -1,0 +1,10 @@
+trace,mapper,hit_rate,miss_rate,conflict_rate,banks_used,bank_imbalance
+B1_whole,RoBaRaCoCh,0.9688,0.0,0.0312,64.0,1.2513
+B1_whole,ChRaBaRoCo,0.9688,0.0,0.0312,16.0,5.2429
+B1_whole,MOP4CLXOR,0.9375,0.0,0.0625,64.0,1.0001
+B64_whole,RoBaRaCoCh,0.9688,0.0,0.0312,64.0,1.0179
+B64_whole,ChRaBaRoCo,0.9688,0.0,0.0312,4.0,16.2755
+B64_whole,MOP4CLXOR,0.75,0.0,0.25,64.0,1.0021
+B64_whole_i256,RoBaRaCoCh,0.875,0.0,0.125,64.0,1.0179
+B64_whole_i256,ChRaBaRoCo,0.875,0.0,0.125,4.0,16.2721
+B64_whole_i256,MOP4CLXOR,0.5,0.0,0.5,64.0,1.0038

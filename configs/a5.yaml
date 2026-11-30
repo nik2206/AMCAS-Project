@@ -1,0 +1,29 @@
+# A5: mixed MoE decode step (attention weights + KV + experts).
+# OLMoE-1B-7B-like layer (d = 2048, 16 KV heads x 128, 64 experts top-8, 12 MB
+# per expert, 32 MB of attention weights), with all sizes and the context length
+# scaled by 1/32 so one layer fits in a 1M-line trace; every stream stays much
+# longer than a 64 KB row-set, so access patterns are preserved. Per layer:
+# attention weights read by 8 CTA panels, then KV reads of the batch (block 16,
+# scattered, whole-block), then the active experts' weights.
+#   serial   the three phases run one after another (separate kernels)
+#   overlap  all streams run at once (two-micro-batch overlap / prefetch)
+# ctx1K / ctx8K = real context 1024 / 8192 tokens (scaled: 32 / 256).
+exp: a5
+
+traces:
+  - {name: serial_B1_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 1, seq_len: 32, mode: serial}}
+  - {name: serial_B16_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial}}
+  - {name: serial_B64_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 64, seq_len: 32, mode: serial}}
+  - {name: serial_B16_ctx8K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 256, mode: serial}}
+  - {name: serial_B16_ctx1K_i256, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, interleave_bytes: 256}}
+  - {name: overlap_B1_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 1, seq_len: 32, mode: overlap}}
+  - {name: overlap_B16_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: overlap}}
+  - {name: overlap_B64_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 64, seq_len: 32, mode: overlap}}
+  - {name: overlap_B16_ctx8K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 256, mode: overlap}}
+  - {name: overlap_B16_ctx1K_i256, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: overlap, interleave_bytes: 256}}
+
+seeds: [0, 1, 2]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, ChRaBaRoCo, MOP4CLXOR]
+policies: [Open, Closed, ClosedCAP4]

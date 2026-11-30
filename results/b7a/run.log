@@ -1,0 +1,12 @@
+# NVIDIA GB10, 48 SMs, L2 24576 KB, 128 threads/CTA -> 576 resident CTAs
+# globaltimer resolution: 32 ns (timing stats are quantised to this)
+# skip 48 x 262144 B: below --min-total
+# skip 96 x 262144 B: below --min-total
+# skip 192 x 262144 B: below --min-total
+# skip 48 x 1048576 B: below --min-total
+# skip 48 x 262144 B: below --min-total
+# skip 96 x 262144 B: below --min-total
+# skip 192 x 262144 B: below --min-total
+# skip 48 x 1048576 B: below --min-total
+wrote /home/abhinav_vk/Documents/AMCAS_Project/results/b7a/results_20261106_192333.csv
+amcas-b7a DONE rc=0 Fri Nov  6 07:23:36 PM IST 2026

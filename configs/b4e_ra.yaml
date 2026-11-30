@@ -1,0 +1,41 @@
+# B4e: region-aware policy (the optional half of Step 4), held-out seeds 15-17.
+# B4c (seeds 9-11): region-aware mapping RA128<s> fixes MoE, but with AdaptiveCAP
+# the decode step collapses (KV traffic trains the shared banks to long caps that
+# the weight layout pays for). RAdaptive = AdaptiveCAP whose rows in declared
+# weight regions close after 4 accesses and do not train the bank's counter
+# (C++ in ~/ramulator2-rp; run_one passes the trace's weight rows). With no
+# weight regions it is bit-identical to Adaptive (checked).
+# Configs, one exp:
+#   b4e.yaml       baselines x 5 fixed policies (oracle), all 41 traces
+#   b4e_cand.yaml  prior art MOP4CLXORX{,H} x CAP4; proposal KVX128{,H} x
+#                  {Adaptive, RAdaptive (region-aware policy only)}; all traces
+#   b4e_ra.yaml    RA128{,H} x {RAdaptive, Adaptive, CAP4}; traces with weight regions
+exp: b4e
+
+traces:
+  - {name: a4_e8k2_t1_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 1, routing: uniform}}
+  - {name: a4_e8k2_t16_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 16, routing: uniform}}
+  - {name: a4_e64k8_t4_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 4, routing: zipf}}
+  - {name: a4_e64k8_t16_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 16, routing: uniform}}
+  - {name: a5_serial_B1_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 1, seq_len: 32, mode: serial}}
+  - {name: a5_serial_B16_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial}}
+  - {name: a5_serial_B64_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 64, seq_len: 32, mode: serial}}
+  - {name: a5_overlap_B16_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: overlap}}
+  - {name: a5_serial_B16_ctx8K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 256, mode: serial}}
+  - {name: a5_serial_B16_ctx1K_i256, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, interleave_bytes: 256}}
+  - {name: a4_e8k2_t1_uniform_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 1, routing: uniform, drift: 0.02}}
+  - {name: a4_e8k2_t16_uniform_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 16, routing: uniform, drift: 0.02}}
+  - {name: a4_e64k8_t4_zipf_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 4, routing: zipf, drift: 0.02}}
+  - {name: a4_e64k8_t16_uniform_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 16, routing: uniform, drift: 0.02}}
+  - {name: a5_serial_B1_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 1, seq_len: 32, mode: serial, drift: 0.02}}
+  - {name: a5_serial_B16_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, drift: 0.02}}
+  - {name: a5_serial_B64_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 64, seq_len: 32, mode: serial, drift: 0.02}}
+  - {name: a5_overlap_B16_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: overlap, drift: 0.02}}
+  - {name: a5_serial_B16_ctx8K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 256, mode: serial, drift: 0.02}}
+  - {name: a5_serial_B16_ctx1K_i256_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, interleave_bytes: 256, drift: 0.02}}
+
+seeds: [15, 16, 17]
+drams: [hbm3]
+channels: [1]
+mappers: [RA128, RA128H]
+policies: [RAdaptive, Adaptive, ClosedCAP4]

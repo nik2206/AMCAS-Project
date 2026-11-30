@@ -1,0 +1,242 @@
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B1_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 65536, 'span_bytes': 266928128, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B1_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 65536, 'span_bytes': 265322496, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B1_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 65536, 'span_bytes': 266272768, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B4_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 268271616, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B4_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 267550720, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B4_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 265912320, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B16_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107776, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B16_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107776, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B16_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304384, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B64_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67076096, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B64_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B64_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B1_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 65536, 'span_bytes': 266928128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B1_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 65536, 'span_bytes': 265322496, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B1_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 65536, 'span_bytes': 266272768, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B4_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 268271616, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B4_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 267550720, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B4_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 265912320, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B16_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107264, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B16_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107520, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B16_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B64_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108608, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B64_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a3/B64_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+[a3] 216 runs to do, 0 already done, 18 parallel
+  [1/216] B1_whole s0 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=30346
+  [2/216] B1_whole s1 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=30340
+  [3/216] B1_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.003 bw=34204
+  [4/216] B1_whole s0 RoBaRaCoCh  Open       hit=0.967 conf=0.014 bw=16827
+  [5/216] B1_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.003 bw=34518
+  [6/216] B1_whole s2 RoBaRaCoCh  Open       hit=0.966 conf=0.014 bw=16320
+  [7/216] B1_whole s1 RoBaRaCoCh  Open       hit=0.966 conf=0.013 bw=15853
+  [8/216] B1_whole s0 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19595
+  [9/216] B1_whole s1 MOP4CLXOR   Closed     hit=0.448 conf=0.000 bw=20216
+  [10/216] B1_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [11/216] B1_whole s0 ChRaBaRoCo  Open       hit=0.967 conf=0.030 bw=8068
+  [12/216] B1_whole s1 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8054
+  [13/216] B1_whole s2 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=30493
+  [14/216] B1_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33677
+  [15/216] B1_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [16/216] B4_whole s0 RoBaRaCoCh  Open       hit=0.961 conf=0.017 bw=10258
+  [17/216] B1_whole s2 MOP4CLXOR   Closed     hit=0.445 conf=0.000 bw=18482
+  [18/216] B1_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7750
+  [19/216] B1_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [20/216] B1_whole s2 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8039
+  [21/216] B1_whole s2 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [22/216] B4_whole s0 MOP4CLXOR   Open       hit=0.722 conf=0.223 bw=16832
+  [23/216] B4_whole s0 ChRaBaRoCo  Open       hit=0.960 conf=0.030 bw=9231
+  [24/216] B4_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.020 bw=23960
+  [25/216] B1_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2791
+  [26/216] B4_whole s0 MOP4CLXOR   Closed     hit=0.470 conf=0.000 bw=15622
+  [27/216] B4_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.016 bw=4620
+  [28/216] B4_whole s1 MOP4CLXOR   Open       hit=0.722 conf=0.224 bw=16827
+  [29/216] B4_whole s1 RoBaRaCoCh  Open       hit=0.964 conf=0.017 bw=10611
+  [30/216] B4_whole s1 ChRaBaRoCo  Open       hit=0.960 conf=0.030 bw=8599
+  [31/216] B1_whole s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [32/216] B4_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=4105
+  [33/216] B4_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.020 bw=23926
+  [34/216] B4_whole s2 RoBaRaCoCh  Open       hit=0.962 conf=0.017 bw=10352
+  [35/216] B4_whole s1 MOP4CLXOR   Closed     hit=0.472 conf=0.000 bw=15682
+  [36/216] B1_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2791
+  [37/216] B1_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2791
+  [38/216] B4_whole s0 RoBaRaCoCh  Closed     hit=0.495 conf=0.000 bw=2403
+  [39/216] B4_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=3677
+  [40/216] B4_whole s2 MOP4CLXOR   Open       hit=0.722 conf=0.223 bw=16803
+  [41/216] B4_whole s2 MOP4CLXOR   Closed     hit=0.471 conf=0.000 bw=15475
+  [42/216] B4_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.729 conf=0.021 bw=23792
+  [43/216] B4_whole s2 ChRaBaRoCo  Open       hit=0.959 conf=0.030 bw=8696
+  [44/216] B4_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.017 bw=4577
+  [45/216] B4_whole s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2071
+  [46/216] B4_whole s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2405
+  [47/216] B1_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1402
+  [48/216] B4_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.017 bw=4553
+  [49/216] B16_whole s0 MOP4CLXOR   Open       hit=0.722 conf=0.226 bw=16128
+  [50/216] B16_whole s0 RoBaRaCoCh  Open       hit=0.960 conf=0.027 bw=9326
+  [51/216] B4_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=3977
+  [52/216] B16_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.019 bw=22097
+  [53/216] B16_whole s0 ChRaBaRoCo  Open       hit=0.960 conf=0.030 bw=8992
+  [54/216] B16_whole s0 MOP4CLXOR   Closed     hit=0.480 conf=0.000 bw=14791
+  [55/216] B1_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1402
+  [56/216] B1_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1401
+  [57/216] B16_whole s1 RoBaRaCoCh  Open       hit=0.961 conf=0.027 bw=9172
+  [58/216] B16_whole s1 MOP4CLXOR   Open       hit=0.722 conf=0.226 bw=15963
+  [59/216] B16_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.019 bw=21321
+  [60/216] B4_whole s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2369
+  [61/216] B16_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.026 bw=4193
+  [62/216] B16_whole s1 ChRaBaRoCo  Open       hit=0.961 conf=0.030 bw=8900
+  [63/216] B4_whole s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1855
+  [64/216] B16_whole s1 MOP4CLXOR   Closed     hit=0.481 conf=0.000 bw=14357
+  [65/216] B16_whole s2 RoBaRaCoCh  Open       hit=0.961 conf=0.027 bw=9195
+  [66/216] B16_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=4047
+  [67/216] B16_whole s2 MOP4CLXOR   Open       hit=0.722 conf=0.226 bw=15871
+  [68/216] B16_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.019 bw=21548
+  [69/216] B16_whole s2 ChRaBaRoCo  Open       hit=0.961 conf=0.030 bw=9207
+  [70/216] B16_whole s2 MOP4CLXOR   Closed     hit=0.482 conf=0.000 bw=14663
+  [71/216] B16_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.026 bw=4028
+  [72/216] B4_whole s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2014
+  [73/216] B64_whole s0 RoBaRaCoCh  Open       hit=0.960 conf=0.029 bw=8984
+  [74/216] B16_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.029 bw=3903
+  [75/216] B16_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=4149
+  [76/216] B64_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.731 conf=0.018 bw=21914
+  [77/216] B64_whole s0 MOP4CLXOR   Open       hit=0.726 conf=0.239 bw=17792
+  [78/216] B64_whole s0 ChRaBaRoCo  Open       hit=0.961 conf=0.030 bw=8998
+  [79/216] B64_whole s0 MOP4CLXOR   Closed     hit=0.477 conf=0.000 bw=13667
+  [80/216] B64_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.029 bw=3972
+  [81/216] B16_whole s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2049
+  [82/216] B16_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2050
+  [83/216] B16_whole s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2132
+  [84/216] B64_whole s1 MOP4CLXOR   Open       hit=0.726 conf=0.239 bw=17955
+  [85/216] B16_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.026 bw=4060
+  [86/216] B64_whole s1 ChRaBaRoCo  Open       hit=0.960 conf=0.030 bw=8860
+  [87/216] B64_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=3988
+  [88/216] B64_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.020 bw=21951
+  [89/216] B64_whole s1 RoBaRaCoCh  Open       hit=0.960 conf=0.029 bw=9027
+  [90/216] B64_whole s1 MOP4CLXOR   Closed     hit=0.477 conf=0.000 bw=13911
+  [91/216] B64_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.029 bw=4062
+  [92/216] B16_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1981
+  [93/216] B64_whole s2 RoBaRaCoCh  Open       hit=0.960 conf=0.029 bw=8956
+  [94/216] B64_whole s2 MOP4CLXOR   Closed     hit=0.477 conf=0.000 bw=13957
+  [95/216] B16_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2102
+  [96/216] B64_whole s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2017
+  [97/216] B64_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.729 conf=0.020 bw=22011
+  [98/216] B64_whole s2 MOP4CLXOR   Open       hit=0.725 conf=0.239 bw=17963
+  [99/216] B16_whole s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2066
+  [100/216] B1_per_head s0 RoBaRaCoCh  Open       hit=0.873 conf=0.111 bw=17719
+  [101/216] B64_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2016
+  [102/216] B64_whole s2 ChRaBaRoCo  Open       hit=0.961 conf=0.030 bw=8962
+  [103/216] B1_per_head s0 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21543
+  [104/216] B1_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21543
+  [105/216] B1_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.096 bw=14974
+  [106/216] B1_per_head s0 RoBaRaCoCh  Closed     hit=0.482 conf=0.000 bw=11218
+  [107/216] B1_per_head s1 RoBaRaCoCh  Open       hit=0.873 conf=0.111 bw=17953
+  [108/216] B1_per_head s0 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25173
+  [109/216] B64_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=3984
+  [110/216] B1_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.097 bw=14968
+  [111/216] B1_per_head s1 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25103
+  [112/216] B1_per_head s1 RoBaRaCoCh  Closed     hit=0.478 conf=0.000 bw=10986
+  [113/216] B1_per_head s1 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21545
+  [114/216] B64_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.029 bw=4067
+  [115/216] B1_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21545
+  [116/216] B64_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=3907
+  [117/216] B1_per_head s2 RoBaRaCoCh  Open       hit=0.873 conf=0.110 bw=17718
+  [118/216] B1_per_head s0 ChRaBaRoCo  Open       hit=0.863 conf=0.120 bw=4895
+  [119/216] B1_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.097 bw=14961
+  [120/216] B1_per_head s2 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21443
+  [121/216] B1_per_head s2 RoBaRaCoCh  Closed     hit=0.477 conf=0.000 bw=10858
+  [122/216] B1_per_head s2 MOP4CLXOR   Closed     hit=0.424 conf=0.000 bw=25264
+  [123/216] B4_per_head s0 RoBaRaCoCh  Open       hit=0.857 conf=0.109 bw=14557
+  [124/216] B64_whole s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2066
+  [125/216] B1_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21443
+  [126/216] B1_per_head s1 ChRaBaRoCo  Open       hit=0.865 conf=0.121 bw=4926
+  [127/216] B1_per_head s2 ChRaBaRoCo  Open       hit=0.867 conf=0.122 bw=4964
+  [128/216] B64_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1978
+  [129/216] B1_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.119 bw=3153
+  [130/216] B4_per_head s0 MOP4CLXOR   Open       hit=0.458 conf=0.475 bw=15480
+  [131/216] B4_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.740 conf=0.098 bw=11532
+  [132/216] B4_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.458 conf=0.475 bw=15480
+  [133/216] B4_per_head s1 RoBaRaCoCh  Open       hit=0.858 conf=0.110 bw=14556
+  [134/216] B1_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.121 bw=3168
+  [135/216] B4_per_head s0 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=20069
+  [136/216] B64_whole s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2062
+  [137/216] B1_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.121 bw=3174
+  [138/216] B4_per_head s0 RoBaRaCoCh  Closed     hit=0.481 conf=0.000 bw=7805
+  [139/216] B4_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.740 conf=0.099 bw=11646
+  [140/216] B4_per_head s2 RoBaRaCoCh  Open       hit=0.857 conf=0.109 bw=14463
+  [141/216] B4_per_head s1 MOP4CLXOR   Open       hit=0.459 conf=0.475 bw=15573
+  [142/216] B4_per_head s1 MOP4CLXOR   Closed     hit=0.447 conf=0.000 bw=20130
+  [143/216] B1_per_head s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1803
+  [144/216] B4_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.459 conf=0.475 bw=15573
+  [145/216] B4_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.744 conf=0.119 bw=3791
+  [146/216] B4_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.740 conf=0.099 bw=11468
+  [147/216] B1_per_head s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1803
+  [148/216] B64_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2019
+  [149/216] B4_per_head s1 RoBaRaCoCh  Closed     hit=0.482 conf=0.000 bw=7804
+  [150/216] B4_per_head s0 ChRaBaRoCo  Open       hit=0.864 conf=0.121 bw=5979
+  [151/216] B4_per_head s2 MOP4CLXOR   Closed     hit=0.447 conf=0.000 bw=20074
+  [152/216] B4_per_head s2 RoBaRaCoCh  Closed     hit=0.483 conf=0.000 bw=7695
+  [153/216] B4_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.458 conf=0.475 bw=15518
+  [154/216] B16_per_head s0 RoBaRaCoCh  Open       hit=0.854 conf=0.108 bw=14086
+  [155/216] B4_per_head s2 MOP4CLXOR   Open       hit=0.458 conf=0.475 bw=15518
+  [156/216] B4_per_head s2 ChRaBaRoCo  Open       hit=0.865 conf=0.121 bw=5771
+  [157/216] B1_per_head s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1804
+  [158/216] B4_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.120 bw=3432
+  [159/216] B4_per_head s1 ChRaBaRoCo  Open       hit=0.865 conf=0.121 bw=5407
+  [160/216] B16_per_head s0 MOP4CLXOR   Open       hit=0.456 conf=0.466 bw=13565
+  [161/216] B16_per_head s0 MOP4CLXOR   Closed     hit=0.466 conf=0.000 bw=19003
+  [162/216] B16_per_head s1 RoBaRaCoCh  Open       hit=0.854 conf=0.108 bw=13763
+  [163/216] B16_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.455 conf=0.465 bw=13542
+  [164/216] B16_per_head s0 RoBaRaCoCh  Closed     hit=0.483 conf=0.000 bw=7320
+  [165/216] B16_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.740 conf=0.100 bw=11104
+  [166/216] B16_per_head s1 MOP4CLXOR   Closed     hit=0.465 conf=0.000 bw=18989
+  [167/216] B16_per_head s1 RoBaRaCoCh  Closed     hit=0.483 conf=0.000 bw=7032
+  [168/216] B16_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.454 conf=0.468 bw=13541
+  [169/216] B16_per_head s2 RoBaRaCoCh  Open       hit=0.853 conf=0.108 bw=13657
+  [170/216] B16_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.739 conf=0.101 bw=10831
+  [171/216] B4_per_head s0 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2160
+  [172/216] B16_per_head s1 MOP4CLXOR   Open       hit=0.454 conf=0.468 bw=13541
+  [173/216] B16_per_head s0 ChRaBaRoCo  Open       hit=0.868 conf=0.123 bw=5791
+  [174/216] B16_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.122 bw=3641
+  [175/216] B4_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.745 conf=0.120 bw=3670
+  [176/216] B16_per_head s1 ChRaBaRoCo  Open       hit=0.869 conf=0.123 bw=5638
+  [177/216] B16_per_head s2 RoBaRaCoCh  Closed     hit=0.483 conf=0.000 bw=7089
+  [178/216] B16_per_head s2 MOP4CLXOR   Open       hit=0.456 conf=0.466 bw=13564
+  [179/216] B16_per_head s2 MOP4CLXOR   Closed     hit=0.466 conf=0.000 bw=19016
+  [180/216] B16_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.740 conf=0.100 bw=10867
+  [181/216] B64_per_head s0 RoBaRaCoCh  Open       hit=0.858 conf=0.119 bw=14450
+  [182/216] B4_per_head s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1951
+  [183/216] B16_per_head s2 ChRaBaRoCo  Open       hit=0.869 conf=0.123 bw=6016
+  [184/216] B16_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.458 conf=0.466 bw=13801
+  [185/216] B64_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.742 conf=0.112 bw=11156
+  [186/216] B64_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.477 conf=0.489 bw=16307
+  [187/216] B64_per_head s0 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=7009
+  [188/216] B16_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.122 bw=3550
+  [189/216] B64_per_head s0 MOP4CLXOR   Closed     hit=0.463 conf=0.000 bw=18201
+  [190/216] B64_per_head s0 MOP4CLXOR   Open       hit=0.477 conf=0.489 bw=16287
+  [191/216] B4_per_head s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2095
+  [192/216] B64_per_head s1 RoBaRaCoCh  Open       hit=0.858 conf=0.119 bw=14564
+  [193/216] B64_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.742 conf=0.112 bw=11248
+  [194/216] B64_per_head s1 MOP4CLXOR   Open       hit=0.476 conf=0.490 bw=16286
+  [195/216] B64_per_head s0 ChRaBaRoCo  Open       hit=0.870 conf=0.124 bw=5767
+  [196/216] B64_per_head s2 RoBaRaCoCh  Open       hit=0.858 conf=0.119 bw=14652
+  [197/216] B64_per_head s1 MOP4CLXOR   Closed     hit=0.464 conf=0.000 bw=18212
+  [198/216] B64_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.476 conf=0.490 bw=16284
+  [199/216] B64_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.742 conf=0.112 bw=11290
+  [200/216] B64_per_head s1 ChRaBaRoCo  Open       hit=0.870 conf=0.124 bw=5635
+  [201/216] B64_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.123 bw=3608
+  [202/216] B64_per_head s1 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=7098
+  [203/216] B64_per_head s2 MOP4CLXOR   Open       hit=0.476 conf=0.490 bw=16300
+  [204/216] B64_per_head s2 MOP4CLXOR   Closed     hit=0.463 conf=0.000 bw=18202
+  [205/216] B16_per_head s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2129
+  [206/216] B64_per_head s2 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=7108
+  [207/216] B64_per_head s2 ChRaBaRoCo  Open       hit=0.870 conf=0.124 bw=5756
+  [208/216] B16_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.122 bw=3780
+  [209/216] B16_per_head s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2056
+  [210/216] B64_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.476 conf=0.490 bw=16284
+  [211/216] B16_per_head s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2002
+  [212/216] B64_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.122 bw=3523
+  [213/216] B64_per_head s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2026
+  [214/216] B64_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.123 bw=3606
+  [215/216] B64_per_head s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1978
+  [216/216] B64_per_head s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2025
+[a3] results in /home/abhinav_vk/Documents/AMCAS_Project/results/a3/results.csv

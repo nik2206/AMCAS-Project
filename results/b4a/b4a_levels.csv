@@ -1,0 +1,6 @@
+level,oracle GBps (geomean),oracle vs no jitter,best single baseline vs oracle,prior art (MOP4CLXORX+CAP4) vs oracle,prior art + Adaptive vs oracle,proposal (KVX128+Adaptive) vs oracle,KVX128+Adaptive2_16 vs oracle,proposal vs prior art
+none,14.111,1.000,0.967,1.768,1.768,2.022,1.951,1.144
+skew 4K,24.657,1.747,0.907,0.980,0.980,1.125,1.089,1.148
+skew 64K,27.691,1.962,0.890,0.879,0.879,0.973,0.940,1.108
+drift 2%,24.508,1.737,0.909,0.989,0.990,1.127,1.089,1.139
+drift 10%,26.435,1.873,0.899,0.917,0.917,1.033,0.991,1.127

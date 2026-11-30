@@ -1,0 +1,83 @@
+dram,trace,world,class,oracle_cfg,oracle,best single baseline,prior art v1,proposal v1,proposal v1 mapping only (CAP4),proposal v3,region-aware v1,region-aware v3
+lpddr5,a0_rand,lock step,classic,RoBaRaCoCh/Closed,8.725,4.498,4.498,7.911,7.911,7.910,7.911,7.910
+lpddr5,a0_seq,lock step,classic,MOP4CLXOR/ClosedCAP16,11.452,10.719,10.688,10.726,8.796,10.729,10.726,10.729
+lpddr5,a1_c256,lock step,chunked,RoBaRaCoCh/ClosedCAP8,10.452,7.777,7.787,10.064,10.064,10.064,10.064,10.064
+lpddr5,a1_c4K,lock step,chunked,MOP4CLXOR/ClosedCAP16,11.310,10.707,10.696,10.880,8.824,10.880,10.880,10.880
+lpddr5,a2_b16_scattered_per_head,lock step,KV single,RoBaRaCoCh/Open,11.637,7.850,7.836,11.126,10.787,10.877,11.126,10.877
+lpddr5,a2_b16_scattered_whole,lock step,KV single,MOP4CLXOR/ClosedCAP16,11.458,10.723,10.699,10.724,8.798,10.699,10.724,10.699
+lpddr5,a2_b32_scattered_per_head,lock step,KV single,RoBaRaCoCh/Open,11.637,7.850,7.980,11.137,10.882,11.019,11.137,11.019
+lpddr5,a2_b32_scattered_whole,lock step,KV single,MOP4CLXOR/ClosedCAP16,11.458,10.723,10.682,10.727,8.802,10.718,10.727,10.718
+lpddr5,a2_b8_scattered_whole,lock step,KV single,MOP4CLXOR/ClosedCAP16,11.458,10.723,10.729,10.649,8.690,10.714,10.649,10.714
+lpddr5,a3_B16_per_head_i256,lock step,KV batched,MOP4CLXOR/Closed,4.950,4.876,7.840,10.084,10.085,10.025,10.084,10.025
+lpddr5,a3_B16_whole,lock step,KV batched,MOP4CLXOR/Open,10.182,9.963,10.124,10.271,9.678,10.240,10.271,10.240
+lpddr5,a3_B4_whole,lock step,KV batched,MOP4CLXOR/Open,10.107,9.915,10.109,10.778,9.890,10.374,10.778,10.374
+lpddr5,a3_B64_per_head,lock step,KV batched,RoBaRaCoCh/ClosedCAP8,10.500,7.877,7.894,10.564,9.721,10.596,10.564,10.596
+lpddr5,a3_B64_whole,lock step,KV batched,MOP4CLXOR/Open,10.209,9.964,10.130,10.273,9.664,10.303,10.273,10.303
+lpddr5,a3_B64_whole_i256,lock step,KV batched,MOP4CLXOR/Closed,3.928,3.918,7.812,10.061,10.061,10.107,10.061,10.107
+lpddr5,a4_e64k8_t16_uniform,lock step,MoE,MOP4CLXOR/Open,10.206,9.962,10.691,10.945,10.403,9.493,10.691,9.755
+lpddr5,a4_e64k8_t4_zipf,lock step,MoE,MOP4CLXOR/Open,10.182,9.956,10.229,10.210,9.581,10.283,10.229,9.934
+lpddr5,a4_e8k2_t16_uniform,lock step,MoE,MOP4CLXOR/Open,10.159,9.947,9.918,11.108,10.823,11.120,9.918,10.285
+lpddr5,a4_e8k2_t1_uniform,lock step,MoE,MOP4CLXOR/Open,10.097,10.029,10.058,10.406,9.610,10.443,10.058,10.044
+lpddr5,a5_overlap_B16_ctx1K,lock step,decode step,MOP4CLXOR/Open,10.203,9.963,10.116,10.703,10.136,10.424,10.023,10.171
+lpddr5,a5_serial_B16_ctx1K,lock step,decode step,MOP4CLXOR/Open,10.195,9.959,10.109,10.675,10.087,10.456,10.092,10.258
+lpddr5,a5_serial_B16_ctx1K_i256,lock step,decode step,MOP4CLXOR/Closed,4.032,4.012,7.859,10.631,10.465,10.553,8.244,8.281
+lpddr5,a5_serial_B16_ctx8K,lock step,decode step,MOP4CLXOR/Open,10.184,9.952,10.149,10.528,9.956,10.376,10.248,10.269
+lpddr5,a5_serial_B1_ctx1K,lock step,decode step,MOP4CLXOR/ClosedCAP16,10.228,9.990,10.126,10.615,9.920,10.578,10.275,10.250
+lpddr5,a5_serial_B64_ctx1K,lock step,decode step,MOP4CLXOR/Open,10.203,9.969,10.077,10.536,9.972,10.450,10.159,10.322
+lpddr5,a3_B16_per_head_i256_dr02,drift 2%,KV batched,RoBaRaCoCh/ClosedCAP8,10.254,7.755,7.794,10.050,10.049,10.036,10.050,10.036
+lpddr5,a3_B16_whole_dr02,drift 2%,KV batched,MOP4CLXOR/ClosedCAP8,10.307,10.151,10.119,10.264,9.648,10.280,10.264,10.280
+lpddr5,a3_B4_whole_dr02,drift 2%,KV batched,MOP4CLXOR/ClosedCAP16,10.333,10.142,10.120,10.616,9.691,10.555,10.616,10.555
+lpddr5,a3_B64_per_head_dr02,drift 2%,KV batched,RoBaRaCoCh/Open,10.978,7.848,7.892,10.564,9.712,10.559,10.564,10.559
+lpddr5,a3_B64_whole_dr02,drift 2%,KV batched,MOP4CLXOR/ClosedCAP8,10.299,10.140,10.114,10.273,9.665,10.246,10.273,10.246
+lpddr5,a3_B64_whole_i256_dr02,drift 2%,KV batched,MOP4CLXOR/Closed,8.280,7.610,7.785,10.088,10.088,10.066,10.088,10.066
+lpddr5,a4_e64k8_t16_uniform_dr02,drift 2%,MoE,MOP4CLXOR/Open,10.296,10.139,10.113,10.259,9.656,10.275,10.113,10.118
+lpddr5,a4_e64k8_t4_zipf_dr02,drift 2%,MoE,MOP4CLXOR/Open,10.305,10.146,10.120,10.283,9.681,10.276,10.120,10.129
+lpddr5,a4_e8k2_t16_uniform_dr02,drift 2%,MoE,MOP4CLXOR/Open,10.311,10.153,10.121,10.434,9.729,10.423,10.121,10.126
+lpddr5,a4_e8k2_t1_uniform_dr02,drift 2%,MoE,MOP4CLXOR/Open,10.334,10.118,10.083,10.737,9.630,10.797,10.083,10.089
+lpddr5,a5_overlap_B16_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/Open,10.283,10.114,10.114,10.285,9.678,10.274,10.053,10.060
+lpddr5,a5_serial_B16_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/Open,10.283,10.118,10.121,10.307,9.701,10.328,10.187,10.204
+lpddr5,a5_serial_B16_ctx1K_i256_dr02,drift 2%,decode step,MOP4CLXOR/Closed,7.740,7.215,7.814,10.109,10.097,10.131,8.166,8.184
+lpddr5,a5_serial_B16_ctx8K_dr02,drift 2%,decode step,MOP4CLXOR/ClosedCAP8,10.296,10.135,10.106,10.310,9.703,10.265,10.255,10.238
+lpddr5,a5_serial_B1_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/ClosedCAP16,10.341,10.147,10.166,10.461,9.708,10.417,10.318,10.303
+lpddr5,a5_serial_B64_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/Open,10.274,10.105,10.132,10.292,9.696,10.270,10.201,10.181
+ddr5,a0_rand,lock step,classic,RoBaRaCoCh/Closed,17.567,17.567,17.567,17.567,17.567,17.567,17.567,17.567
+ddr5,a0_seq,lock step,classic,MOP4CLXOR/Open,17.559,17.557,17.561,17.604,17.554,17.605,17.604,17.605
+ddr5,a1_c256,lock step,chunked,MOP4CLXOR/Closed,17.557,17.551,17.549,17.520,17.520,17.521,17.520,17.521
+ddr5,a1_c4K,lock step,chunked,MOP4CLXOR/Closed,17.448,17.421,17.434,17.524,17.492,17.526,17.524,17.526
+ddr5,a2_b16_scattered_per_head,lock step,KV single,MOP4CLXOR/Open,17.574,17.574,17.575,17.560,17.538,17.565,17.560,17.565
+ddr5,a2_b16_scattered_whole,lock step,KV single,MOP4CLXOR/Open,17.574,17.572,17.584,17.603,17.553,17.603,17.603,17.603
+ddr5,a2_b32_scattered_per_head,lock step,KV single,MOP4CLXOR/Open,17.596,17.596,17.595,17.524,17.490,17.583,17.524,17.583
+ddr5,a2_b32_scattered_whole,lock step,KV single,MOP4CLXOR/Open,17.539,17.536,17.588,17.594,17.539,17.604,17.594,17.604
+ddr5,a2_b8_scattered_whole,lock step,KV single,MOP4CLXOR/ClosedCAP4,17.567,17.567,17.573,17.602,17.551,17.602,17.602,17.602
+ddr5,a3_B16_per_head_i256,lock step,KV batched,MOP4CLXOR/Closed,15.871,15.523,17.559,17.504,17.504,17.526,17.504,17.526
+ddr5,a3_B16_whole,lock step,KV batched,MOP4CLXOR/ClosedCAP4,16.241,16.241,17.307,17.463,17.458,17.445,17.463,17.445
+ddr5,a3_B4_whole,lock step,KV batched,MOP4CLXOR/Open,16.514,16.474,17.275,17.523,17.487,17.514,17.523,17.514
+ddr5,a3_B64_per_head,lock step,KV batched,MOP4CLXOR/Open,17.567,17.567,17.568,17.465,17.465,17.475,17.465,17.475
+ddr5,a3_B64_whole,lock step,KV batched,MOP4CLXOR/ClosedCAP4,16.259,16.259,17.379,17.463,17.463,17.476,17.463,17.476
+ddr5,a3_B64_whole_i256,lock step,KV batched,RoBaRaCoCh/ClosedCAP4,10.348,9.664,17.561,17.517,17.517,17.527,17.517,17.527
+ddr5,a4_e64k8_t16_uniform,lock step,MoE,MOP4CLXOR/Open,15.720,15.700,15.408,16.696,16.696,17.526,15.408,17.539
+ddr5,a4_e64k8_t4_zipf,lock step,MoE,MOP4CLXOR/Open,15.442,15.419,16.757,17.158,17.158,17.487,16.757,17.500
+ddr5,a4_e8k2_t16_uniform,lock step,MoE,MOP4CLXOR/Open,15.157,15.140,17.571,17.507,17.507,17.553,17.571,17.465
+ddr5,a4_e8k2_t1_uniform,lock step,MoE,MOP4CLXOR/Closed,17.136,17.041,17.361,17.525,17.500,17.524,17.361,17.304
+ddr5,a5_overlap_B16_ctx1K,lock step,decode step,MOP4CLXOR/Open,15.764,15.732,17.394,17.460,17.460,17.276,17.406,16.936
+ddr5,a5_serial_B16_ctx1K,lock step,decode step,MOP4CLXOR/Open,15.625,15.623,17.351,17.485,17.485,17.290,17.389,16.922
+ddr5,a5_serial_B16_ctx1K_i256,lock step,decode step,MOP4CLXOR/Open,5.511,5.511,17.468,17.455,17.455,17.479,17.464,17.466
+ddr5,a5_serial_B16_ctx8K,lock step,decode step,MOP4CLXOR/ClosedCAP4,15.506,15.506,17.336,17.451,17.450,17.394,17.396,17.231
+ddr5,a5_serial_B1_ctx1K,lock step,decode step,MOP4CLXOR/ClosedCAP16,15.298,15.277,16.800,17.281,17.270,17.309,16.824,16.715
+ddr5,a5_serial_B64_ctx1K,lock step,decode step,MOP4CLXOR/Open,15.733,15.727,17.341,17.468,17.468,17.358,17.398,17.096
+ddr5,a3_B16_per_head_i256_dr02,drift 2%,KV batched,MOP4CLXOR/Closed,17.538,17.528,17.555,17.523,17.523,17.523,17.523,17.523
+ddr5,a3_B16_whole_dr02,drift 2%,KV batched,MOP4CLXOR/ClosedCAP4,17.290,17.290,17.369,17.450,17.448,17.463,17.450,17.463
+ddr5,a3_B4_whole_dr02,drift 2%,KV batched,MOP4CLXOR/ClosedCAP4,17.292,17.292,17.363,17.519,17.485,17.510,17.519,17.510
+ddr5,a3_B64_per_head_dr02,drift 2%,KV batched,MOP4CLXOR/Open,17.567,17.567,17.567,17.462,17.462,17.458,17.462,17.458
+ddr5,a3_B64_whole_dr02,drift 2%,KV batched,MOP4CLXOR/ClosedCAP4,17.279,17.279,17.366,17.462,17.462,17.457,17.462,17.457
+ddr5,a3_B64_whole_i256_dr02,drift 2%,KV batched,MOP4CLXOR/Closed,17.066,17.037,17.551,17.523,17.523,17.520,17.523,17.520
+ddr5,a4_e64k8_t16_uniform_dr02,drift 2%,MoE,MOP4CLXOR/ClosedCAP4,17.218,17.218,17.381,17.486,17.486,17.456,17.381,17.357
+ddr5,a4_e64k8_t4_zipf_dr02,drift 2%,MoE,MOP4CLXOR/ClosedCAP4,17.274,17.274,17.363,17.488,17.488,17.447,17.363,17.350
+ddr5,a4_e8k2_t16_uniform_dr02,drift 2%,MoE,MOP4CLXOR/ClosedCAP4,17.316,17.316,17.355,17.509,17.500,17.482,17.354,17.362
+ddr5,a4_e8k2_t1_uniform_dr02,drift 2%,MoE,MOP4CLXOR/Closed,17.394,17.391,17.406,17.541,17.514,17.552,17.405,17.405
+ddr5,a5_overlap_B16_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/ClosedCAP4,16.834,16.834,17.364,17.474,17.474,17.467,17.387,17.380
+ddr5,a5_serial_B16_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/ClosedCAP4,16.858,16.858,17.337,17.428,17.429,17.448,17.352,17.352
+ddr5,a5_serial_B16_ctx1K_i256_dr02,drift 2%,decode step,MOP4CLXOR/Closed,13.053,13.007,17.498,17.442,17.444,17.508,17.491,17.529
+ddr5,a5_serial_B16_ctx8K_dr02,drift 2%,decode step,MOP4CLXOR/ClosedCAP4,17.088,17.088,17.353,17.439,17.438,17.455,17.407,17.400
+ddr5,a5_serial_B1_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/ClosedCAP4,16.771,16.771,17.245,17.283,17.271,17.463,17.237,17.289
+ddr5,a5_serial_B64_ctx1K_dr02,drift 2%,decode step,MOP4CLXOR/Open,16.769,16.767,17.364,17.435,17.435,17.464,17.399,17.407

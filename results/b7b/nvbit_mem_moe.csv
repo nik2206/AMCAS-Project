@@ -1,0 +1,3 @@
+capture,launch,matched idx,kernel,grid,ctas,first-wave ctas,kernel us,cta dur us p50,cta dur us p10,cta dur us p90,first-wave start skew us p90,d_dur (first wave),load sectors (unique),bytes per cta p50,d_rate,start skew B p50,start skew B p90,pos spread p10-p90 B,granule B (cta contiguous run),trace pages (2 MiB),trace
+mem_moe.bin,8206,864,fused_moe_kernel,2176x1x1,2176,48,4.78e+06,1.299e+05,311.7,1.507e+05,0.128,0.08846,13898082,3.383e+05,1.356,6.858e+06,1.1e+07,5.905e+05,282.5,224,data/traces/b7b/mem_moe.bin_L8206.trace
+mem_moe.bin,8208,865,fused_moe_kernel,2176x1x1,2176,48,2.872e+06,7.839e+04,303.6,9.112e+04,1.024,0.1057,6957362,2.019e+05,1.686,4.139e+06,6.598e+06,3.47e+05,302.8,119,data/traces/b7b/mem_moe.bin_L8208.trace

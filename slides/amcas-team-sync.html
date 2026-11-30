@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMCAS Team Sync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME TOKENS
+   Change these to restyle the whole deck.
+   hit / miss / conflict double as the DRAM
+   semantics used in every diagram.
+   =========================================== */
+:root {
+    --stage-bg: #050807;
+    --slide-bg: #0C1210;
+    --die: #121A17;
+    --die-2: #17211D;
+    --line: #22302B;
+    --line-2: #34463F;
+    --text: #E8EFEA;
+    --text-2: #C5D1CB;
+    --dim: #7F918A;
+    --hit: #7CF5C0;
+    --miss: #FFB000;
+    --conf: #FF5A4E;
+    /* chart series (identity, fixed order) */
+    --s-base: #5E6E68;
+    --s-prior: #8FB3E0;
+    --s-prop: #7CF5C0;
+
+    --font-display: 'Big Shoulders Display', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The deck is dark by design in both colour schemes */
+:root { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   (viewport-base.css, included in full)
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===========================================
+   SLIDE SURFACE
+   Die-like background: soft glow + scanlines.
+   =========================================== */
+.slide {
+    color: var(--text);
+    font-family: var(--font-body);
+    background: radial-gradient(1300px 900px at 78% 40%, #13201B 0%, var(--slide-bg) 62%);
+}
+.slide::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, rgba(124,245,192,.022) 0 1px, transparent 1px 6px);
+}
+
+/* ===========================================
+   CHROME: top bar on every content slide
+   =========================================== */
+.chrome {
+    position: absolute; left: 100px; right: 100px; top: 52px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: var(--font-mono); font-size: 20px; color: var(--dim); letter-spacing: .05em;
+}
+.chrome b { color: var(--hit); font-weight: 500; }
+
+/* Content frame: everything below the chrome */
+.frame { position: absolute; left: 100px; right: 100px; top: 112px; bottom: 80px; }
+
+/* ===========================================
+   TYPOGRAPHY
+   =========================================== */
+.kicker { font-family: var(--font-mono); font-size: 22px; color: var(--hit); letter-spacing: .08em; text-transform: uppercase; }
+h2.t {
+    font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+    font-size: 92px; line-height: .92; letter-spacing: .005em; margin-top: 10px;
+}
+h2.t em { font-style: normal; color: var(--hit); }
+.lede { font-size: 30px; line-height: 1.4; color: var(--text-2); margin-top: 22px; max-width: 1400px; }
+h3 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 40px; letter-spacing: .01em; line-height: 1; }
+p, li { font-size: 25px; line-height: 1.42; color: var(--text-2); }
+strong { color: var(--text); font-weight: 600; }
+.mono { font-family: var(--font-mono); }
+.small { font-size: 21px; line-height: 1.4; color: var(--dim); }
+.hl { color: var(--hit); } .am { color: var(--miss); } .rd { color: var(--conf); }
+
+/* ===========================================
+   COMPONENTS: cards, tags, tables
+   =========================================== */
+.card { background: rgba(18,26,23,.88); border: 1.5px solid var(--line); padding: 30px 34px; }
+.card.hot { border-color: var(--line-2); }
+.tag {
+    display: inline-block; font-family: var(--font-mono); font-size: 18px; letter-spacing: .06em;
+    padding: 4px 12px; border: 1.5px solid currentColor; text-transform: uppercase;
+}
+ul.dots { list-style: none; }
+ul.dots li { position: relative; padding-left: 30px; margin-top: 12px; }
+ul.dots li::before { content: ""; position: absolute; left: 0; top: 14px; width: 12px; height: 12px; background: var(--hit); }
+ul.dots.am li::before { background: var(--miss); }
+ul.dots.rd li::before { background: var(--conf); }
+
+table.grid-t { width: 100%; border-collapse: collapse; }
+table.grid-t th {
+    font-family: var(--font-mono); font-weight: 500; font-size: 18px; color: var(--dim);
+    text-transform: uppercase; letter-spacing: .06em; text-align: left; padding: 0 16px 14px 0;
+    border-bottom: 1.5px solid var(--line-2);
+}
+table.grid-t td { font-size: 23px; color: var(--text-2); padding: 15px 16px 15px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.grid-t td.n, table.grid-t th.n { text-align: right; font-family: var(--font-mono); padding-left: 18px; }
+table.grid-t tr.me td { color: var(--text); background: rgba(124,245,192,.07); }
+table.grid-t td b { color: var(--text); font-weight: 600; }
+
+/* ===========================================
+   BANK GRID (signature device)
+   8×8 = the 64 banks of one HBM3 channel.
+   Cells get .h (hit) .m (miss) .c (conflict).
+   =========================================== */
+.banks { display: grid; gap: 10px; }
+.banks i { display: block; border: 1px solid var(--line); background: #0E1513; transition: background .25s, box-shadow .25s; }
+.banks i.h { background: var(--hit); box-shadow: 0 0 18px rgba(124,245,192,.5); border-color: var(--hit); }
+.banks i.m { background: var(--miss); box-shadow: 0 0 18px rgba(255,176,0,.4); border-color: var(--miss); }
+.banks i.c { background: var(--conf); box-shadow: 0 0 18px rgba(255,90,78,.45); border-color: var(--conf); }
+.banks i.q { background: rgba(255,90,78,.25); border-color: var(--conf); }
+
+/* ===========================================
+   BIT-FIELD DIAGRAM (address mappings)
+   Segment width ∝ number of bits.
+   =========================================== */
+.bits { display: flex; gap: 3px; height: 62px; font-family: var(--font-mono); font-size: 17px; }
+.bits span { display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--line-2); color: var(--text-2); white-space: nowrap; }
+.bits .col { background: #18231F; }
+.bits .bk { background: rgba(124,245,192,.16); border-color: rgba(124,245,192,.55); color: var(--text); }
+.bits .row { background: #0F1714; color: var(--dim); }
+.bits-cap { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 16px; color: var(--dim); margin-top: 6px; }
+
+/* ===========================================
+   HORIZONTAL BAR CHART
+   Value labels in text ink, never series color.
+   =========================================== */
+.hbars { display: grid; gap: 14px; }
+.hbar { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 18px; }
+.hbar .lab { font-size: 22px; color: var(--text-2); text-align: right; line-height: 1.2; }
+.hbar .lab small { display: block; font-family: var(--font-mono); font-size: 16px; color: var(--dim); }
+.hbar .trk { position: relative; height: 40px; }
+.hbar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; width: 0; transition: width 1s var(--ease); }
+.slide.visible .hbar .fill { width: var(--w); }
+.hbar .val { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 22px; color: var(--text); white-space: nowrap; left: calc(var(--w) + 14px); }
+.peak { position: absolute; top: -10px; bottom: -10px; border-left: 2px dashed var(--line-2); }
+.peak span { position: absolute; bottom: -34px; left: -60px; width: 120px; text-align: center; font-family: var(--font-mono); font-size: 15px; color: var(--dim); }
+
+/* Legend: always present for ≥ 2 series */
+.legend { display: flex; gap: 30px; font-family: var(--font-mono); font-size: 18px; color: var(--dim); }
+.legend span::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -2px; background: var(--c); }
+
+/* ===========================================
+   REVEAL ANIMATION
+   Children with .rv fade up when the slide
+   becomes visible; --d sets the stagger step.
+   =========================================== */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 90ms + 80ms); }
+.slide.visible .rv { opacity: 1; transform: none; }
+.static .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+.static .hbar .fill, .static .vbar .fill { transition: none !important; }
+
+/* ===========================================
+   SLIDE 1: TITLE
+   =========================================== */
+.s-title h1 {
+    position: absolute; left: 96px; top: 230px; width: 900px;
+    font-family: var(--font-display); font-weight: 900; font-size: 176px; line-height: .86; text-transform: uppercase;
+}
+.s-title h1 span { display: block; }
+.s-title h1 span:nth-child(2) { color: var(--hit); }
+.s-title .sub { position: absolute; left: 100px; top: 800px; width: 860px; font-size: 30px; line-height: 1.45; color: var(--text-2); }
+.s-title .die { position: absolute; right: 110px; top: 170px; width: 720px; height: 720px; border: 1.5px solid var(--line); background: var(--die); padding: 40px; }
+.s-title .die .lab { position: absolute; left: 40px; top: -34px; font-family: var(--font-mono); font-size: 18px; color: var(--dim); }
+.s-title .die .banks { grid-template-columns: repeat(8, 1fr); height: 100%; }
+.s-title .legend { position: absolute; right: 110px; top: 920px; }
+
+/* ===========================================
+   SLIDE 2: PIPELINE
+   =========================================== */
+.pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 54px; }
+.pipe .st { position: relative; padding: 30px 34px 30px 34px; border: 1.5px solid var(--line); background: rgba(18,26,23,.88); margin-right: 40px; min-height: 290px; }
+.pipe .st:last-child { margin-right: 0; }
+.pipe .st:not(:last-child)::after { content: "→"; position: absolute; right: -36px; top: 50%; transform: translateY(-50%); font-size: 34px; color: var(--hit); font-family: var(--font-mono); }
+.pipe .no { font-family: var(--font-mono); font-size: 20px; color: var(--hit); }
+.pipe h3 { margin: 10px 0 14px; }
+.pipe p { font-size: 22px; }
+.road { display: grid; grid-template-columns: 1.1fr 1fr 1.25fr; gap: 0; margin-top: 46px; border: 1.5px solid var(--line); }
+.road > div { padding: 24px 30px; border-right: 1.5px solid var(--line); }
+.road > div:last-child { border-right: 0; background: rgba(124,245,192,.06); }
+.road .kicker { margin-bottom: 10px; }
+.road .big { font-family: var(--font-display); font-weight: 900; font-size: 54px; line-height: 1; color: var(--text); }
+.road .big small { font-family: var(--font-mono); font-weight: 400; font-size: 18px; color: var(--dim); margin-left: 10px; }
+
+/* ===========================================
+   SLIDE 3: DRAM BASICS
+   =========================================== */
+.bank-pic { position: absolute; left: 0; top: 250px; width: 700px; }
+.bank-pic .rows { display: grid; gap: 6px; }
+.bank-pic .rows i { display: block; height: 34px; border: 1px solid var(--line); background: #0F1714; }
+.bank-pic .rows i.open { background: rgba(124,245,192,.18); border-color: var(--hit); }
+.bank-pic .buf { margin-top: 26px; height: 64px; border: 2px solid var(--hit); background: rgba(124,245,192,.12); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 22px; color: var(--hit); }
+.bank-pic .arrow { text-align: center; font-family: var(--font-mono); color: var(--hit); font-size: 22px; margin-top: 10px; }
+.cases { position: absolute; left: 790px; right: 0; top: 250px; display: grid; gap: 22px; }
+.case { display: grid; grid-template-columns: 70px 220px 1fr 150px; align-items: center; gap: 24px; padding: 22px 28px; border: 1.5px solid var(--line); background: rgba(18,26,23,.88); }
+.case .sw { width: 54px; height: 54px; }
+.case h3 { font-size: 46px; }
+.case .steps { font-family: var(--font-mono); font-size: 21px; color: var(--text-2); }
+.case .sp { font-family: var(--font-mono); font-size: 20px; color: var(--dim); text-align: right; }
+.basics-note { position: absolute; left: 790px; right: 0; top: 640px; }
+
+/* ===========================================
+   SLIDE 5: TRAFFIC STRIPS
+   =========================================== */
+.strips { display: grid; gap: 18px; margin-top: 40px; }
+.strip { display: grid; grid-template-columns: 260px 1fr 380px; align-items: center; gap: 26px; }
+.strip .nm { font-family: var(--font-display); font-weight: 700; font-size: 34px; text-transform: uppercase; text-align: right; }
+.strip .cells { display: grid; grid-template-columns: repeat(64, 1fr); gap: 3px; height: 44px; }
+.strip .cells i { display: block; background: #0F1714; border: 1px solid var(--line); }
+.strip .cells i.a { background: var(--hit); border-color: var(--hit); }
+.strip .cells i.b { background: var(--s-prior); border-color: var(--s-prior); }
+.strip .cells i.c { background: var(--miss); border-color: var(--miss); }
+.strip .cells i.d { background: var(--conf); border-color: var(--conf); }
+.strip .ds { font-size: 21px; color: var(--dim); line-height: 1.35; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 44px; }
+.three .card h3 { margin-bottom: 14px; }
+
+/* ===========================================
+   SLIDE 8: LOCK-STEP DIAGRAM
+   =========================================== */
+.ls { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.ls .banks { grid-template-columns: repeat(4, 64px); grid-auto-rows: 64px; gap: 10px; }
+.ls .cap { font-family: var(--font-mono); font-size: 19px; color: var(--dim); margin-top: 14px; line-height: 1.4; }
+.streams { font-family: var(--font-mono); font-size: 19px; color: var(--text-2); margin-bottom: 18px; line-height: 1.55; }
+.streams b { color: var(--hit); font-weight: 500; }
+
+/* ===========================================
+   SLIDE 9: ROOT-CAUSE CARDS
+   =========================================== */
+.rc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.rc .card { min-height: 420px; }
+.rc .id { font-family: var(--font-display); font-weight: 900; font-size: 88px; line-height: .9; }
+.rc h3 { margin: 12px 0 14px; font-size: 38px; }
+.rc .cost { margin-top: 18px; font-family: var(--font-mono); font-size: 20px; }
+.peakbar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 34px; }
+.peakbar div { border-top: 3px solid var(--line-2); padding-top: 12px; }
+.peakbar b { display: block; font-family: var(--font-display); font-weight: 900; font-size: 46px; color: var(--text); }
+.peakbar span { font-size: 19px; color: var(--dim); }
+
+/* ===========================================
+   SLIDES 10–11: PROPOSAL
+   =========================================== */
+.ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 36px; }
+.ideas .n { font-family: var(--font-display); font-weight: 900; font-size: 64px; color: var(--hit); line-height: 1; }
+.ideas h3 { margin: 10px 0 12px; font-size: 34px; }
+.ideas p { font-size: 23px; }
+.xor-row { display: flex; gap: 16px; align-items: center; margin-top: 18px; font-family: var(--font-mono); font-size: 19px; color: var(--dim); }
+.xor-row b { color: var(--miss); font-weight: 500; }
+.ladder { display: flex; align-items: flex-end; gap: 22px; height: 300px; margin-top: 10px; }
+.ladder .rung { flex: 1; border: 1.5px solid var(--line-2); background: rgba(124,245,192,.08); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 16px; }
+.ladder .rung b { font-family: var(--font-display); font-weight: 900; font-size: 72px; color: var(--text); line-height: 1; }
+.ladder .rung span { font-family: var(--font-mono); font-size: 17px; color: var(--dim); margin-top: 6px; text-align: center; }
+.vote { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.vote .v { font-family: var(--font-mono); font-size: 26px; text-align: center; padding: 2px 0; border: 1.5px solid currentColor; }
+.vote p { font-size: 23px; }
+
+/* ===========================================
+   SLIDE 14: VERTICAL GROUPED BARS
+   =========================================== */
+.vchart { position: relative; height: 420px; margin-top: 30px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; align-items: end; padding-left: 64px; }
+.vchart .axis { position: absolute; left: 64px; right: 0; border-top: 1px solid var(--line); }
+.vchart .axis.one { border-top: 2px dashed var(--text-2); }
+.vchart .axis span { position: absolute; left: -64px; top: -12px; width: 52px; text-align: right; font-family: var(--font-mono); font-size: 16px; color: var(--dim); }
+.vchart .grp { display: flex; gap: 6px; align-items: flex-end; height: 100%; justify-content: center; position: relative; z-index: 1; }
+.vbar { width: 70px; position: relative; height: 100%; display: flex; align-items: flex-end; }
+.vbar .fill { width: 100%; height: 0; border-radius: 4px 4px 0 0; transition: height 1s var(--ease); }
+.slide.visible .vbar .fill { height: var(--h); }
+.vbar .val { position: absolute; left: 4px; right: 4px; background: var(--die); z-index: 2; bottom: calc(var(--h) + 8px); text-align: center; font-family: var(--font-mono); font-size: 19px; color: var(--text); }
+.vlabels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; padding-left: 64px; margin-top: 12px; }
+.vlabels div { text-align: center; font-family: var(--font-mono); font-size: 18px; color: var(--text-2); line-height: 1.3; }
+.vlabels small { display: block; color: var(--dim); font-size: 16px; }
+
+/* ===========================================
+   SLIDE 15: NEXT STEPS
+   =========================================== */
+.steps { counter-reset: s 1; }
+.stp { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.stp .k { font-family: var(--font-display); font-weight: 900; font-size: 46px; color: var(--hit); line-height: 1; }
+.stp h3 { font-size: 30px; }
+.stp p { font-size: 21px; margin-top: 4px; }
+
+/* ===========================================
+   DECK CHROME OUTSIDE THE STAGE
+   Progress bar + inline-edit controls.
+   =========================================== */
+.progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--hit); z-index: 900; transition: width .4s var(--ease); }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle {
+    position: fixed; top: 18px; left: 18px; z-index: 10001; opacity: 0; pointer-events: none; transition: opacity .3s ease;
+    font-family: var(--font-mono); font-size: 14px; color: var(--slide-bg); background: var(--hit); border: 0; padding: 8px 14px; cursor: pointer;
+}
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+body.editing [contenteditable="true"] { outline: 1px dashed rgba(124,245,192,.6); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<script>if (location.hash.startsWith('#static')) document.documentElement.classList.add('static');</script>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- =========================================================
+     01 · TITLE
+     ========================================================= -->
+<section class="slide s-title" data-title="Title">
+  <div class="chrome"><span><b>AMCAS</b> · team sync</span><span>HBM3 · 1 channel · 64 banks</span><span>Nov 2026</span></div>
+  <h1 class="rv"><span>Keeping</span><span>64 banks</span><span>busy</span></h1>
+  <p class="sub rv" style="--d:2">DRAM address mapping and row-buffer policy for LLM decode traffic: what breaks, what we built, what survived.</p>
+  <div class="die rv" style="--d:1"><div class="lab">ch0 · 2 PC × 2 SID × 4 BG × 4 BA</div><div class="banks" id="titleBanks"></div></div>
+  <div class="legend rv" style="--d:3"><span style="--c:var(--hit)">row hit</span><span style="--c:var(--miss)">miss</span><span style="--c:var(--conf)">conflict</span></div>
+</section>
+
+<!-- =========================================================
+     02 · OVERVIEW & METHOD
+     ========================================================= -->
+<section class="slide" data-title="Overview">
+  <div class="chrome"><span><b>AMCAS</b> · overview</span><span>02 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">The question</div>
+    <h2 class="t rv" style="--d:1">One question, <em>8,643 simulations</em></h2>
+    <p class="lede rv" style="--d:2">How well do today's DRAM <strong>address mappings</strong> and <strong>row-buffer policies</strong> handle LLM inference traffic, and can we design better ones?</p>
+    <div class="pipe">
+      <div class="st rv" style="--d:3"><div class="no">01</div><h3>Make a trace</h3><p>A list of memory addresses in the order a GPU would read them (~2M reads). Patterns: sequential, random, chunked, KV cache, MoE, full decode step.</p></div>
+      <div class="st rv" style="--d:4"><div class="no">02</div><h3>Simulate</h3><p><strong>Ramulator2</strong>, cycle-accurate. HBM3, one channel, 64 banks, 1 KB rows, peak <strong>51.2 GB/s</strong>.</p></div>
+      <div class="st rv" style="--d:5"><div class="no">03</div><h3>Sweep</h3><p>Every trace × mapping × row policy × 3 random seeds. One YAML config per experiment.</p></div>
+      <div class="st rv" style="--d:6"><div class="no">04</div><h3>Measure</h3><p>Row-hit rate, <strong>bandwidth</strong> (the number that matters most) and read latency.</p></div>
+    </div>
+    <div class="road rv" style="--d:7">
+      <div><div class="kicker">Part A · A0–A5</div><div class="big">1,917<small>runs</small></div><p class="small">Stress-test the existing designs and find why they lose bandwidth.</p></div>
+      <div><div class="kicker">Part B · B1–B3</div><div class="big">3,030<small>runs</small></div><p class="small">Propose a new mapping + policy and compare head-to-head.</p></div>
+      <div><div class="kicker">Reality check · B4a</div><div class="big">3,696<small>runs</small></div><p class="small">Does it still hold when concurrent streams drift apart?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     03 · DRAM BASICS
+     ========================================================= -->
+<section class="slide" data-title="DRAM basics">
+  <div class="chrome"><span><b>AMCAS</b> · background</span><span>03 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Background</div>
+    <h2 class="t rv" style="--d:1">DRAM in <em>one slide</em></h2>
+    <div class="bank-pic rv" style="--d:2">
+      <div class="small mono" style="margin-bottom:12px">ONE BANK = A GRID OF 1 KB ROWS</div>
+      <div class="rows"><i></i><i></i><i class="open"></i><i></i><i></i><i></i></div>
+      <div class="arrow">↓ copy the whole row ↓</div>
+      <div class="buf">ROW BUFFER · one open row per bank</div>
+    </div>
+    <div class="cases">
+      <div class="case rv" style="--d:3"><div class="sw" style="background:var(--hit)"></div><h3>Hit</h3><div class="steps">row already open → read</div><div class="sp">fast</div></div>
+      <div class="case rv" style="--d:4"><div class="sw" style="background:var(--miss)"></div><h3>Miss</h3><div class="steps">nothing open → ACT → read</div><div class="sp">slower</div></div>
+      <div class="case rv" style="--d:5"><div class="sw" style="background:var(--conf)"></div><h3>Conflict</h3><div class="steps">other row open → PRE → ACT → read</div><div class="sp">slowest</div></div>
+    </div>
+    <div class="basics-note card rv" style="--d:6">
+      <p><strong>Locality is not enough.</strong> The 64 banks can all work at once, and banks are grouped in 4s with extra waiting between back-to-back reads to the same group. Fast memory needs <span class="hl">row hits</span> <em>and</em> <span class="hl">many banks busy at the same time</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     04 · THE TWO KNOBS
+     ========================================================= -->
+<section class="slide" data-title="Two knobs">
+  <div class="chrome"><span><b>AMCAS</b> · background</span><span>04 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Background</div>
+    <h2 class="t rv" style="--d:1">Two knobs <em>we can turn</em></h2>
+    <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:36px;margin-top:34px">
+      <div class="card rv" style="--d:2">
+        <h3>① Address mapping</h3>
+        <p style="margin:8px 0 22px">Which bits of an address pick the bank, the row and the column. Low bits change fastest, so they decide where <em>neighbouring</em> data goes. Bits listed low → high, in 32 B units.</p>
+        <div class="mono small" style="color:var(--text)">RoBaRaCoCh</div>
+        <div class="bits"><span class="col" style="flex:5">Col ×5</span><span class="bk" style="flex:1.4">PC</span><span class="bk" style="flex:1.4">SID</span><span class="bk" style="flex:2">BG</span><span class="bk" style="flex:2">BA</span><span class="row" style="flex:7">Row ×14</span></div>
+        <p class="small" style="margin:6px 0 18px">fills a whole 1 KB row in one bank first → <span class="hl">high hit rate</span>, little parallelism</p>
+        <div class="mono small" style="color:var(--text)">MOP4CLXOR</div>
+        <div class="bits"><span class="col" style="flex:2.2">Col ×2</span><span class="bk" style="flex:1.4">PC</span><span class="bk" style="flex:1.4">SID</span><span class="bk" style="flex:2">BG</span><span class="bk" style="flex:2">BA</span><span class="col" style="flex:3">Col ×3</span><span class="row" style="flex:7">Row ×14</span></div>
+        <p class="small" style="margin:6px 0 18px">only 128 B per bank, then the next bank (+ XOR scrambling) → <span class="hl">high parallelism</span>, few hits</p>
+        <div class="mono small" style="color:var(--text)">ChRaBaRoCo</div>
+        <p class="small" style="margin-top:4px">fills one bank before the next; a 256 MB footprint only touches 16 of 64 banks → lower bound</p>
+      </div>
+      <div class="card rv" style="--d:3">
+        <h3>② Row-buffer policy</h3>
+        <p style="margin:8px 0 18px">How long a bank keeps its row open.</p>
+        <table class="grid-t">
+          <tr><th>Policy</th><th>Closes the row…</th></tr>
+          <tr><td><b>Open</b></td><td>only when another row is needed</td></tr>
+          <tr><td><b>Closed</b></td><td>right after each access</td></tr>
+          <tr><td><b>CAP n</b></td><td>after n accesses to that bank (CAP4 = Ramulator default)</td></tr>
+        </table>
+        <p style="margin-top:22px">Open wins if the next read is in the same row. Closed wins if it's elsewhere: it turns slow conflicts into cheaper misses.</p>
+        <p class="small" style="margin-top:16px">Baselines in every experiment: the 3 mappers × Open / Closed / CAP4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     05 · WHY LLM TRAFFIC IS DIFFERENT
+     ========================================================= -->
+<section class="slide" data-title="LLM traffic">
+  <div class="chrome"><span><b>AMCAS</b> · background</span><span>05 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Background</div>
+    <h2 class="t rv" style="--d:1">LLM decode isn't <em>a classic benchmark</em></h2>
+    <div class="strips">
+      <div class="strip rv" style="--d:2"><div class="nm">Sequential</div><div class="cells" data-pat="seq"></div><div class="ds">one long stream; textbook case</div></div>
+      <div class="strip rv" style="--d:3"><div class="nm">Random</div><div class="cells" data-pat="rand"></div><div class="ds">scattered single lines</div></div>
+      <div class="strip rv" style="--d:4"><div class="nm" style="color:var(--hit)">LLM decode</div><div class="cells" data-pat="llm"></div><div class="ds"><strong>chunks + random jumps</strong>, several streams at once (one colour each)</div></div>
+    </div>
+    <div class="three">
+      <div class="card rv" style="--d:5"><h3>KV cache</h3><p>Keys/values of every past token, stored in fixed-size <strong>blocks</strong> scattered in memory (vLLM paging). Read a block start to end, then jump. Some kernels read <strong>one head at a time</strong>: 256 B pieces, 2 KB apart.</p></div>
+      <div class="card rv" style="--d:6"><h3>MoE experts</h3><p>Each token uses only a few "expert" sub-networks, chosen at run time. Their weights are big contiguous regions read from wherever routing points.</p></div>
+      <div class="card rv" style="--d:7"><h3>Many streams</h3><p>A batch of sequences, many experts, many GPU thread blocks (CTAs), all reading <strong>at the same time</strong>. We model them as taking turns, 1 KB or 256 B each.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     06 · PART A EXPERIMENTS
+     ========================================================= -->
+<section class="slide" data-title="Part A experiments">
+  <div class="chrome"><span><b>AMCAS</b> · part A · characterisation</span><span>06 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Part A</div>
+    <h2 class="t rv" style="--d:1">Stress-testing <em>the existing designs</em></h2>
+    <p class="lede rv" style="--d:2">Six experiments, simple to realistic. Each one: 3 baseline mappers × 3 policies × seeds 0–2.</p>
+    <table class="grid-t rv" style="--d:3;margin-top:30px">
+      <tr><th style="width:90px">Exp</th><th style="width:430px">Traffic</th><th>What we varied</th><th class="n" style="width:120px">Runs</th></tr>
+      <tr><td class="mono hl">A0</td><td><b>Sanity check</b>: pure sequential vs pure random</td><td>nothing; reference lines for later</td><td class="n">54</td></tr>
+      <tr><td class="mono hl">A1</td><td><b>Chunked-random</b>: read C bytes, then jump</td><td>chunk size C = 64 B … 64 KB</td><td class="n">297</td></tr>
+      <tr><td class="mono hl">A2</td><td><b>One sequence's KV cache</b> (Llama-3-8B, 4K ctx)</td><td>block size 8/16/32 · block placement · whole-block vs per-head reads</td><td class="n">486</td></tr>
+      <tr><td class="mono hl">A3</td><td><b>Batched decode</b>: B sequences at once</td><td>B = 1/4/16/64 · streams switch every 1 KB or 256 B</td><td class="n">378</td></tr>
+      <tr><td class="mono hl">A4</td><td><b>MoE expert weights</b> (Mixtral- / OLMoE-like)</td><td>8 experts top-2 vs 64 top-8 · tokens per step · uniform vs skewed routing</td><td class="n">432</td></tr>
+      <tr><td class="mono hl">A5</td><td><b>Full MoE decode step</b>: attention + KV + experts</td><td>batch · context length · phases serial vs overlapped</td><td class="n">270</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- =========================================================
+     07 · SINGLE-STREAM LESSONS (A0–A2)
+     ========================================================= -->
+<section class="slide" data-title="Single-stream lessons">
+  <div class="chrome"><span><b>AMCAS</b> · part A · findings</span><span>07 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Part A · A0–A2</div>
+    <h2 class="t rv" style="--d:1">Two lessons from <em>single streams</em></h2>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:38px">
+      <div class="card rv" style="--d:2">
+        <h3>A0 · one sequential stream</h3>
+        <p class="small" style="margin:6px 0 34px">Same ~96% row hits for all three mappers, but a 4× bandwidth gap (GB/s, Open policy)</p>
+        <div class="hbars" style="position:relative">
+          <div class="peak" style="left:calc(318px + (100% - 318px))"><span>peak 51.2</span></div>
+          <div class="hbar" title="MOP4CLXOR: 33.7 GB/s at 95.5% hits"><div class="lab">MOP4CLXOR<small>95.5% hits</small></div><div class="trk"><div class="fill" style="--w:65.8%;background:var(--s-prop)"></div><div class="val" style="--w:65.8%">33.7</div></div></div>
+          <div class="hbar" title="RoBaRaCoCh: 14.9 GB/s at 96.5% hits"><div class="lab">RoBaRaCoCh<small>96.5% hits</small></div><div class="trk"><div class="fill" style="--w:29.1%;background:var(--s-prop)"></div><div class="val" style="--w:29.1%">14.9</div></div></div>
+          <div class="hbar" title="ChRaBaRoCo: 8.1 GB/s at 96.9% hits"><div class="lab">ChRaBaRoCo<small>96.9% hits</small></div><div class="trk"><div class="fill" style="--w:15.8%;background:var(--s-prop)"></div><div class="val" style="--w:15.8%">8.1</div></div></div>
+        </div>
+        <p style="margin-top:62px">The difference is <strong>how many banks work at once</strong>, not locality. RoBaRaCoCh keeps a 1 KB chunk in one bank group and stays at ~16 GB/s even at 97% hits.</p>
+      </div>
+      <div class="card rv" style="--d:3">
+        <h3>Best policy = per-bank run length</h3>
+        <p style="margin:8px 0 18px">"Run length" = how many reads a bank gets in a row before the stream moves on.</p>
+        <table class="grid-t">
+          <tr><th>Run length</th><th>Best policy</th><th>Example</th></tr>
+          <tr><td class="mono">2 reads</td><td><b>Closed</b></td><td>MOP4CLXOR, per-head KV</td></tr>
+          <tr><td class="mono">4 reads</td><td><b>CAP4</b></td><td>MOP4CLXOR, whole blocks</td></tr>
+          <tr><td class="mono">32 reads</td><td><b>Open</b></td><td>RoBaRaCoCh, whole blocks</td></tr>
+        </table>
+        <ul class="dots am" style="margin-top:20px">
+          <li>The wrong fixed policy costs <strong>10–45%</strong>.</li>
+          <li>Per-head KV reads: best bandwidth <strong>34.0 → 25.2 GB/s (−26%)</strong>.</li>
+          <li>How scattered the KV blocks are: <strong>no effect</strong> (&lt;1 GB/s).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     08 · LOCK-STEP ALIASING (A3–A5)
+     ========================================================= -->
+<section class="slide" data-title="Lock-step aliasing">
+  <div class="chrome"><span><b>AMCAS</b> · part A · findings</span><span>08 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Part A · A3–A5</div>
+    <h2 class="t rv" style="--d:1">Lesson 3: <em>lock-step aliasing</em></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px">
+      <div class="card rv" style="--d:2">
+        <p style="margin-bottom:22px">Concurrent streams read the <strong>same offset inside their own block</strong> at the same moment. Baseline mappers pick the bank from that offset only, so <strong>everyone queues on one bank group</strong> while the rest sit idle.</p>
+        <div class="ls">
+          <div>
+            <div class="streams">t = 3 KB into each block<br>seq 1 · seq 2 · seq 3 · seq 4</div>
+            <div class="banks" id="lsBad"></div>
+            <div class="cap"><span class="rd">baseline</span>: 1 of 16 bank-group units busy, 4 reads queued</div>
+          </div>
+          <div>
+            <div class="streams">same moment, same offsets<br><b>+ block ID mixed into bank bits</b></div>
+            <div class="banks" id="lsGood"></div>
+            <div class="cap"><span class="hl">hashed</span>: 4 different units serve in parallel</div>
+          </div>
+        </div>
+      </div>
+      <div class="card rv" style="--d:3">
+        <h3>Best baseline, GB/s</h3>
+        <p class="small" style="margin:6px 0 30px">Hit rates barely move; the loss is parallelism</p>
+        <div class="hbars">
+          <div class="hbar" title="1 KV stream: 34.1 GB/s"><div class="lab">1 KV stream<small>A3, B = 1</small></div><div class="trk"><div class="fill" style="--w:66.6%;background:var(--s-base)"></div><div class="val" style="--w:66.6%">34.1</div></div></div>
+          <div class="hbar" title="64 streams switching every 1 KB: 22.0 GB/s"><div class="lab">64 streams<small>switch every 1 KB</small></div><div class="trk"><div class="fill" style="--w:43%;background:var(--s-base)"></div><div class="val" style="--w:43%">22.0  −36%</div></div></div>
+          <div class="hbar" title="64 streams switching every 256 B: 9.4 GB/s"><div class="lab">64 streams<small>switch every 256 B</small></div><div class="trk"><div class="fill" style="--w:18.4%;background:var(--s-base)"></div><div class="val" style="--w:18.4%">9.4  −72%</div></div></div>
+          <div class="hbar" title="MoE with ~64 active experts: 17.4 GB/s"><div class="lab">MoE<small>~64 experts at once</small></div><div class="trk"><div class="fill" style="--w:34%;background:var(--s-base)"></div><div class="val" style="--w:34%">17.4</div></div></div>
+          <div class="hbar" title="Full MoE decode step, B = 16: 17.6 GB/s"><div class="lab">Full decode step<small>A5, B = 16</small></div><div class="trk"><div class="fill" style="--w:34.4%;background:var(--s-base)"></div><div class="val" style="--w:34.4%">17.6</div></div></div>
+        </div>
+        <p style="margin-top:28px">Most of the loss is there at <strong>B = 4</strong>. It even hits the dense attention-weight read (8 thread blocks, 8 equal slices).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     09 · DRAWBACKS → ROOT CAUSES
+     ========================================================= -->
+<section class="slide" data-title="Root causes">
+  <div class="chrome"><span><b>AMCAS</b> · part A · conclusion</span><span>09 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Part A · conclusion</div>
+    <h2 class="t rv" style="--d:1">What's wrong with <em>the existing designs</em></h2>
+    <div class="rc">
+      <div class="card rv" style="--d:2"><div class="id rd">R1</div><span class="tag rd">mapping</span><h3>Lock-step aliasing</h3><p>Streams read at the same time collide on the same bank group, because bank bits come only from the offset inside a block.</p><div class="cost rd">−36% to −72% bandwidth</div></div>
+      <div class="card rv" style="--d:3"><div class="id am">R2</div><span class="tag am">mapping</span><h3>Wrong amount per bank</h3><p>RoBaRaCoCh keeps 1 KB in one bank (hits, no parallelism); MOP4CLXOR keeps 128 B (parallelism, no hits below 256 B). LLMs read 128 B–2 KB pieces.</p><div class="cost am">per-head KV −26%</div></div>
+      <div class="card rv" style="--d:4"><div class="id" style="color:var(--s-prior)">R3</div><span class="tag" style="color:var(--s-prior)">policy</span><h3>No single right cap</h3><p>Per-bank run length is 2, 4, 8 or 32 reads depending on mapper and read order, so every fixed policy is wrong somewhere.</p><div class="cost" style="color:var(--s-prior)">10–45% when mismatched</div></div>
+    </div>
+    <div class="rv" style="--d:5;margin-top:34px">
+      <div class="kicker" style="color:var(--dim)">Best baseline as % of peak bandwidth</div>
+      <div class="peakbar">
+        <div><b>66%</b><span>sequential</span></div>
+        <div><b>66%</b><span>KV, whole block</span></div>
+        <div><b>49%</b><span>KV, per head</span></div>
+        <div><b class="rd">18–43%</b><span>batched KV</span></div>
+        <div><b class="am">34–48%</b><span>MoE, ≥ 2 experts</span></div>
+        <div><b class="am">34–38%</b><span>full decode step</span></div>
+      </div>
+    </div>
+    <p class="small rv" style="--d:6;margin-top:24px">Not the problem: block-table fragmentation · total per-bank imbalance · MoE routing skew. &nbsp;→ <span class="hl">Decision: change both the mapping and the policy.</span></p>
+  </div>
+</section>
+
+<!-- =========================================================
+     10 · PROPOSAL ①: KVX128
+     ========================================================= -->
+<section class="slide" data-title="KVX128">
+  <div class="chrome"><span><b>AMCAS</b> · part B · proposal</span><span>10 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Part B · proposal ①</div>
+    <h2 class="t rv" style="--d:1">KVX128: <em>a mapping for LLM traffic</em></h2>
+    <div class="card rv" style="--d:2;margin-top:30px">
+      <div class="mono small" style="color:var(--text);margin-bottom:8px">KVX128 · bits low → high, 32 B units</div>
+      <div class="bits"><span class="col" style="flex:3.4;border-color:var(--hit);color:var(--hit)">Col ×2 · 128 B run</span><span class="bk" style="flex:1.4">PC</span><span class="bk" style="flex:1.4">SID</span><span class="bk" style="flex:2">BG</span><span class="col" style="flex:3">Col ×3</span><span class="bk" style="flex:2">BA</span><span class="row" style="flex:7">Row ×14</span></div>
+      <div class="xor-row"><b>XOR</b> fold(Row) → BG, BA, SID, PC &nbsp;·&nbsp; <b>XOR</b> Col above the run → BG, and BA → PC, SID &nbsp;·&nbsp; stays one-to-one (bijective)</div>
+    </div>
+    <div class="ideas">
+      <div class="card rv" style="--d:3"><div class="n">1</div><h3>Keep 128 B together</h3><p>4 reads stay in one bank row, so small pieces (per-head slices, fine interleaving) still get <strong>row hits</strong>. <span class="am">Fixes R2.</span></p></div>
+      <div class="card rv" style="--d:4"><div class="n">2</div><h3>Rotate the next 128 B</h3><p>Consecutive runs go PC → SID → bank group: one stream spreads over <strong>16 bank-group units</strong>. Column XOR makes 2 KB-strided per-head reads rotate too. <span class="am">Fixes R2.</span></p></div>
+      <div class="card rv" style="--d:5"><div class="n">3</div><h3>Hash the block ID in</h3><p>Row bits say <em>which</em> block / expert / slice. XOR-ing them into the bank bits sends concurrent streams at the same offset to <strong>different bank groups</strong>. <span class="rd">Fixes R1.</span></p></div>
+    </div>
+    <p class="small rv" style="--d:6;margin-top:24px">Idea 3 alone is classic permutation interleaving (Zhang et al., MICRO 2000). We test it separately as the <strong>prior-art control MOP4CLXORX</strong> = MOP4CLXOR + the same row hash.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     11 · PROPOSAL ②: ADAPTIVECAP
+     ========================================================= -->
+<section class="slide" data-title="AdaptiveCAP">
+  <div class="chrome"><span><b>AMCAS</b> · part B · proposal</span><span>11 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Part B · proposal ②</div>
+    <h2 class="t rv" style="--d:1">AdaptiveCAP: <em>each bank learns its cap</em></h2>
+    <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:40px;margin-top:34px">
+      <div class="card rv" style="--d:2">
+        <h3>A ladder per bank</h3>
+        <p style="margin:8px 0 0">Close the row after <strong>4, 8 or 16</strong> accesses. Each bank moves up or down the ladder on its own, two votes per step.</p>
+        <div class="ladder">
+          <div class="rung" style="height:45%"><b>4</b><span>interleaved<br>streams</span></div>
+          <div class="rung" style="height:70%"><b>8</b><span>per-head<br>KV reads</span></div>
+          <div class="rung" style="height:100%;background:rgba(124,245,192,.16)"><b>16</b><span>single<br>stream</span></div>
+        </div>
+        <p class="small" style="margin-top:18px">What it settles on in practice. Variant <span class="mono">Adaptive2_16</span> adds a rung at 2 for random reads.</p>
+      </div>
+      <div class="card rv" style="--d:3">
+        <h3>Votes only on "what if" events</h3>
+        <p class="small" style="margin:6px 0 10px">Only events where a neighbouring cap would have acted differently count.</p>
+        <div class="vote"><div class="v hl">+1</div><p><strong>Premature close</strong>: we closed the row, and the next activation reopened <em>the same row</em>.</p></div>
+        <div class="vote"><div class="v rd">−1</div><p><strong>Low cap was right</strong>: closed at the lowest cap and the next activation went to a <em>different row</em>.</p></div>
+        <div class="vote"><div class="v rd">−1</div><p><strong>Held too long</strong>: a conflict forced the close after the row was kept past the next-lower cap.</p></div>
+        <div class="vote" style="border-bottom:0"><div class="v" style="color:var(--dim)">0</div><p>Anything else; it would have happened at any cap.</p></div>
+        <p class="small" style="margin-top:12px">New C++ row policy in Ramulator2 (<span class="mono">adaptive_cap.cpp</span>). Checked: Adaptive4_4 ≡ ClosedCAP4, bit-identical.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     12 · HOW WE TESTED IT
+     ========================================================= -->
+<section class="slide" data-title="How we tested">
+  <div class="chrome"><span><b>AMCAS</b> · part B · method</span><span>12 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Part B · method</div>
+    <h2 class="t rv" style="--d:1">How we <em>tested it</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:36px">
+      <div class="card rv" style="--d:2"><span class="tag hl">B1 · 405 runs</span><h3 style="margin:16px 0 12px">Screen candidates</h3><p>Offline model first (hit rate + bank-group spread), then Ramulator on 9 traces, seed 0. Variants KV / KVC / KVX with 128 / 256 / 512 B runs. <strong>KVX128 won</strong> (1.42× the oracle, never below it).</p></div>
+      <div class="card rv" style="--d:3"><span class="tag hl">B2 + B3 · 2,625 runs</span><h3 style="margin:16px 0 12px">Head-to-head + ablation</h3><p>25 representative traces from A0–A5 × 3 seeds × 5 mappers × 7 policies (Open, Closed, CAP4/8/16, Adaptive, Adaptive2_16).</p></div>
+      <div class="card rv" style="--d:4"><span class="tag hl">B4a · 3,696 runs</span><h3 style="margin:16px 0 12px">Reality check</h3><p>The 8 multi-stream traces with streams drifting out of step (5 levels) + MoE with real, non-power-of-two expert sizes.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-top:30px">
+      <div class="card rv" style="--d:5">
+        <h3 style="margin-bottom:12px">What we compare against</h3>
+        <table class="grid-t">
+          <tr><td style="width:300px"><b>Oracle baseline</b></td><td>best baseline mapper + policy, picked <em>per trace</em> after the fact. Hardware can't do this, so beating it is strong.</td></tr>
+          <tr><td><b>Best single baseline</b></td><td>one fixed config, best on average: MOP4CLXOR + CAP4</td></tr>
+          <tr><td><b>Prior art</b></td><td>MOP4CLXORX + CAP4 (baseline + row hash)</td></tr>
+        </table>
+      </div>
+      <div class="card rv" style="--d:6">
+        <h3 style="margin-bottom:12px">The remap trick</h3>
+        <p>New mappings run in <strong>unmodified Ramulator</strong>: we rewrite each trace address so that RoBaRaCoCh places it exactly where the new mapping would.</p>
+        <p class="small" style="margin-top:12px">Checked bit-identical against native MOP4CLXOR. Works for one channel only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     13 · B2 / B3 RESULTS
+     ========================================================= -->
+<section class="slide" data-title="B2/B3 results">
+  <div class="chrome"><span><b>AMCAS</b> · part B · results</span><span>13 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">B2 · B3 · 25 traces × 3 seeds</div>
+    <h2 class="t rv" style="--d:1"><em>1.43×</em> the oracle, <em>1.51×</em> the best baseline</h2>
+    <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:36px;margin-top:32px">
+      <div class="card rv" style="--d:2">
+        <h3 style="margin-bottom:6px">Speedup vs oracle, by traffic type</h3><style>.res-t td:first-child{white-space:nowrap} .res-t td{font-size:22px}</style>
+        <p class="small" style="margin-bottom:14px">Geometric mean of bandwidth ratios</p>
+        <table class="grid-t res-t">
+          <tr><th>Config</th><th class="n">Classic</th><th class="n">Chunked</th><th class="n">KV single</th><th class="n">KV batched</th><th class="n">MoE</th><th class="n">Decode</th><th class="n">All</th></tr>
+          <tr><td>Best single baseline</td><td class="n">0.75</td><td class="n">0.83</td><td class="n">0.97</td><td class="n">0.94</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">0.94</td></tr>
+          <tr><td>Prior art (+ row hash)</td><td class="n">0.76</td><td class="n">0.83</td><td class="n">0.96</td><td class="n">1.37</td><td class="n">1.45</td><td class="n">2.00</td><td class="n">1.29</td></tr>
+          <tr class="me"><td><b>KVX128 + Adaptive</b></td><td class="n">0.87</td><td class="n">1.04</td><td class="n">1.11</td><td class="n">1.65</td><td class="n">1.43</td><td class="n">1.99</td><td class="n"><b>1.43</b></td></tr>
+          <tr><td>KVX128 + Adaptive2_16</td><td class="n">1.05</td><td class="n">1.01</td><td class="n">1.11</td><td class="n">1.59</td><td class="n">1.38</td><td class="n">1.93</td><td class="n">1.41</td></tr>
+        </table>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px">
+          <div><div class="big" style="font-family:var(--font-display);font-weight:900;font-size:48px">64.8→78.5%</div><span class="small">row-hit rate</span></div>
+          <div><div style="font-family:var(--font-display);font-weight:900;font-size:48px">−29%</div><span class="small">read latency (−40% decode step)</span></div>
+          <div><div style="font-family:var(--font-display);font-weight:900;font-size:48px">+10.6%</div><span class="small">vs prior art overall; tied on decode step</span></div>
+        </div>
+      </div>
+      <div class="card rv" style="--d:3">
+        <h3 style="margin-bottom:6px">B3 ablation</h3>
+        <p class="small" style="margin-bottom:26px">Geomean vs best single baseline, all 25 traces</p>
+        <div class="hbars" style="gap:18px">
+          <div class="hbar" style="grid-template-columns:190px 1fr" title="Policy only: 0.98×"><div class="lab">Policy only<small>MOP4CLXOR + Adaptive</small></div><div class="trk"><div class="fill" style="--w:49%;background:var(--s-base)"></div><div class="val" style="--w:49%">0.98×</div></div></div>
+          <div class="hbar" style="grid-template-columns:190px 1fr" title="Row hash only (prior art): 1.37×"><div class="lab">Hash only<small>prior art</small></div><div class="trk"><div class="fill" style="--w:68.5%;background:var(--s-prior)"></div><div class="val" style="--w:68.5%">1.37×</div></div></div>
+          <div class="hbar" style="grid-template-columns:190px 1fr" title="Mapping only: 1.38×"><div class="lab">Mapping only<small>KVX128 + CAP4</small></div><div class="trk"><div class="fill" style="--w:69%;background:var(--s-prop);opacity:.55"></div><div class="val" style="--w:69%">1.38×</div></div></div>
+          <div class="hbar" style="grid-template-columns:190px 1fr" title="Both: 1.51×"><div class="lab"><strong>Both</strong><small>KVX128 + Adaptive</small></div><div class="trk"><div class="fill" style="--w:75.5%;background:var(--s-prop)"></div><div class="val" style="--w:75.5%">1.51×</div></div></div>
+        </div>
+        <p style="margin-top:26px;font-size:22px">Each half needs the other. The policy rescues single-sequence KV (0.77 → 1.14). <span class="mono">Adaptive2_16</span> is never below the oracle (worst 0.995×).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     14 · B4a REALITY CHECK
+     ========================================================= -->
+<section class="slide" data-title="B4a drift check">
+  <div class="chrome"><span><b>AMCAS</b> · part B · reality check</span><span>14 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">B4a · 3,696 runs</div>
+    <h2 class="t rv" style="--d:1">Reality check: <em>what if streams drift?</em></h2>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:36px;margin-top:30px">
+      <div class="card rv" style="--d:2">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <h3>Speedup vs oracle baseline</h3>
+          <div class="legend"><span style="--c:var(--s-prior)">prior art</span><span style="--c:var(--s-prop)">KVX128 + Adaptive</span></div>
+        </div>
+        <p class="small" style="margin-top:4px">Geomean over the 8 multi-stream traces · dashed line = oracle (1.0×)</p>
+        <div class="vchart" id="vchart">
+          <div class="axis" style="bottom:0"><span>0</span></div>
+          <div class="axis one" style="bottom:calc(1/2.1*100%)"><span>1.0×</span></div>
+          <div class="axis" style="bottom:calc(2/2.1*100%)"><span>2.0×</span></div>
+        </div>
+        <div class="vlabels"><div>none<small>lock step</small></div><div>skew 4 KB<small>start offset</small></div><div>skew 64 KB<small>start offset</small></div><div>drift 2%<small>speed spread</small></div><div>drift 10%<small>speed spread</small></div></div>
+      </div>
+      <div class="card rv" style="--d:3">
+        <p style="margin-bottom:12px">Part A let streams take turns in <strong>perfect lock step</strong>. Real thread blocks start at different times and run at slightly different speeds. Same data, new timing:</p>
+        <ul class="dots">
+          <li><strong>Aliasing is fragile.</strong> With 2% drift the baselines recover alone: 14.1 → 24.5 GB/s.</li>
+          <li><strong>The row hash stops helping</strong> (0.88–0.99×). B2's 2× on the decode step needs lock step.</li>
+          <li><strong>Our 128 B layout survives</strong>: on small-granule KV traffic 1.1–1.25× the oracle and ~1.5× prior art at every level (74% vs 47% hits).</li>
+        </ul>
+        <ul class="dots rd">
+          <li><strong>We lose 3–8%</strong> on coarse 1 KB traffic (from the mapping), up to 19% on 2-expert MoE.</li>
+        </ul>
+        <p class="small" style="margin-top:12px">Real expert sizes (21 MB, 3 MB) change nothing by themselves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     15 · WHERE WE STAND → WHAT'S NEXT
+     ========================================================= -->
+<section class="slide" data-title="Next steps">
+  <div class="chrome"><span><b>AMCAS</b> · next</span><span>15 / 15</span></div>
+  <div class="frame">
+    <div class="kicker rv">Status · plan</div>
+    <h2 class="t rv" style="--d:1">Where we stand → <em>what's next</em></h2>
+    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:40px;margin-top:32px">
+      <div>
+        <div class="card rv" style="--d:2"><span class="tag hl">holds up</span><p style="margin-top:12px"><strong>R2 + R3</strong>: 128 B runs + adaptive cap win on small-granule KV traffic in any timing.</p></div>
+        <div class="card rv" style="--d:3;margin-top:20px"><span class="tag am">depends on hardware</span><p style="margin-top:12px"><strong>R1 + row hash</strong>: big gains (~2×) only if real streams stay in lock step.</p></div>
+        <div class="card rv" style="--d:4;margin-top:20px"><span class="tag rd">weak spots</span><p style="margin-top:12px">−3–8% on coarse traffic with drift · the XOR fold misses some bank groups.</p></div>
+        <p class="small rv" style="--d:5;margin-top:20px">New rule: report every result in <strong>two worlds</strong>, lock step and 2% drift.</p>
+      </div>
+      <div class="card steps rv" style="--d:3">
+        <div class="stp"><div class="k">2</div><div><h3>How do real GPUs behave?</h3><p>GB10 microbenchmark: aligned vs shifted streams; real access order (NVBit, if supported); real block tables and routing.</p></div></div>
+        <div class="stp"><div class="k">3</div><div><h3>Safe in both worlds</h3><p>Fix the XOR fold; try the 128 B layout without the hash (KVC128); fresh seeds 3–5.</p></div></div>
+        <div class="stp"><div class="k">4</div><div><h3>Region-aware mapping</h3><p>KV cache gets 128 B runs, weights get long runs, via range registers set by vLLM. Our own contribution.</p></div></div>
+        <div class="stp"><div class="k">5</div><div><h3>Multiple channels</h3><p>New mapping as a C++ mapper in Ramulator; final numbers.</p></div></div>
+        <div class="stp" style="border-bottom:0"><div class="k">6</div><div><h3>LPDDR5 / DDR5 · write-up</h3><p>Show it isn't HBM-specific, then the final story.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">EDIT</button>
+
+<script>
+/* ===========================================
+   DIAGRAM BUILDERS
+   Generated cells for the bank grids and
+   traffic strips (kept out of the markup).
+   =========================================== */
+(function buildDiagrams() {
+    // Title: 8×8 bank grid that flickers like live traffic
+    const tb = document.getElementById('titleBanks');
+    const cells = [];
+    for (let i = 0; i < 64; i++) { const c = document.createElement('i'); tb.appendChild(c); cells.push(c); }
+    let t = 0;
+    const paint = () => {
+        cells.forEach((c, i) => {
+            const v = Math.sin(i * 1.7 + t * 0.9) + Math.sin(i * 0.31 - t * 1.3);
+            c.className = v > 1.3 ? 'h' : v < -1.75 ? 'c' : v < -1.45 ? 'm' : '';
+        });
+        t += 0.35;
+    };
+    paint();
+    window.__titleTick = paint;
+
+    // Lock-step: 4×4 = 16 bank-group units (PC × SID × BG)
+    const ls = (id, lit, cls) => {
+        const el = document.getElementById(id);
+        for (let i = 0; i < 16; i++) { const c = document.createElement('i'); if (lit.includes(i)) c.className = cls; el.appendChild(c); }
+    };
+    ls('lsBad', [5], 'c');
+    ls('lsGood', [1, 6, 11, 12], 'h');
+
+    // Traffic strips: 64 address slots each
+    const rng = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+    document.querySelectorAll('.strip .cells').forEach(el => {
+        const pat = el.dataset.pat, on = new Array(64).fill('');
+        if (pat === 'seq') for (let i = 8; i < 56; i++) on[i] = 'a';
+        if (pat === 'rand') for (let k = 0; k < 12; k++) on[Math.floor(rng() * 64)] = 'a';
+        if (pat === 'llm') {
+            [[2, 7, 'a'], [11, 16, 'b'], [21, 26, 'c'], [34, 39, 'a'], [44, 49, 'b'], [55, 60, 'c']]
+                .forEach(([a, b, k]) => { for (let i = a; i < b; i++) on[i] = k; });
+        }
+        on.forEach(k => { const c = document.createElement('i'); if (k) c.className = k; el.appendChild(c); });
+    });
+
+    // B4a grouped bars (geomean vs oracle, from results/b4a/b4a_levels.csv)
+    const data = [[1.768, 2.022], [0.980, 1.125], [0.879, 0.973], [0.989, 1.127], [0.917, 1.033]];
+    const vc = document.getElementById('vchart');
+    data.forEach(([p, q]) => {
+        const g = document.createElement('div'); g.className = 'grp';
+        [[p, 'var(--s-prior)', 'prior art'], [q, 'var(--s-prop)', 'KVX128 + Adaptive']].forEach(([v, col, name]) => {
+            const h = (v / 2.1 * 100).toFixed(1) + '%';
+            g.insertAdjacentHTML('beforeend',
+                `<div class="vbar" style="--h:${h}" title="${name}: ${v.toFixed(2)}× the oracle"><div class="fill" style="background:${col}"></div><div class="val">${v.toFixed(2)}</div></div>`);
+        });
+        vc.appendChild(g);
+    });
+})();
+
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Keyboard, wheel, touch; scales the stage.
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.current = 0;
+        this.timer = null;
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupWheelNav();
+        this.setupTouchNav();
+        const start = parseInt((location.hash.match(/slide-(\d+)/) || [])[1] || '1', 10) - 1;
+        this.show(start);
+    }
+    setupStageScale() {
+        const scale = () => {
+            const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+        };
+        scale();
+        addEventListener('resize', scale);
+    }
+    setupKeyboardNav() {
+        document.addEventListener('keydown', e => {
+            if (document.body.classList.contains('editing')) return;
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+        });
+    }
+    setupWheelNav() {
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || document.body.classList.contains('editing') || Math.abs(e.deltaY) < 30) return;
+            lock = true; setTimeout(() => (lock = false), 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+    }
+    setupTouchNav() {
+        let x0 = null;
+        addEventListener('touchstart', e => (x0 = e.touches[0].clientX), { passive: true });
+        addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+    }
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((s, k) => {
+            s.classList.toggle('active', k === this.current);
+            s.classList.toggle('visible', k === this.current);
+        });
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        if (!location.hash.startsWith('#static')) history.replaceState(null, '', '#slide-' + (this.current + 1));
+        // Animate the title-slide bank grid only while it is on screen
+        clearInterval(this.timer);
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (this.current === 0 && !reduce && !document.documentElement.classList.contains('static')) this.timer = setInterval(window.__titleTick, 180);
+    }
+}
+const deck = new SlidePresentation();
+
+/* ===========================================
+   INLINE EDITING
+   E or top-left hover → edit text in place.
+   Ctrl/Cmd+S downloads the edited HTML.
+   =========================================== */
+const editor = {
+    isActive: false,
+    targets: () => document.querySelectorAll('.slide h1, .slide h2, .slide h3, .slide p, .slide li, .slide td, .slide th, .slide .kicker, .slide .tag, .slide .lab, .slide .ds, .slide .cap, .slide .streams'),
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle('editing', this.isActive);
+        document.getElementById('editToggle').classList.toggle('active', this.isActive);
+        document.getElementById('editToggle').textContent = this.isActive ? 'DONE (E)' : 'EDIT';
+        this.targets().forEach(el => el.setAttribute('contenteditable', this.isActive ? 'true' : 'false'));
+    },
+    save() {
+        // Saving a copy only works when the file is opened directly, not when embedded in a viewer
+        if (window.top !== window) return;
+        const wasActive = this.isActive;
+        if (wasActive) this.toggleEditMode();
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+        a.download = 'amcas-team-sync.html';
+        a.click();
+        if (wasActive) this.toggleEditMode();
+    }
+};
+const hotzone = document.getElementById('editHotzone');
+const editToggle = document.getElementById('editToggle');
+let hideTimeout = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && e.target.getAttribute('contenteditable') !== 'true') editor.toggleEditMode();
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); editor.save(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# B4b: make the mapping safe in both timing worlds (README "Plan", Step 3).
+# 1. Row-hash fix (v2, pre-registered in the B2 notebook entry): BG gets a 2-bit
+#    fold of the whole row, so every row bit can move the bank group (v1 only
+#    fed row bits {0,1,6,7,12,13} to BG). Applied alike to the proposal
+#    (KVX128 -> KVX128F) and the prior-art control (MOP4CLXORX -> MOP4CLXORXF).
+#    All checked bijective over the channel (dram_model.check_bijection); the
+#    refactored v1 mappers reproduce the stored B2 remaps byte for byte.
+# 2. KVC128: the same 128 B layout with no row hash (B4a: the hash stops
+#    helping once streams drift).
+# Two worlds: the 25 B2 traces in strict lock step, plus the 16 multi-stream
+# ones (a3, a4, a5) at 2% drift (_dr02; drift is meaningless for one stream).
+# Fresh seeds 3-5, so nothing is judged on the seeds the fix was motivated by.
+exp: b4b
+
+traces:
+  - {name: a0_seq, pattern: seq, params: {n: 1000000, footprint: 256M}}
+  - {name: a0_rand, pattern: rand, params: {n: 1000000, footprint: 256M}}
+  - {name: a1_c256, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 256}}
+  - {name: a1_c4K, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 4K}}
+  - {name: a2_b8_scattered_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 8, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: a2_b16_scattered_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: a2_b32_scattered_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: a2_b16_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: a2_b32_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: a3_B4_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 4}}
+  - {name: a3_B16_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 16}}
+  - {name: a3_B64_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64}}
+  - {name: a3_B64_whole_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64, interleave_bytes: 256}}
+  - {name: a3_B16_per_head_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 16, interleave_bytes: 256}}
+  - {name: a3_B64_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 64}}
+  - {name: a4_e8k2_t1_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 1, routing: uniform}}
+  - {name: a4_e8k2_t16_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 16, routing: uniform}}
+  - {name: a4_e64k8_t4_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 4, routing: zipf}}
+  - {name: a4_e64k8_t16_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 16, routing: uniform}}
+  - {name: a5_serial_B1_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 1, seq_len: 32, mode: serial}}
+  - {name: a5_serial_B16_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial}}
+  - {name: a5_serial_B64_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 64, seq_len: 32, mode: serial}}
+  - {name: a5_overlap_B16_ctx1K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: overlap}}
+  - {name: a5_serial_B16_ctx8K, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 256, mode: serial}}
+  - {name: a5_serial_B16_ctx1K_i256, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, interleave_bytes: 256}}
+
+  # 2% drift world (multi-stream traces only)
+  - {name: a3_B4_whole_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 4, drift: 0.02}}
+  - {name: a3_B16_whole_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 16, drift: 0.02}}
+  - {name: a3_B64_whole_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64, drift: 0.02}}
+  - {name: a3_B64_whole_i256_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64, interleave_bytes: 256, drift: 0.02}}
+  - {name: a3_B16_per_head_i256_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 16, interleave_bytes: 256, drift: 0.02}}
+  - {name: a3_B64_per_head_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 64, drift: 0.02}}
+  - {name: a4_e8k2_t1_uniform_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 1, routing: uniform, drift: 0.02}}
+  - {name: a4_e8k2_t16_uniform_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 16, routing: uniform, drift: 0.02}}
+  - {name: a4_e64k8_t4_zipf_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 4, routing: zipf, drift: 0.02}}
+  - {name: a4_e64k8_t16_uniform_dr02, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 16, routing: uniform, drift: 0.02}}
+  - {name: a5_serial_B1_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 1, seq_len: 32, mode: serial, drift: 0.02}}
+  - {name: a5_serial_B16_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, drift: 0.02}}
+  - {name: a5_serial_B64_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 64, seq_len: 32, mode: serial, drift: 0.02}}
+  - {name: a5_overlap_B16_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: overlap, drift: 0.02}}
+  - {name: a5_serial_B16_ctx8K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 256, mode: serial, drift: 0.02}}
+  - {name: a5_serial_B16_ctx1K_i256_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, interleave_bytes: 256, drift: 0.02}}
+
+seeds: [3, 4, 5]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, MOP4CLXOR, MOP4CLXORX, MOP4CLXORXF, KVX128, KVX128F, KVC128]
+policies: [Open, Closed, ClosedCAP4, ClosedCAP8, ClosedCAP16, Adaptive, Adaptive2_16]

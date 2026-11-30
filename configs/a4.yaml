@@ -1,0 +1,31 @@
+# A4: MoE expert-weight fetch. Each expert is one contiguous region (footprint /
+# experts, so aligned to its size). Per step, `tokens` tokens each route to
+# top_k distinct experts; the active experts' weights are streamed together,
+# interleaved round-robin at 1 KB. Two shapes: 8 experts top-2 (32 MB each,
+# Mixtral-like) and 64 experts top-8 (4 MB each, OLMoE/Qwen-MoE-like).
+# Routing is uniform or Zipf (s = 1.2) over a random popularity order.
+exp: a4
+
+traces:
+  - {name: e8k2_t1_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 1, routing: uniform}}
+  - {name: e8k2_t1_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 1, routing: zipf}}
+  - {name: e8k2_t4_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 4, routing: uniform}}
+  - {name: e8k2_t4_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 4, routing: zipf}}
+  - {name: e8k2_t16_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 16, routing: uniform}}
+  - {name: e8k2_t16_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 16, routing: zipf}}
+  - {name: e8k2_t64_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 64, routing: uniform}}
+  - {name: e8k2_t64_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 8, top_k: 2, tokens: 64, routing: zipf}}
+  - {name: e64k8_t1_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 1, routing: uniform}}
+  - {name: e64k8_t1_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 1, routing: zipf}}
+  - {name: e64k8_t4_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 4, routing: uniform}}
+  - {name: e64k8_t4_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 4, routing: zipf}}
+  - {name: e64k8_t16_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 16, routing: uniform}}
+  - {name: e64k8_t16_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 16, routing: zipf}}
+  - {name: e64k8_t64_uniform, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 64, routing: uniform}}
+  - {name: e64k8_t64_zipf, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 64, routing: zipf}}
+
+seeds: [0, 1, 2]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, ChRaBaRoCo, MOP4CLXOR]
+policies: [Open, Closed, ClosedCAP4]

@@ -1,0 +1,10 @@
+config,classic vs oracle,classic vs best single,chunked vs oracle,chunked vs best single,KV single seq vs oracle,KV single seq vs best single,KV batched vs oracle,KV batched vs best single,MoE vs oracle,MoE vs best single,decode step vs oracle,decode step vs best single,all vs oracle,all vs best single,worst vs oracle,worst trace
+oracle baseline,1.000,1.335,1.000,1.206,1.000,1.033,1.000,1.062,1.000,1.000,1.000,1.003,1.000,1.062,1.000,a0_rand
+best single baseline (MOP4CLXOR+ClosedCAP4),0.749,1.000,0.829,1.000,0.968,1.000,0.941,1.000,1.000,1.000,0.997,1.000,0.942,1.000,0.561,a0_rand
+MOP4CLXOR + Adaptive (policy only),0.749,1.000,0.829,1.000,0.934,0.965,0.941,1.000,1.000,1.000,0.948,0.951,0.924,0.981,0.561,a0_rand
+"MOP4CLXORX + ClosedCAP4 (hash only, prior art)",0.755,1.008,0.828,0.999,0.962,0.993,1.366,1.451,1.446,1.446,1.995,2.001,1.289,1.369,0.561,a0_rand
+MOP4CLXORX + Adaptive (prior art + policy),0.757,1.010,0.828,0.999,0.929,0.960,1.366,1.451,1.446,1.446,1.861,1.867,1.260,1.337,0.561,a0_rand
+KVX128 + ClosedCAP4 (mapping only),0.755,1.007,0.960,1.158,0.750,0.774,1.687,1.792,1.374,1.374,2.036,2.042,1.301,1.382,0.668,a2_b32_scattered_per_head
+KVX128 + Adaptive (proposal),0.870,1.162,1.036,1.250,1.105,1.142,1.653,1.756,1.426,1.426,1.989,1.995,1.425,1.513,0.742,a0_rand
+KVX128 + Adaptive2_16,1.047,1.397,1.014,1.223,1.105,1.141,1.593,1.692,1.380,1.380,1.932,1.938,1.413,1.500,0.995,a1_c4K
+KVX256 + Adaptive,0.788,1.052,0.903,1.090,0.874,0.902,1.474,1.566,1.313,1.313,1.739,1.744,1.240,1.317,0.742,a0_rand

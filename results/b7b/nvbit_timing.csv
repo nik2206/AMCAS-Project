@@ -1,0 +1,49 @@
+capture,launch,matched idx,kernel,grid,ctas,first-wave ctas,kernel us,cta dur us p50,cta dur us p10,cta dur us p90,first-wave start skew us p90,d_dur (first wave)
+time_attn.bin,8492,432,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4540,362.9,176.8,2687,0,0.4489
+time_attn.bin,8509,433,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4261,268.9,172.6,2725,0.032,0.6204
+time_attn.bin,8526,434,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4244,259.2,153.8,2674,0.064,0.5522
+time_attn.bin,8543,435,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4150,229.7,123.2,2667,0,0.4945
+time_attn.bin,8560,436,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4141,274.2,153.6,2731,0.032,0.6687
+time_attn.bin,8577,437,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,3484,286.3,136.7,1950,0.032,0.524
+time_attn.bin,8594,438,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4404,281.6,157.7,2792,0,0.5865
+time_attn.bin,8611,439,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4294,273.1,153.8,2753,0,0.6232
+time_attn.bin,8628,440,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4382,294.2,176.6,2803,0,0.5456
+time_attn.bin,8645,441,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4651,268.9,185.4,2725,0.2976,0.6365
+time_attn.bin,8662,442,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4320,296.2,135.3,2759,0,0.4234
+time_attn.bin,8679,443,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4293,243.9,138.6,397.1,0.032,0.4674
+time_attn.bin,8696,444,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4307,238.6,156.7,2659,0,0.504
+time_attn.bin,8713,445,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4561,310.7,127.9,2915,0.032,0.4859
+time_attn.bin,8730,446,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4352,304.7,146.8,2725,0,0.4294
+time_attn.bin,8747,447,void flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits,1x16x16,256,48,4285,296.5,140.2,2725,0.032,0.3925
+time_moe.bin,8206,864,fused_moe_kernel,2176x1x1,2176,48,2.288e+04,217.7,49.86,2529,0,0.5265
+time_moe.bin,8208,865,fused_moe_kernel,2176x1x1,2176,48,1.946e+04,181.2,63.22,328.2,0.128,0.7442
+time_moe.bin,8223,866,fused_moe_kernel,2176x1x1,2176,48,2.301e+04,224.9,54.64,419.6,0.032,0.364
+time_moe.bin,8225,867,fused_moe_kernel,2176x1x1,2176,48,1.952e+04,180.5,52.29,316,0,0.5147
+time_moe.bin,8240,868,fused_moe_kernel,2176x1x1,2176,48,2.289e+04,218.4,55.98,390.9,0.064,0.382
+time_moe.bin,8242,869,fused_moe_kernel,2176x1x1,2176,48,1.952e+04,187.1,57.41,333.7,0,0.7317
+time_moe.bin,8257,870,fused_moe_kernel,2176x1x1,2176,48,1.252e+04,224.4,65.62,330.7,5.664,0.3335
+time_moe.bin,8259,871,fused_moe_kernel,2176x1x1,2176,48,9799,184.4,61.54,273.2,0.128,0.446
+time_moe.bin,8274,872,fused_moe_kernel,2176x1x1,2176,48,2.275e+04,221.8,64.34,407.4,0.032,0.3202
+time_moe.bin,8276,873,fused_moe_kernel,2176x1x1,2176,48,1.96e+04,182.1,47.79,328.5,0,0.5151
+time_moe.bin,8291,874,fused_moe_kernel,2176x1x1,2176,48,2.312e+04,219.4,63.92,360.9,0,0.3501
+time_moe.bin,8293,875,fused_moe_kernel,2176x1x1,2176,48,1.793e+04,194.4,59.94,342.8,0.768,0.567
+time_moe.bin,8308,876,fused_moe_kernel,2176x1x1,2176,48,2.089e+04,222.1,61.34,394.9,0,0.2985
+time_moe.bin,8310,877,fused_moe_kernel,2176x1x1,2176,48,1.685e+04,184.8,54.66,307.7,0.128,0.6955
+time_moe.bin,8325,878,fused_moe_kernel,2176x1x1,2176,48,1.962e+04,206.3,43.46,362.3,0,0.3243
+time_moe.bin,8327,879,fused_moe_kernel,2176x1x1,2176,48,1.933e+04,182,55.33,336.4,0.064,0.6409
+time_moe.bin,8342,880,fused_moe_kernel,2176x1x1,2176,48,2.351e+04,216.3,72.7,424.5,0.032,0.3914
+time_moe.bin,8344,881,fused_moe_kernel,2176x1x1,2176,48,2.296e+04,198.1,76.46,385.5,0.8,0.4348
+time_moe.bin,8359,882,fused_moe_kernel,2176x1x1,2176,48,2.365e+04,232.3,72.53,2552,0.032,0.5718
+time_moe.bin,8361,883,fused_moe_kernel,2176x1x1,2176,48,2.28e+04,203.3,81.52,336.4,0,0.5136
+time_moe.bin,8376,884,fused_moe_kernel,2176x1x1,2176,48,2.316e+04,218.5,88.61,420.4,0,0.453
+time_moe.bin,8378,885,fused_moe_kernel,2176x1x1,2176,48,2.129e+04,201.2,80.85,356,0,0.6188
+time_moe.bin,8393,886,fused_moe_kernel,2176x1x1,2176,48,1.029e+04,209.3,57.23,300.2,0.032,0.7523
+time_moe.bin,8395,887,fused_moe_kernel,2176x1x1,2176,48,1.191e+04,179.2,62.43,275.3,0.224,0.4793
+time_moe.bin,8410,888,fused_moe_kernel,2176x1x1,2176,48,2.316e+04,220,55.46,353.8,0.032,0.6162
+time_moe.bin,8412,889,fused_moe_kernel,2176x1x1,2176,48,1.978e+04,191.2,61.79,337.2,0.032,0.4817
+time_moe.bin,8427,890,fused_moe_kernel,2176x1x1,2176,48,2.297e+04,229,59.38,427.9,0,0.3664
+time_moe.bin,8429,891,fused_moe_kernel,2176x1x1,2176,48,1.54e+04,185.8,68.3,296.8,0,0.2971
+time_moe.bin,8444,892,fused_moe_kernel,2176x1x1,2176,48,2.349e+04,228,98.1,416.7,0,0.6233
+time_moe.bin,8446,893,fused_moe_kernel,2176x1x1,2176,48,2.259e+04,196.1,102.4,401.9,0.032,0.5741
+time_moe.bin,8461,894,fused_moe_kernel,2176x1x1,2176,48,2.374e+04,230.8,101.3,392.2,0,0.4887
+time_moe.bin,8463,895,fused_moe_kernel,2176x1x1,2176,48,2.019e+04,197,83.18,334.5,0,0.381

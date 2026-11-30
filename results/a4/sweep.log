@@ -1,0 +1,482 @@
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t1_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 132663296, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t1_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 132663296, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t1_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 166217728, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t1_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 65554432, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t1_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 132663296, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t1_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 166217728, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t4_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 245547008, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t4_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 211992576, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t4_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 211992576, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t4_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 222659584, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t4_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 150217728, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t4_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 183772160, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t16_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t16_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t16_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t16_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 244023296, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t16_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t16_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 210468864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t64_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t64_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t64_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t64_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t64_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e8k2_t64_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242880512, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t1_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 821616, 'span_bytes': 251269120, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t1_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 940528, 'span_bytes': 251658240, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t1_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 251269120, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t1_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 821616, 'span_bytes': 205131776, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t1_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 821616, 'span_bytes': 218103808, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t1_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 762160, 'span_bytes': 260046848, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t4_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266801152, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t4_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 258222080, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t4_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 249528320, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t4_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 242122752, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t4_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 233886720, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t4_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 259407872, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t16_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265344000, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t16_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265363456, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t16_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 261169152, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t16_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 261534720, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t16_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 261534720, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t16_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 261570560, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t64_uniform_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265240576, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t64_uniform_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265240576, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t64_uniform_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265240576, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t64_zipf_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265344000, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t64_zipf_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265289728, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a4/e64k8_t64_zipf_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265289728, 'avg_run_lines': 16.0}
+[a4] 432 runs to do, 0 already done, 18 parallel
+  [1/432] e8k2_t1_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.715 conf=0.034 bw=24476
+  [2/432] e8k2_t1_uniform s1 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=15253
+  [3/432] e8k2_t1_uniform s1 RoBaRaCoCh  Open       hit=0.965 conf=0.016 bw=13468
+  [4/432] e8k2_t1_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.715 conf=0.034 bw=24476
+  [5/432] e8k2_t1_uniform s0 MOP4CLXOR   Closed     hit=0.472 conf=0.000 bw=16419
+  [6/432] e8k2_t1_uniform s1 MOP4CLXOR   Closed     hit=0.472 conf=0.000 bw=16419
+  [7/432] e8k2_t1_uniform s0 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=15253
+  [8/432] e8k2_t1_uniform s1 MOP4CLXOR   Open       hit=0.713 conf=0.224 bw=16830
+  [9/432] e8k2_t1_uniform s0 MOP4CLXOR   Open       hit=0.713 conf=0.224 bw=16830
+  [10/432] e8k2_t1_uniform s0 RoBaRaCoCh  Open       hit=0.965 conf=0.016 bw=13468
+  [11/432] e8k2_t1_uniform s2 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=15253
+  [12/432] e8k2_t1_uniform s2 RoBaRaCoCh  Open       hit=0.965 conf=0.016 bw=13468
+  [13/432] e8k2_t1_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.715 conf=0.034 bw=24476
+  [14/432] e8k2_t1_uniform s2 MOP4CLXOR   Closed     hit=0.472 conf=0.000 bw=16419
+  [15/432] e8k2_t1_uniform s2 MOP4CLXOR   Open       hit=0.713 conf=0.224 bw=16830
+  [16/432] e8k2_t1_zipf s0 RoBaRaCoCh  Open       hit=0.965 conf=0.016 bw=13468
+  [17/432] e8k2_t1_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.031 bw=5355
+  [18/432] e8k2_t1_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.015 bw=5049
+  [19/432] e8k2_t1_zipf s0 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=15517
+  [20/432] e8k2_t1_zipf s0 MOP4CLXOR   Open       hit=0.713 conf=0.224 bw=16830
+  [21/432] e8k2_t1_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=5379
+  [22/432] e8k2_t1_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.015 bw=5049
+  [23/432] e8k2_t1_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.015 bw=5049
+  [24/432] e8k2_t1_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.031 bw=5355
+  [25/432] e8k2_t1_zipf s0 MOP4CLXOR   Closed     hit=0.472 conf=0.000 bw=16419
+  [26/432] e8k2_t1_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.715 conf=0.034 bw=24476
+  [27/432] e8k2_t1_uniform s0 RoBaRaCoCh  Closed     hit=0.495 conf=0.000 bw=2657
+  [28/432] e8k2_t1_zipf s1 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=15253
+  [29/432] e8k2_t1_uniform s1 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=2630
+  [30/432] e8k2_t1_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.015 bw=5049
+  [31/432] e8k2_t1_zipf s1 RoBaRaCoCh  Open       hit=0.965 conf=0.016 bw=13468
+  [32/432] e8k2_t1_uniform s0 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=2630
+  [33/432] e8k2_t1_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.031 bw=5381
+  [34/432] e8k2_t1_zipf s1 MOP4CLXOR   Open       hit=0.713 conf=0.224 bw=16830
+  [35/432] e8k2_t1_zipf s2 RoBaRaCoCh  Open       hit=0.965 conf=0.016 bw=13468
+  [36/432] e8k2_t1_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.715 conf=0.034 bw=24476
+  [37/432] e8k2_t1_uniform s1 RoBaRaCoCh  Closed     hit=0.495 conf=0.000 bw=2657
+  [38/432] e8k2_t1_zipf s1 MOP4CLXOR   Closed     hit=0.472 conf=0.000 bw=16419
+  [39/432] e8k2_t1_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.015 bw=5049
+  [40/432] e8k2_t1_zipf s0 RoBaRaCoCh  Closed     hit=0.495 conf=0.000 bw=2657
+  [41/432] e8k2_t1_zipf s2 MOP4CLXOR   Open       hit=0.713 conf=0.224 bw=16830
+  [42/432] e8k2_t1_zipf s2 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=15253
+  [43/432] e8k2_t1_uniform s2 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=2651
+  [44/432] e8k2_t1_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.031 bw=5355
+  [45/432] e8k2_t1_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.715 conf=0.034 bw=24476
+  [46/432] e8k2_t1_zipf s2 MOP4CLXOR   Closed     hit=0.472 conf=0.000 bw=16419
+  [47/432] e8k2_t1_zipf s0 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2630
+  [48/432] e8k2_t4_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.732 conf=0.018 bw=19233
+  [49/432] e8k2_t1_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=5379
+  [50/432] e8k2_t4_uniform s0 ChRaBaRoCo  Open       hit=0.968 conf=0.029 bw=15779
+  [51/432] e8k2_t4_uniform s0 RoBaRaCoCh  Open       hit=0.966 conf=0.026 bw=9180
+  [52/432] e8k2_t4_uniform s0 MOP4CLXOR   Open       hit=0.712 conf=0.217 bw=13773
+  [53/432] e8k2_t4_uniform s1 RoBaRaCoCh  Open       hit=0.966 conf=0.026 bw=9180
+  [54/432] e8k2_t1_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.015 bw=5049
+  [55/432] e8k2_t1_uniform s2 RoBaRaCoCh  Closed     hit=0.495 conf=0.000 bw=2657
+  [56/432] e8k2_t4_uniform s1 ChRaBaRoCo  Open       hit=0.968 conf=0.029 bw=15779
+  [57/432] e8k2_t1_zipf s1 RoBaRaCoCh  Closed     hit=0.495 conf=0.000 bw=2657
+  [58/432] e8k2_t4_uniform s0 MOP4CLXOR   Closed     hit=0.482 conf=0.000 bw=11651
+  [59/432] e8k2_t4_uniform s1 MOP4CLXOR   Open       hit=0.712 conf=0.217 bw=13773
+  [60/432] e8k2_t4_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.028 bw=7495
+  [61/432] e8k2_t4_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.732 conf=0.018 bw=19233
+  [62/432] e8k2_t1_zipf s2 RoBaRaCoCh  Closed     hit=0.495 conf=0.000 bw=2657
+  [63/432] e8k2_t4_uniform s1 MOP4CLXOR   Closed     hit=0.482 conf=0.000 bw=11651
+  [64/432] e8k2_t4_uniform s2 RoBaRaCoCh  Open       hit=0.966 conf=0.026 bw=9180
+  [65/432] e8k2_t4_uniform s2 ChRaBaRoCo  Open       hit=0.968 conf=0.029 bw=15778
+  [66/432] e8k2_t1_zipf s1 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=2630
+  [67/432] e8k2_t1_zipf s2 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=2651
+  [68/432] e8k2_t4_uniform s2 MOP4CLXOR   Open       hit=0.712 conf=0.217 bw=13773
+  [69/432] e8k2_t4_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.732 conf=0.018 bw=19233
+  [70/432] e8k2_t4_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.026 bw=3223
+  [71/432] e8k2_t4_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.028 bw=7495
+  [72/432] e8k2_t4_uniform s0 ChRaBaRoCo  Closed     hit=0.493 conf=0.000 bw=3945
+  [73/432] e8k2_t4_uniform s1 ChRaBaRoCo  Closed     hit=0.489 conf=0.000 bw=3945
+  [74/432] e8k2_t4_zipf s0 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=17357
+  [75/432] e8k2_t4_zipf s0 RoBaRaCoCh  Open       hit=0.965 conf=0.021 bw=10711
+  [76/432] e8k2_t4_uniform s2 MOP4CLXOR   Closed     hit=0.482 conf=0.000 bw=11651
+  [77/432] e8k2_t4_zipf s0 MOP4CLXOR   Open       hit=0.712 conf=0.221 bw=15535
+  [78/432] e8k2_t4_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=7363
+  [79/432] e8k2_t4_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.723 conf=0.026 bw=21259
+  [80/432] e8k2_t4_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.028 bw=7539
+  [81/432] e8k2_t4_uniform s2 ChRaBaRoCo  Closed     hit=0.489 conf=0.000 bw=3945
+  [82/432] e8k2_t4_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.026 bw=3223
+  [83/432] e8k2_t4_zipf s0 MOP4CLXOR   Closed     hit=0.481 conf=0.000 bw=13771
+  [84/432] e8k2_t4_zipf s1 RoBaRaCoCh  Open       hit=0.965 conf=0.023 bw=9974
+  [85/432] e8k2_t4_zipf s1 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=16305
+  [86/432] e8k2_t4_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.020 bw=3934
+  [87/432] e8k2_t4_zipf s1 MOP4CLXOR   Open       hit=0.712 conf=0.219 bw=14730
+  [88/432] e8k2_t4_zipf s2 ChRaBaRoCo  Open       hit=0.968 conf=0.031 bw=16831
+  [89/432] e8k2_t4_uniform s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1629
+  [90/432] e8k2_t4_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.026 bw=3223
+  [91/432] e8k2_t4_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.029 bw=7364
+  [92/432] e8k2_t4_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.726 conf=0.024 bw=20137
+  [93/432] e8k2_t4_zipf s2 RoBaRaCoCh  Open       hit=0.965 conf=0.023 bw=9974
+  [94/432] e8k2_t4_zipf s0 ChRaBaRoCo  Closed     hit=0.491 conf=0.000 bw=3748
+  [95/432] e8k2_t4_zipf s1 MOP4CLXOR   Closed     hit=0.481 conf=0.000 bw=12762
+  [96/432] e8k2_t4_zipf s2 MOP4CLXOR   Open       hit=0.712 conf=0.219 bw=14730
+  [97/432] e8k2_t4_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.778 conf=0.023 bw=3543
+  [98/432] e8k2_t4_zipf s1 ChRaBaRoCo  Closed     hit=0.492 conf=0.000 bw=3997
+  [99/432] e8k2_t4_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.726 conf=0.024 bw=20137
+  [100/432] e8k2_t16_uniform s0 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [101/432] e8k2_t16_uniform s0 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [102/432] e8k2_t4_zipf s2 MOP4CLXOR   Closed     hit=0.481 conf=0.000 bw=12762
+  [103/432] e8k2_t4_uniform s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1629
+  [104/432] e8k2_t4_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.030 bw=7364
+  [105/432] e8k2_t4_zipf s2 ChRaBaRoCo  Closed     hit=0.492 conf=0.000 bw=3907
+  [106/432] e8k2_t4_uniform s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1629
+  [107/432] e8k2_t4_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.778 conf=0.023 bw=3543
+  [108/432] e8k2_t16_uniform s0 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [109/432] e8k2_t16_uniform s0 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [110/432] e8k2_t16_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [111/432] e8k2_t16_uniform s1 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [112/432] e8k2_t16_uniform s1 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [113/432] e8k2_t4_zipf s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=2027
+  [114/432] e8k2_t16_uniform s1 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [115/432] e8k2_t16_uniform s1 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [116/432] e8k2_t16_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [117/432] e8k2_t16_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [118/432] e8k2_t16_uniform s2 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [119/432] e8k2_t16_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [120/432] e8k2_t16_uniform s2 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [121/432] e8k2_t16_uniform s0 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [122/432] e8k2_t16_uniform s2 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [123/432] e8k2_t16_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [124/432] e8k2_t16_uniform s1 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [125/432] e8k2_t16_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [126/432] e8k2_t16_zipf s0 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=9062
+  [127/432] e8k2_t16_zipf s0 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=15646
+  [128/432] e8k2_t16_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [129/432] e8k2_t16_uniform s2 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [130/432] e8k2_t16_uniform s2 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [131/432] e8k2_t4_zipf s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1803
+  [132/432] e8k2_t4_zipf s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1803
+  [133/432] e8k2_t16_zipf s0 MOP4CLXOR   Open       hit=0.717 conf=0.217 bw=13597
+  [134/432] e8k2_t16_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.027 bw=7363
+  [135/432] e8k2_t16_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [136/432] e8k2_t16_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.734 conf=0.015 bw=18601
+  [137/432] e8k2_t16_zipf s1 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [138/432] e8k2_t16_zipf s0 MOP4CLXOR   Closed     hit=0.481 conf=0.000 bw=11221
+  [139/432] e8k2_t16_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [140/432] e8k2_t16_zipf s1 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [141/432] e8k2_t16_uniform s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [142/432] e8k2_t16_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3133
+  [143/432] e8k2_t16_zipf s1 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [144/432] e8k2_t16_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [145/432] e8k2_t16_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [146/432] e8k2_t16_zipf s2 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=9062
+  [147/432] e8k2_t16_zipf s2 ChRaBaRoCo  Open       hit=0.968 conf=0.029 bw=14728
+  [148/432] e8k2_t16_zipf s1 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [149/432] e8k2_t16_uniform s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [150/432] e8k2_t16_zipf s2 MOP4CLXOR   Open       hit=0.717 conf=0.217 bw=13597
+  [151/432] e8k2_t16_zipf s2 MOP4CLXOR   Closed     hit=0.481 conf=0.000 bw=11221
+  [152/432] e8k2_t16_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.023 bw=7364
+  [153/432] e8k2_t16_zipf s1 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [154/432] e8k2_t16_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.734 conf=0.015 bw=18601
+  [155/432] e8k2_t64_uniform s0 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [156/432] e8k2_t16_zipf s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=3682
+  [157/432] e8k2_t16_uniform s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [158/432] e8k2_t64_uniform s0 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [159/432] e8k2_t64_uniform s0 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [160/432] e8k2_t64_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [161/432] e8k2_t64_uniform s0 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [162/432] e8k2_t64_uniform s1 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [163/432] e8k2_t64_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [164/432] e8k2_t16_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [165/432] e8k2_t64_uniform s1 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [166/432] e8k2_t16_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3133
+  [167/432] e8k2_t64_uniform s0 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [168/432] e8k2_t64_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [169/432] e8k2_t64_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [170/432] e8k2_t64_uniform s1 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [171/432] e8k2_t64_uniform s1 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [172/432] e8k2_t16_zipf s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=3682
+  [173/432] e8k2_t16_zipf s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1578
+  [174/432] e8k2_t64_uniform s1 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [175/432] e8k2_t64_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [176/432] e8k2_t64_uniform s2 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [177/432] e8k2_t64_uniform s2 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [178/432] e8k2_t64_uniform s2 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [179/432] e8k2_t64_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [180/432] e8k2_t64_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [181/432] e8k2_t64_zipf s0 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [182/432] e8k2_t64_uniform s2 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [183/432] e8k2_t64_zipf s0 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [184/432] e8k2_t16_zipf s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [185/432] e8k2_t64_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [186/432] e8k2_t64_zipf s0 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [187/432] e8k2_t64_zipf s0 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [188/432] e8k2_t64_uniform s2 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [189/432] e8k2_t16_zipf s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1578
+  [190/432] e8k2_t64_zipf s1 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [191/432] e8k2_t64_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [192/432] e8k2_t64_zipf s0 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [193/432] e8k2_t64_zipf s1 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [194/432] e8k2_t64_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [195/432] e8k2_t64_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [196/432] e8k2_t64_zipf s1 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [197/432] e8k2_t64_uniform s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [198/432] e8k2_t64_zipf s2 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [199/432] e8k2_t64_zipf s2 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=14728
+  [200/432] e8k2_t64_uniform s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [201/432] e8k2_t64_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [202/432] e8k2_t64_zipf s1 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [203/432] e8k2_t64_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [204/432] e8k2_t64_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [205/432] e8k2_t64_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [206/432] e8k2_t64_zipf s2 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [207/432] e8k2_t64_zipf s1 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [208/432] e8k2_t64_uniform s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [209/432] e8k2_t64_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.021 bw=6312
+  [210/432] e8k2_t64_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [211/432] e64k8_t1_uniform s0 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [212/432] e8k2_t64_zipf s2 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [213/432] e64k8_t1_uniform s0 ChRaBaRoCo  Open       hit=0.968 conf=0.028 bw=13644
+  [214/432] e64k8_t1_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [215/432] e8k2_t64_zipf s2 ChRaBaRoCo  Closed     hit=0.500 conf=0.000 bw=4208
+  [216/432] e8k2_t64_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [217/432] e64k8_t1_uniform s0 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [218/432] e64k8_t1_uniform s1 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [219/432] e64k8_t1_uniform s1 ChRaBaRoCo  Open       hit=0.966 conf=0.028 bw=13956
+  [220/432] e64k8_t1_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.025 bw=5957
+  [221/432] e64k8_t1_uniform s1 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [222/432] e64k8_t1_uniform s0 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [223/432] e64k8_t1_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [224/432] e64k8_t1_uniform s1 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [225/432] e64k8_t1_uniform s0 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=3147
+  [226/432] e8k2_t64_zipf s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [227/432] e64k8_t1_uniform s2 ChRaBaRoCo  Open       hit=0.966 conf=0.028 bw=14025
+  [228/432] e64k8_t1_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [229/432] e64k8_t1_uniform s2 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [230/432] e8k2_t64_zipf s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [231/432] e64k8_t1_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [232/432] e64k8_t1_uniform s2 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [233/432] e64k8_t1_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.023 bw=6312
+  [234/432] e64k8_t1_uniform s1 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=3430
+  [235/432] e64k8_t1_uniform s2 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [236/432] e64k8_t1_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [237/432] e64k8_t1_zipf s0 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=12623
+  [238/432] e64k8_t1_zipf s0 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [239/432] e64k8_t1_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.022 bw=6311
+  [240/432] e64k8_t1_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [241/432] e64k8_t1_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [242/432] e64k8_t1_zipf s0 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [243/432] e64k8_t1_zipf s0 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [244/432] e64k8_t1_uniform s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [245/432] e64k8_t1_zipf s1 ChRaBaRoCo  Open       hit=0.966 conf=0.028 bw=13541
+  [246/432] e64k8_t1_zipf s1 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [247/432] e64k8_t1_zipf s1 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [248/432] e64k8_t1_zipf s1 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [249/432] e64k8_t1_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [250/432] e64k8_t1_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [251/432] e64k8_t1_uniform s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=3432
+  [252/432] e64k8_t1_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.024 bw=5764
+  [253/432] e64k8_t1_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.781 conf=0.023 bw=6312
+  [254/432] e64k8_t1_zipf s2 ChRaBaRoCo  Open       hit=0.965 conf=0.028 bw=13545
+  [255/432] e64k8_t1_zipf s2 RoBaRaCoCh  Open       hit=0.967 conf=0.027 bw=8595
+  [256/432] e64k8_t1_zipf s0 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=3001
+  [257/432] e64k8_t1_zipf s2 MOP4CLXOR   Open       hit=0.718 conf=0.219 bw=13670
+  [258/432] e64k8_t1_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=19194
+  [259/432] e64k8_t4_uniform s0 RoBaRaCoCh  Open       hit=0.968 conf=0.030 bw=8361
+  [260/432] e64k8_t1_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.024 bw=6312
+  [261/432] e8k2_t64_zipf s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [262/432] e64k8_t1_uniform s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [263/432] e64k8_t1_uniform s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [264/432] e64k8_t1_zipf s2 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=11203
+  [265/432] e64k8_t4_uniform s0 ChRaBaRoCo  Open       hit=0.957 conf=0.021 bw=9204
+  [266/432] e64k8_t1_zipf s1 ChRaBaRoCo  Closed     hit=0.494 conf=0.000 bw=3419
+  [267/432] e64k8_t4_uniform s0 MOP4CLXOR   Open       hit=0.735 conf=0.239 bw=15585
+  [268/432] e64k8_t1_zipf s2 ChRaBaRoCo  Closed     hit=0.499 conf=0.000 bw=3808
+  [269/432] e64k8_t1_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [270/432] e64k8_t4_uniform s1 ChRaBaRoCo  Open       hit=0.960 conf=0.020 bw=9469
+  [271/432] e64k8_t4_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.742 conf=0.008 bw=17882
+  [272/432] e64k8_t4_uniform s1 RoBaRaCoCh  Open       hit=0.968 conf=0.030 bw=8384
+  [273/432] e64k8_t4_uniform s1 MOP4CLXOR   Open       hit=0.735 conf=0.240 bw=15669
+  [274/432] e64k8_t1_zipf s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [275/432] e64k8_t4_uniform s0 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=10265
+  [276/432] e64k8_t1_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.027 bw=3060
+  [277/432] e64k8_t4_uniform s1 MOP4CLXOR   Closed     hit=0.485 conf=0.000 bw=10250
+  [278/432] e64k8_t4_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.743 conf=0.007 bw=17769
+  [279/432] e64k8_t1_zipf s1 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [280/432] e64k8_t4_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.778 conf=0.016 bw=4383
+  [281/432] e64k8_t4_uniform s2 ChRaBaRoCo  Open       hit=0.954 conf=0.016 bw=8154
+  [282/432] e64k8_t4_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.742 conf=0.007 bw=17502
+  [283/432] e64k8_t4_uniform s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2348
+  [284/432] e64k8_t4_uniform s2 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10253
+  [285/432] e64k8_t4_uniform s2 RoBaRaCoCh  Open       hit=0.968 conf=0.030 bw=8304
+  [286/432] e64k8_t4_uniform s2 MOP4CLXOR   Open       hit=0.736 conf=0.241 bw=15800
+  [287/432] e64k8_t4_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2824
+  [288/432] e64k8_t4_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.778 conf=0.015 bw=4396
+  [289/432] e64k8_t1_zipf s2 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1548
+  [290/432] e64k8_t4_zipf s0 ChRaBaRoCo  Open       hit=0.958 conf=0.022 bw=9940
+  [291/432] e64k8_t4_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.742 conf=0.007 bw=18601
+  [292/432] e64k8_t4_zipf s0 RoBaRaCoCh  Open       hit=0.968 conf=0.030 bw=8414
+  [293/432] e64k8_t4_zipf s0 MOP4CLXOR   Open       hit=0.732 conf=0.238 bw=15366
+  [294/432] e64k8_t4_zipf s0 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10389
+  [295/432] e64k8_t4_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2801
+  [296/432] e64k8_t4_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.014 bw=5021
+  [297/432] e64k8_t4_zipf s1 ChRaBaRoCo  Open       hit=0.961 conf=0.020 bw=10518
+  [298/432] e64k8_t4_zipf s1 RoBaRaCoCh  Open       hit=0.968 conf=0.030 bw=8414
+  [299/432] e64k8_t4_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.777 conf=0.015 bw=4529
+  [300/432] e64k8_t4_uniform s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2303
+  [301/432] e64k8_t4_zipf s1 MOP4CLXOR   Open       hit=0.732 conf=0.237 bw=15310
+  [302/432] e64k8_t4_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.779 conf=0.030 bw=2805
+  [303/432] e64k8_t4_uniform s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2411
+  [304/432] e64k8_t4_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.741 conf=0.009 bw=17890
+  [305/432] e64k8_t4_zipf s1 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10412
+  [306/432] e64k8_t4_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.777 conf=0.013 bw=5260
+  [307/432] e64k8_t4_zipf s2 ChRaBaRoCo  Open       hit=0.962 conf=0.023 bw=11046
+  [308/432] e64k8_t4_zipf s2 RoBaRaCoCh  Open       hit=0.967 conf=0.029 bw=8415
+  [309/432] e64k8_t4_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17821
+  [310/432] e64k8_t4_zipf s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2651
+  [311/432] e64k8_t4_zipf s2 MOP4CLXOR   Open       hit=0.732 conf=0.236 bw=15943
+  [312/432] e64k8_t4_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2843
+  [313/432] e64k8_t4_zipf s2 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10520
+  [314/432] e64k8_t4_uniform s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1409
+  [315/432] e64k8_t16_uniform s0 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8268
+  [316/432] e64k8_t16_uniform s0 MOP4CLXOR   Open       hit=0.739 conf=0.245 bw=16175
+  [317/432] e64k8_t16_uniform s0 ChRaBaRoCo  Open       hit=0.958 conf=0.023 bw=8135
+  [318/432] e64k8_t4_zipf s1 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2893
+  [319/432] e64k8_t4_uniform s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1413
+  [320/432] e64k8_t4_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.029 bw=2858
+  [321/432] e64k8_t16_uniform s0 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10141
+  [322/432] e64k8_t16_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17402
+  [323/432] e64k8_t4_zipf s0 RoBaRaCoCh  Closed     hit=0.496 conf=0.000 bw=1423
+  [324/432] e64k8_t4_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.776 conf=0.017 bw=4734
+  [325/432] e64k8_t4_zipf s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=2705
+  [326/432] e64k8_t16_uniform s1 MOP4CLXOR   Open       hit=0.739 conf=0.245 bw=16131
+  [327/432] e64k8_t16_uniform s1 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8271
+  [328/432] e64k8_t4_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2853
+  [329/432] e64k8_t16_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17442
+  [330/432] e64k8_t16_uniform s1 ChRaBaRoCo  Open       hit=0.957 conf=0.022 bw=8120
+  [331/432] e64k8_t16_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2758
+  [332/432] e64k8_t16_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.777 conf=0.023 bw=3589
+  [333/432] e64k8_t4_zipf s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1426
+  [334/432] e64k8_t16_uniform s2 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8271
+  [335/432] e64k8_t16_uniform s2 MOP4CLXOR   Open       hit=0.739 conf=0.245 bw=16131
+  [336/432] e64k8_t16_uniform s1 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10138
+  [337/432] e64k8_t16_uniform s2 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10138
+  [338/432] e64k8_t4_uniform s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1403
+  [339/432] e64k8_t16_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17442
+  [340/432] e64k8_t16_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2757
+  [341/432] e64k8_t16_uniform s2 ChRaBaRoCo  Open       hit=0.957 conf=0.022 bw=8119
+  [342/432] e64k8_t16_zipf s0 MOP4CLXOR   Open       hit=0.738 conf=0.244 bw=15712
+  [343/432] e64k8_t16_zipf s0 RoBaRaCoCh  Open       hit=0.968 conf=0.030 bw=8281
+  [344/432] e64k8_t16_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.778 conf=0.022 bw=3634
+  [345/432] e64k8_t4_zipf s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1436
+  [346/432] e64k8_t16_uniform s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1866
+  [347/432] e64k8_t16_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.743 conf=0.007 bw=17235
+  [348/432] e64k8_t16_zipf s0 ChRaBaRoCo  Open       hit=0.954 conf=0.020 bw=8224
+  [349/432] e64k8_t16_uniform s1 ChRaBaRoCo  Closed     hit=0.498 conf=0.000 bw=1874
+  [350/432] e64k8_t16_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.778 conf=0.022 bw=3619
+  [351/432] e64k8_t16_zipf s0 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10183
+  [352/432] e64k8_t16_zipf s1 ChRaBaRoCo  Open       hit=0.954 conf=0.020 bw=8224
+  [353/432] e64k8_t16_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.020 bw=4038
+  [354/432] e64k8_t16_zipf s1 MOP4CLXOR   Open       hit=0.738 conf=0.244 bw=15712
+  [355/432] e64k8_t16_zipf s1 RoBaRaCoCh  Open       hit=0.968 conf=0.030 bw=8281
+  [356/432] e64k8_t16_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2773
+  [357/432] e64k8_t16_uniform s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1381
+  [358/432] e64k8_t16_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.743 conf=0.007 bw=17235
+  [359/432] e64k8_t16_uniform s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1874
+  [360/432] e64k8_t16_zipf s1 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10183
+  [361/432] e64k8_t16_uniform s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1381
+  [362/432] e64k8_t16_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2757
+  [363/432] e64k8_t16_zipf s2 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8316
+  [364/432] e64k8_t16_zipf s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2104
+  [365/432] e64k8_t16_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.778 conf=0.020 bw=4071
+  [366/432] e64k8_t16_zipf s2 ChRaBaRoCo  Open       hit=0.955 conf=0.019 bw=8284
+  [367/432] e64k8_t16_zipf s2 MOP4CLXOR   Open       hit=0.738 conf=0.243 bw=15827
+  [368/432] e64k8_t16_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.743 conf=0.007 bw=17265
+  [369/432] e64k8_t16_zipf s2 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10189
+  [370/432] e64k8_t64_uniform s0 ChRaBaRoCo  Open       hit=0.960 conf=0.023 bw=8415
+  [371/432] e64k8_t64_uniform s0 MOP4CLXOR   Open       hit=0.740 conf=0.245 bw=16158
+  [372/432] e64k8_t16_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.778 conf=0.019 bw=3965
+  [373/432] e64k8_t16_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2773
+  [374/432] e64k8_t16_uniform s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1381
+  [375/432] e64k8_t64_uniform s0 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8243
+  [376/432] e64k8_t64_uniform s0 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17362
+  [377/432] e64k8_t16_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2778
+  [378/432] e64k8_t64_uniform s1 ChRaBaRoCo  Open       hit=0.960 conf=0.023 bw=8415
+  [379/432] e64k8_t64_uniform s1 MOP4CLXOR   Open       hit=0.740 conf=0.245 bw=16158
+  [380/432] e64k8_t64_uniform s0 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10099
+  [381/432] e64k8_t16_zipf s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1389
+  [382/432] e64k8_t64_uniform s1 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10099
+  [383/432] e64k8_t16_zipf s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2139
+  [384/432] e64k8_t64_uniform s1 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17362
+  [385/432] e64k8_t64_uniform s1 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8243
+  [386/432] e64k8_t16_zipf s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2055
+  [387/432] e64k8_t64_uniform s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.031 bw=2755
+  [388/432] e64k8_t64_uniform s2 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8243
+  [389/432] e64k8_t64_uniform s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.023 bw=3506
+  [390/432] e64k8_t64_uniform s2 MOP4CLXOR   Open       hit=0.740 conf=0.245 bw=16158
+  [391/432] e64k8_t16_zipf s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1389
+  [392/432] e64k8_t64_uniform s2 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17362
+  [393/432] e64k8_t64_uniform s2 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10099
+  [394/432] e64k8_t64_uniform s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1803
+  [395/432] e64k8_t64_zipf s0 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8268
+  [396/432] e64k8_t64_uniform s2 ChRaBaRoCo  Open       hit=0.960 conf=0.023 bw=8415
+  [397/432] e64k8_t64_zipf s0 ChRaBaRoCo  Open       hit=0.957 conf=0.023 bw=8134
+  [398/432] e64k8_t64_uniform s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.031 bw=2755
+  [399/432] e64k8_t64_zipf s0 MOP4CLXOR   Open       hit=0.739 conf=0.245 bw=16175
+  [400/432] e64k8_t64_uniform s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.031 bw=2755
+  [401/432] e64k8_t64_uniform s2 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.023 bw=3506
+  [402/432] e64k8_t64_zipf s0 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17402
+  [403/432] e64k8_t64_zipf s0 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10141
+  [404/432] e64k8_t64_uniform s1 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.023 bw=3506
+  [405/432] e64k8_t64_zipf s1 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8250
+  [406/432] e64k8_t64_uniform s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1378
+  [407/432] e64k8_t64_uniform s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1803
+  [408/432] e64k8_t64_zipf s1 ChRaBaRoCo  Open       hit=0.959 conf=0.023 bw=8022
+  [409/432] e64k8_t64_zipf s1 MOP4CLXOR   Open       hit=0.740 conf=0.245 bw=16155
+  [410/432] e64k8_t64_zipf s1 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17380
+  [411/432] e64k8_t16_zipf s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1391
+  [412/432] e64k8_t64_zipf s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.030 bw=2758
+  [413/432] e64k8_t64_zipf s1 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10121
+  [414/432] e64k8_t64_zipf s2 MOP4CLXOR   Open       hit=0.740 conf=0.245 bw=16155
+  [415/432] e64k8_t64_uniform s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1803
+  [416/432] e64k8_t64_zipf s2 RoBaRaCoCh  Open       hit=0.969 conf=0.030 bw=8250
+  [417/432] e64k8_t64_zipf s0 ChRaBaRoCo  ClosedCAP4 hit=0.778 conf=0.023 bw=3613
+  [418/432] e64k8_t64_zipf s2 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17380
+  [419/432] e64k8_t64_zipf s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.031 bw=2760
+  [420/432] e64k8_t64_zipf s2 ChRaBaRoCo  Open       hit=0.958 conf=0.023 bw=8021
+  [421/432] e64k8_t64_zipf s2 MOP4CLXOR   Closed     hit=0.486 conf=0.000 bw=10121
+  [422/432] e64k8_t64_zipf s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1866
+  [423/432] e64k8_t64_zipf s1 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.023 bw=3565
+  [424/432] e64k8_t64_zipf s2 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.023 bw=3565
+  [425/432] e64k8_t64_zipf s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.031 bw=2760
+  [426/432] e64k8_t64_uniform s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1378
+  [427/432] e64k8_t64_zipf s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1381
+  [428/432] e64k8_t64_uniform s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1378
+  [429/432] e64k8_t64_zipf s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1833
+  [430/432] e64k8_t64_zipf s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1833
+  [431/432] e64k8_t64_zipf s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1380
+  [432/432] e64k8_t64_zipf s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=1380
+[a4] results in /home/abhinav_vk/Documents/AMCAS_Project/results/a4/results.csv

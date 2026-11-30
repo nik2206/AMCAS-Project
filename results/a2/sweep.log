@@ -1,0 +1,542 @@
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_contiguous_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241713152, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_contiguous_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241713152, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_contiguous_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241713152, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_contiguous_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_contiguous_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_contiguous_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_scattered_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304384, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_scattered_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268206080, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_scattered_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268353536, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_scattered_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_scattered_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268271104, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_scattered_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268353280, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_fragmented_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267976704, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_fragmented_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238848, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_fragmented_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266862592, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_fragmented_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267976192, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_fragmented_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238592, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b8_fragmented_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266862080, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_contiguous_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241700864, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_contiguous_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241700864, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_contiguous_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241700864, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_contiguous_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_contiguous_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_contiguous_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_scattered_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107776, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_scattered_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107776, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_scattered_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304384, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_scattered_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107264, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_scattered_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268107264, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_scattered_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268304128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_fragmented_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268435456, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_fragmented_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267386880, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_fragmented_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266731520, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_fragmented_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268434944, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_fragmented_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267386368, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b16_fragmented_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267255296, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_contiguous_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241696768, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_contiguous_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241696768, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_contiguous_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 241696768, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_contiguous_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_contiguous_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_contiguous_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 243269120, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_scattered_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267976704, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_scattered_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238848, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_scattered_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266862592, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_scattered_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267976192, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_scattered_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268238592, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_scattered_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266862080, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_fragmented_whole_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268173312, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_fragmented_whole_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267386880, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_fragmented_whole_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 264503296, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_fragmented_per_head_s0_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268173056, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_fragmented_per_head_s1_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267386624, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/a2/b32_fragmented_per_head_s2_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 266862080, 'avg_run_lines': 4.0}
+[a2] 486 runs to do, 0 already done, 18 parallel
+  [1/486] b8_contiguous_whole s1 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26344
+  [2/486] b8_contiguous_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33662
+  [3/486] b8_contiguous_whole s1 RoBaRaCoCh  Open       hit=0.965 conf=0.012 bw=14429
+  [4/486] b8_contiguous_whole s0 RoBaRaCoCh  Open       hit=0.965 conf=0.012 bw=14429
+  [5/486] b8_contiguous_whole s0 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26344
+  [6/486] b8_contiguous_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33662
+  [7/486] b8_contiguous_whole s1 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19246
+  [8/486] b8_contiguous_whole s2 RoBaRaCoCh  Open       hit=0.965 conf=0.012 bw=14429
+  [9/486] b8_contiguous_whole s0 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19246
+  [10/486] b8_contiguous_whole s2 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26344
+  [11/486] b8_contiguous_whole s1 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8413
+  [12/486] b8_contiguous_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33662
+  [13/486] b8_contiguous_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.008 bw=7920
+  [14/486] b8_contiguous_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.008 bw=7920
+  [15/486] b8_contiguous_whole s2 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19246
+  [16/486] b8_contiguous_whole s2 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8413
+  [17/486] b8_contiguous_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.008 bw=7920
+  [18/486] b8_contiguous_whole s0 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8413
+  [19/486] b8_contiguous_per_head s0 RoBaRaCoCh  Open       hit=0.871 conf=0.113 bw=17872
+  [20/486] b8_contiguous_per_head s0 MOP4CLXOR   Open       hit=0.495 conf=0.482 bw=21212
+  [21/486] b8_contiguous_whole s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [22/486] b8_contiguous_per_head s0 RoBaRaCoCh  Closed     hit=0.477 conf=0.000 bw=10186
+  [23/486] b8_contiguous_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [24/486] b8_contiguous_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14691
+  [25/486] b8_contiguous_per_head s0 MOP4CLXOR   Closed     hit=0.413 conf=0.000 bw=23845
+  [26/486] b8_contiguous_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.482 bw=21212
+  [27/486] b8_contiguous_whole s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [28/486] b8_contiguous_per_head s1 RoBaRaCoCh  Open       hit=0.871 conf=0.113 bw=17872
+  [29/486] b8_contiguous_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.482 bw=21212
+  [30/486] b8_contiguous_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14691
+  [31/486] b8_contiguous_per_head s1 MOP4CLXOR   Open       hit=0.495 conf=0.482 bw=21212
+  [32/486] b8_contiguous_per_head s1 MOP4CLXOR   Closed     hit=0.413 conf=0.000 bw=23845
+  [33/486] b8_contiguous_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.777 conf=0.029 bw=2809
+  [34/486] b8_contiguous_per_head s2 RoBaRaCoCh  Open       hit=0.871 conf=0.113 bw=17872
+  [35/486] b8_contiguous_per_head s1 ChRaBaRoCo  Open       hit=0.870 conf=0.125 bw=7039
+  [36/486] b8_contiguous_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.777 conf=0.029 bw=2807
+  [37/486] b8_contiguous_per_head s0 ChRaBaRoCo  Open       hit=0.870 conf=0.125 bw=7015
+  [38/486] b8_contiguous_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.777 conf=0.029 bw=2807
+  [39/486] b8_contiguous_per_head s1 RoBaRaCoCh  Closed     hit=0.477 conf=0.000 bw=10186
+  [40/486] b8_contiguous_per_head s2 RoBaRaCoCh  Closed     hit=0.477 conf=0.000 bw=10186
+  [41/486] b8_contiguous_per_head s2 MOP4CLXOR   Open       hit=0.495 conf=0.482 bw=21212
+  [42/486] b8_contiguous_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.482 bw=21212
+  [43/486] b8_contiguous_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14691
+  [44/486] b8_scattered_whole s0 RoBaRaCoCh  Open       hit=0.966 conf=0.017 bw=15719
+  [45/486] b8_contiguous_per_head s2 MOP4CLXOR   Closed     hit=0.413 conf=0.000 bw=23845
+  [46/486] b8_contiguous_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.124 bw=4560
+  [47/486] b8_contiguous_per_head s2 ChRaBaRoCo  Open       hit=0.870 conf=0.125 bw=7015
+  [48/486] b8_scattered_whole s0 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26322
+  [49/486] b8_scattered_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33929
+  [50/486] b8_contiguous_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.124 bw=4558
+  [51/486] b8_scattered_whole s0 ChRaBaRoCo  Open       hit=0.966 conf=0.029 bw=8101
+  [52/486] b8_scattered_whole s1 RoBaRaCoCh  Open       hit=0.966 conf=0.018 bw=15781
+  [53/486] b8_scattered_whole s0 MOP4CLXOR   Closed     hit=0.445 conf=0.000 bw=19291
+  [54/486] b8_contiguous_per_head s1 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2632
+  [55/486] b8_contiguous_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.124 bw=4558
+  [56/486] b8_scattered_whole s1 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26349
+  [57/486] b8_scattered_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.010 bw=7835
+  [58/486] b8_contiguous_per_head s0 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2630
+  [59/486] b8_scattered_whole s1 ChRaBaRoCo  Open       hit=0.966 conf=0.029 bw=8082
+  [60/486] b8_scattered_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33925
+  [61/486] b8_contiguous_whole s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1446
+  [62/486] b8_scattered_whole s2 RoBaRaCoCh  Open       hit=0.966 conf=0.017 bw=15657
+  [63/486] b8_contiguous_whole s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1446
+  [64/486] b8_scattered_whole s1 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19309
+  [65/486] b8_scattered_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.010 bw=7833
+  [66/486] b8_scattered_whole s2 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26280
+  [67/486] b8_scattered_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4203
+  [68/486] b8_scattered_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33946
+  [69/486] b8_scattered_whole s2 ChRaBaRoCo  Open       hit=0.966 conf=0.029 bw=8098
+  [70/486] b8_scattered_whole s2 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19328
+  [71/486] b8_scattered_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.009 bw=7832
+  [72/486] b8_contiguous_whole s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1446
+  [73/486] b8_scattered_whole s0 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [74/486] b8_scattered_per_head s0 RoBaRaCoCh  Open       hit=0.869 conf=0.112 bw=17013
+  [75/486] b8_contiguous_per_head s2 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2630
+  [76/486] b8_scattered_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.029 bw=2869
+  [77/486] b8_scattered_per_head s0 RoBaRaCoCh  Closed     hit=0.478 conf=0.000 bw=9859
+  [78/486] b8_scattered_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.494 conf=0.482 bw=20610
+  [79/486] b8_scattered_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14164
+  [80/486] b8_scattered_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14165
+  [81/486] b8_scattered_per_head s0 MOP4CLXOR   Open       hit=0.494 conf=0.482 bw=20610
+  [82/486] b8_scattered_per_head s0 MOP4CLXOR   Closed     hit=0.419 conf=0.000 bw=23944
+  [83/486] b8_scattered_per_head s1 RoBaRaCoCh  Open       hit=0.868 conf=0.112 bw=16956
+  [84/486] b8_scattered_per_head s0 ChRaBaRoCo  Open       hit=0.865 conf=0.122 bw=6816
+  [85/486] b8_scattered_per_head s1 RoBaRaCoCh  Closed     hit=0.478 conf=0.000 bw=9872
+  [86/486] b8_scattered_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.029 bw=2870
+  [87/486] b8_scattered_per_head s1 MOP4CLXOR   Closed     hit=0.421 conf=0.000 bw=24083
+  [88/486] b8_scattered_per_head s1 MOP4CLXOR   Open       hit=0.494 conf=0.481 bw=20667
+  [89/486] b8_scattered_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.494 conf=0.481 bw=20667
+  [90/486] b8_scattered_per_head s1 ChRaBaRoCo  Open       hit=0.865 conf=0.122 bw=6773
+  [91/486] b8_scattered_per_head s2 RoBaRaCoCh  Open       hit=0.869 conf=0.112 bw=17101
+  [92/486] b8_scattered_whole s2 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [93/486] b8_scattered_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.493 conf=0.482 bw=20413
+  [94/486] b8_scattered_per_head s2 MOP4CLXOR   Open       hit=0.493 conf=0.482 bw=20413
+  [95/486] b8_scattered_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14270
+  [96/486] b8_fragmented_whole s0 RoBaRaCoCh  Open       hit=0.965 conf=0.012 bw=14428
+  [97/486] b8_scattered_per_head s2 MOP4CLXOR   Closed     hit=0.420 conf=0.000 bw=24097
+  [98/486] b8_scattered_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.121 bw=4565
+  [99/486] b8_scattered_per_head s2 ChRaBaRoCo  Open       hit=0.865 conf=0.122 bw=6785
+  [100/486] b8_scattered_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.029 bw=2871
+  [101/486] b8_scattered_per_head s2 RoBaRaCoCh  Closed     hit=0.478 conf=0.000 bw=9962
+  [102/486] b8_fragmented_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33668
+  [103/486] b8_fragmented_whole s0 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26345
+  [104/486] b8_scattered_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.748 conf=0.121 bw=4564
+  [105/486] b8_fragmented_whole s0 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19242
+  [106/486] b8_scattered_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1447
+  [107/486] b8_scattered_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.120 bw=4567
+  [108/486] b8_fragmented_whole s1 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26345
+  [109/486] b8_fragmented_whole s1 RoBaRaCoCh  Open       hit=0.965 conf=0.012 bw=14428
+  [110/486] b8_fragmented_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.008 bw=7920
+  [111/486] b8_fragmented_whole s0 ChRaBaRoCo  Open       hit=0.966 conf=0.030 bw=8145
+  [112/486] b8_scattered_per_head s1 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2653
+  [113/486] b8_fragmented_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33668
+  [114/486] b8_fragmented_whole s1 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19242
+  [115/486] b8_fragmented_whole s2 RoBaRaCoCh  Open       hit=0.965 conf=0.012 bw=14428
+  [116/486] b8_fragmented_whole s2 MOP4CLXOR   Open       hit=0.864 conf=0.116 bw=26345
+  [117/486] b8_fragmented_whole s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [118/486] b8_fragmented_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.008 bw=7920
+  [119/486] b8_fragmented_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.008 bw=7920
+  [120/486] b8_fragmented_whole s2 ChRaBaRoCo  Open       hit=0.966 conf=0.030 bw=8111
+  [121/486] b8_fragmented_whole s2 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19242
+  [122/486] b8_fragmented_whole s1 ChRaBaRoCo  Open       hit=0.966 conf=0.030 bw=8142
+  [123/486] b8_fragmented_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=33668
+  [124/486] b8_scattered_per_head s0 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2653
+  [125/486] b8_fragmented_per_head s0 RoBaRaCoCh  Open       hit=0.871 conf=0.113 bw=17870
+  [126/486] b8_scattered_per_head s2 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2653
+  [127/486] b8_fragmented_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14679
+  [128/486] b8_scattered_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1447
+  [129/486] b8_fragmented_per_head s0 RoBaRaCoCh  Closed     hit=0.476 conf=0.000 bw=10184
+  [130/486] b8_fragmented_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.029 bw=2859
+  [131/486] b8_fragmented_per_head s0 MOP4CLXOR   Open       hit=0.495 conf=0.482 bw=21128
+  [132/486] b8_fragmented_whole s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [133/486] b8_fragmented_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.482 bw=21128
+  [134/486] b8_fragmented_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.029 bw=2856
+  [135/486] b8_fragmented_per_head s0 MOP4CLXOR   Closed     hit=0.412 conf=0.000 bw=23769
+  [136/486] b8_scattered_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1447
+  [137/486] b8_fragmented_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [138/486] b8_fragmented_per_head s1 RoBaRaCoCh  Open       hit=0.871 conf=0.113 bw=17870
+  [139/486] b8_fragmented_per_head s1 MOP4CLXOR   Open       hit=0.495 conf=0.482 bw=21128
+  [140/486] b8_fragmented_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14679
+  [141/486] b8_fragmented_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.482 bw=21128
+  [142/486] b8_fragmented_per_head s1 MOP4CLXOR   Closed     hit=0.412 conf=0.000 bw=23769
+  [143/486] b8_fragmented_per_head s1 RoBaRaCoCh  Closed     hit=0.476 conf=0.000 bw=10184
+  [144/486] b8_fragmented_per_head s2 RoBaRaCoCh  Open       hit=0.871 conf=0.113 bw=17870
+  [145/486] b8_fragmented_per_head s0 ChRaBaRoCo  Open       hit=0.867 conf=0.123 bw=6903
+  [146/486] b8_fragmented_per_head s2 MOP4CLXOR   Open       hit=0.495 conf=0.482 bw=21128
+  [147/486] b8_fragmented_per_head s2 MOP4CLXOR   Closed     hit=0.412 conf=0.000 bw=23769
+  [148/486] b8_fragmented_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.122 bw=4583
+  [149/486] b8_fragmented_per_head s1 ChRaBaRoCo  Open       hit=0.866 conf=0.123 bw=6875
+  [150/486] b8_fragmented_per_head s2 RoBaRaCoCh  Closed     hit=0.476 conf=0.000 bw=10184
+  [151/486] b8_fragmented_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.745 conf=0.099 bw=14679
+  [152/486] b8_fragmented_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.482 bw=21128
+  [153/486] b16_contiguous_whole s0 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=29925
+  [154/486] b16_contiguous_whole s0 RoBaRaCoCh  Open       hit=0.965 conf=0.008 bw=14963
+  [155/486] b16_contiguous_whole s0 MOP4CLXOR   Closed     hit=0.449 conf=0.000 bw=19239
+  [156/486] b8_fragmented_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.779 conf=0.029 bw=2859
+  [157/486] b16_contiguous_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [158/486] b16_contiguous_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.004 bw=33690
+  [159/486] b8_fragmented_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.122 bw=4564
+  [160/486] b8_fragmented_per_head s2 ChRaBaRoCo  Open       hit=0.867 conf=0.123 bw=6902
+  [161/486] b16_contiguous_whole s1 RoBaRaCoCh  Open       hit=0.965 conf=0.008 bw=14965
+  [162/486] b8_fragmented_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.122 bw=4565
+  [163/486] b8_fragmented_whole s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1447
+  [164/486] b16_contiguous_whole s0 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8016
+  [165/486] b16_contiguous_whole s1 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=29923
+  [166/486] b16_contiguous_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.003 bw=33669
+  [167/486] b8_fragmented_per_head s1 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2647
+  [168/486] b8_fragmented_whole s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1447
+  [169/486] b16_contiguous_whole s2 RoBaRaCoCh  Open       hit=0.965 conf=0.008 bw=14963
+  [170/486] b16_contiguous_whole s1 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8016
+  [171/486] b16_contiguous_whole s1 MOP4CLXOR   Closed     hit=0.449 conf=0.000 bw=19236
+  [172/486] b16_contiguous_whole s2 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=29925
+  [173/486] b16_contiguous_whole s2 MOP4CLXOR   Closed     hit=0.449 conf=0.000 bw=19239
+  [174/486] b16_contiguous_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [175/486] b16_contiguous_whole s2 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8016
+  [176/486] b16_contiguous_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [177/486] b16_contiguous_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.004 bw=33690
+  [178/486] b16_contiguous_per_head s0 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=18221
+  [179/486] b16_contiguous_whole s1 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [180/486] b16_contiguous_whole s0 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [181/486] b8_fragmented_per_head s2 ChRaBaRoCo  Closed     hit=0.495 conf=0.000 bw=2653
+  [182/486] b8_fragmented_per_head s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=2653
+  [183/486] b16_contiguous_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.099 bw=15076
+  [184/486] b16_contiguous_per_head s0 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25173
+  [185/486] b16_contiguous_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21402
+  [186/486] b8_fragmented_whole s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1447
+  [187/486] b16_contiguous_per_head s1 RoBaRaCoCh  Open       hit=0.874 conf=0.112 bw=18222
+  [188/486] b16_contiguous_per_head s0 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21402
+  [189/486] b16_contiguous_per_head s0 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=11220
+  [190/486] b16_contiguous_per_head s1 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=11221
+  [191/486] b16_contiguous_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.098 bw=15085
+  [192/486] b16_contiguous_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [193/486] b16_contiguous_per_head s1 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21423
+  [194/486] b16_contiguous_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21423
+  [195/486] b16_contiguous_per_head s1 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25171
+  [196/486] b16_contiguous_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.099 bw=15076
+  [197/486] b16_contiguous_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [198/486] b16_contiguous_per_head s0 ChRaBaRoCo  Open       hit=0.869 conf=0.123 bw=5049
+  [199/486] b16_contiguous_per_head s2 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=18221
+  [200/486] b16_contiguous_per_head s2 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=11220
+  [201/486] b16_contiguous_whole s2 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [202/486] b16_contiguous_per_head s2 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21402
+  [203/486] b16_scattered_whole s0 RoBaRaCoCh  Open       hit=0.966 conf=0.013 bw=16149
+  [204/486] b16_contiguous_per_head s2 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25173
+  [205/486] b16_contiguous_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21402
+  [206/486] b16_contiguous_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [207/486] b16_contiguous_per_head s1 ChRaBaRoCo  Open       hit=0.870 conf=0.123 bw=5072
+  [208/486] b16_scattered_whole s0 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=30421
+  [209/486] b16_contiguous_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1403
+  [210/486] b16_scattered_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.003 bw=33973
+  [211/486] b16_contiguous_per_head s2 ChRaBaRoCo  Open       hit=0.869 conf=0.123 bw=5049
+  [212/486] b16_scattered_whole s0 MOP4CLXOR   Closed     hit=0.445 conf=0.000 bw=18992
+  [213/486] b16_contiguous_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.745 conf=0.123 bw=3156
+  [214/486] b16_scattered_whole s1 RoBaRaCoCh  Open       hit=0.966 conf=0.013 bw=16008
+  [215/486] b16_scattered_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7766
+  [216/486] b16_scattered_whole s1 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=30381
+  [217/486] b16_scattered_whole s0 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8057
+  [218/486] b16_contiguous_per_head s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1803
+  [219/486] b16_scattered_whole s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [220/486] b16_contiguous_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.745 conf=0.123 bw=3156
+  [221/486] b16_scattered_whole s1 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=18956
+  [222/486] b16_scattered_whole s1 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8054
+  [223/486] b16_scattered_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.003 bw=33859
+  [224/486] b16_contiguous_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.745 conf=0.123 bw=3156
+  [225/486] b16_scattered_whole s2 RoBaRaCoCh  Open       hit=0.966 conf=0.013 bw=15970
+  [226/486] b16_scattered_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7761
+  [227/486] b16_contiguous_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1403
+  [228/486] b16_scattered_whole s2 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=30389
+  [229/486] b16_scattered_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [230/486] b16_scattered_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.003 bw=34021
+  [231/486] b16_contiguous_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1402
+  [232/486] b16_scattered_whole s2 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19053
+  [233/486] b16_scattered_whole s2 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8052
+  [234/486] b16_scattered_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.098 bw=15098
+  [235/486] b16_contiguous_per_head s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1803
+  [236/486] b16_scattered_per_head s0 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=17956
+  [237/486] b16_scattered_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7757
+  [238/486] b16_scattered_per_head s0 RoBaRaCoCh  Closed     hit=0.479 conf=0.000 bw=10962
+  [239/486] b16_scattered_per_head s0 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21441
+  [240/486] b16_contiguous_per_head s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1803
+  [241/486] b16_scattered_per_head s1 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=17955
+  [242/486] b16_scattered_whole s2 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [243/486] b16_scattered_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21441
+  [244/486] b16_scattered_per_head s0 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25192
+  [245/486] b16_scattered_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.098 bw=15060
+  [246/486] b16_scattered_per_head s1 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21445
+  [247/486] b16_scattered_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21445
+  [248/486] b16_scattered_per_head s1 RoBaRaCoCh  Closed     hit=0.479 conf=0.000 bw=10969
+  [249/486] b16_scattered_per_head s1 MOP4CLXOR   Closed     hit=0.424 conf=0.000 bw=25229
+  [250/486] b16_scattered_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [251/486] b16_scattered_per_head s0 ChRaBaRoCo  Open       hit=0.864 conf=0.121 bw=4896
+  [252/486] b16_scattered_per_head s2 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=17955
+  [253/486] b16_scattered_per_head s2 RoBaRaCoCh  Closed     hit=0.479 conf=0.000 bw=10961
+  [254/486] b16_scattered_per_head s2 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21448
+  [255/486] b16_scattered_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [256/486] b16_scattered_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.098 bw=15096
+  [257/486] b16_scattered_per_head s2 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25180
+  [258/486] b16_fragmented_whole s0 RoBaRaCoCh  Open       hit=0.965 conf=0.008 bw=14963
+  [259/486] b16_scattered_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21448
+  [260/486] b16_scattered_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1402
+  [261/486] b16_scattered_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [262/486] b16_scattered_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.745 conf=0.120 bw=3158
+  [263/486] b16_scattered_per_head s1 ChRaBaRoCo  Open       hit=0.864 conf=0.121 bw=4901
+  [264/486] b16_fragmented_whole s0 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=29925
+  [265/486] b16_scattered_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.745 conf=0.120 bw=3156
+  [266/486] b16_fragmented_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.004 bw=33690
+  [267/486] b16_fragmented_whole s1 RoBaRaCoCh  Open       hit=0.965 conf=0.008 bw=14963
+  [268/486] b16_fragmented_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [269/486] b16_fragmented_whole s0 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8036
+  [270/486] b16_fragmented_whole s0 MOP4CLXOR   Closed     hit=0.449 conf=0.000 bw=19239
+  [271/486] b16_scattered_per_head s2 ChRaBaRoCo  Open       hit=0.865 conf=0.121 bw=4918
+  [272/486] b16_fragmented_whole s1 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=29925
+  [273/486] b16_fragmented_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.004 bw=33690
+  [274/486] b16_fragmented_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [275/486] b16_fragmented_whole s1 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8031
+  [276/486] b16_fragmented_whole s1 MOP4CLXOR   Closed     hit=0.449 conf=0.000 bw=19239
+  [277/486] b16_scattered_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.120 bw=3168
+  [278/486] b16_fragmented_whole s2 RoBaRaCoCh  Open       hit=0.965 conf=0.008 bw=14963
+  [279/486] b16_fragmented_whole s2 MOP4CLXOR   Open       hit=0.925 conf=0.058 bw=29925
+  [280/486] b16_fragmented_whole s0 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [281/486] b16_scattered_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1402
+  [282/486] b16_fragmented_whole s2 MOP4CLXOR   Closed     hit=0.449 conf=0.000 bw=19239
+  [283/486] b16_scattered_per_head s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1803
+  [284/486] b16_fragmented_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.004 bw=33690
+  [285/486] b16_scattered_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1401
+  [286/486] b16_fragmented_per_head s0 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=18221
+  [287/486] b16_fragmented_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.780 conf=0.000 bw=7768
+  [288/486] b16_fragmented_whole s2 ChRaBaRoCo  Open       hit=0.967 conf=0.029 bw=8034
+  [289/486] b16_fragmented_per_head s0 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=11220
+  [290/486] b16_scattered_per_head s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1802
+  [291/486] b16_fragmented_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.099 bw=15076
+  [292/486] b16_fragmented_per_head s0 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21402
+  [293/486] b16_fragmented_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21402
+  [294/486] b16_fragmented_per_head s0 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25173
+  [295/486] b16_fragmented_per_head s1 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=18221
+  [296/486] b16_fragmented_whole s2 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [297/486] b16_fragmented_whole s1 RoBaRaCoCh  Closed     hit=0.498 conf=0.000 bw=4207
+  [298/486] b16_fragmented_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.099 bw=15076
+  [299/486] b16_fragmented_per_head s1 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=11220
+  [300/486] b16_fragmented_per_head s1 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25173
+  [301/486] b16_scattered_per_head s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1803
+  [302/486] b16_fragmented_per_head s1 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21402
+  [303/486] b16_fragmented_per_head s2 RoBaRaCoCh  Open       hit=0.873 conf=0.112 bw=18221
+  [304/486] b16_fragmented_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [305/486] b16_fragmented_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21402
+  [306/486] b16_fragmented_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.747 conf=0.099 bw=15076
+  [307/486] b16_fragmented_per_head s2 RoBaRaCoCh  Closed     hit=0.484 conf=0.000 bw=11220
+  [308/486] b16_fragmented_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [309/486] b16_fragmented_per_head s0 ChRaBaRoCo  Open       hit=0.868 conf=0.123 bw=5010
+  [310/486] b16_fragmented_per_head s2 MOP4CLXOR   Open       hit=0.495 conf=0.483 bw=21402
+  [311/486] b16_fragmented_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.030 bw=2790
+  [312/486] b16_fragmented_per_head s2 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25173
+  [313/486] b16_fragmented_per_head s1 ChRaBaRoCo  Open       hit=0.868 conf=0.123 bw=5028
+  [314/486] b16_fragmented_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21402
+  [315/486] b16_fragmented_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1402
+  [316/486] b16_fragmented_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.122 bw=3169
+  [317/486] b32_contiguous_whole s0 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [318/486] b32_contiguous_whole s0 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [319/486] b32_contiguous_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [320/486] b32_contiguous_whole s0 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [321/486] b16_fragmented_per_head s2 ChRaBaRoCo  Open       hit=0.868 conf=0.123 bw=5010
+  [322/486] b32_contiguous_whole s0 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8079
+  [323/486] b32_contiguous_whole s1 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [324/486] b32_contiguous_whole s1 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [325/486] b32_contiguous_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [326/486] b32_contiguous_whole s1 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8082
+  [327/486] b16_fragmented_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.122 bw=3168
+  [328/486] b32_contiguous_whole s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [329/486] b32_contiguous_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [330/486] b32_contiguous_whole s1 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [331/486] b16_fragmented_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1403
+  [332/486] b16_fragmented_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1403
+  [333/486] b16_fragmented_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.122 bw=3170
+  [334/486] b32_contiguous_whole s2 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [335/486] b32_contiguous_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [336/486] b16_fragmented_per_head s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1803
+  [337/486] b32_contiguous_whole s2 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [338/486] b32_contiguous_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [339/486] b32_contiguous_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [340/486] b32_contiguous_whole s2 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8079
+  [341/486] b32_contiguous_whole s2 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [342/486] b32_contiguous_per_head s0 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [343/486] b32_contiguous_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [344/486] b32_contiguous_per_head s0 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [345/486] b32_contiguous_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2754
+  [346/486] b32_contiguous_per_head s0 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [347/486] b32_contiguous_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [348/486] b32_contiguous_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [349/486] b32_contiguous_per_head s1 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [350/486] b32_contiguous_per_head s0 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [351/486] b16_fragmented_per_head s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1803
+  [352/486] b32_contiguous_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [353/486] b32_contiguous_per_head s1 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [354/486] b32_contiguous_whole s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [355/486] b32_contiguous_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [356/486] b32_contiguous_per_head s0 ChRaBaRoCo  Open       hit=0.870 conf=0.123 bw=4455
+  [357/486] b32_contiguous_per_head s1 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [358/486] b32_contiguous_per_head s1 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [359/486] b32_contiguous_per_head s2 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [360/486] b32_contiguous_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [361/486] b32_contiguous_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2754
+  [362/486] b16_fragmented_per_head s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1803
+  [363/486] b32_contiguous_per_head s2 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [364/486] b32_contiguous_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [365/486] b32_contiguous_per_head s2 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [366/486] b32_contiguous_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2754
+  [367/486] b32_scattered_whole s0 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [368/486] b32_contiguous_per_head s2 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [369/486] b32_contiguous_per_head s1 ChRaBaRoCo  Open       hit=0.870 conf=0.123 bw=4451
+  [370/486] b32_scattered_whole s0 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [371/486] b32_contiguous_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.121 bw=2805
+  [372/486] b32_scattered_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [373/486] b32_scattered_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [374/486] b32_scattered_whole s0 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [375/486] b32_scattered_whole s1 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [376/486] b32_contiguous_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [377/486] b32_contiguous_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.121 bw=2792
+  [378/486] b32_scattered_whole s0 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8087
+  [379/486] b32_scattered_whole s1 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [380/486] b32_scattered_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [381/486] b32_scattered_whole s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [382/486] b32_contiguous_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [383/486] b32_scattered_whole s1 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [384/486] b32_contiguous_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.747 conf=0.121 bw=2805
+  [385/486] b32_contiguous_per_head s2 ChRaBaRoCo  Open       hit=0.870 conf=0.123 bw=4455
+  [386/486] b32_scattered_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [387/486] b32_scattered_whole s1 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8089
+  [388/486] b32_scattered_whole s2 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [389/486] b32_scattered_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [390/486] b32_scattered_whole s2 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [391/486] b32_scattered_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [392/486] b32_scattered_whole s2 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [393/486] b32_contiguous_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [394/486] b32_scattered_whole s2 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8090
+  [395/486] b32_scattered_per_head s0 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [396/486] b32_scattered_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [397/486] b32_scattered_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2752
+  [398/486] b32_scattered_per_head s0 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [399/486] b32_scattered_per_head s0 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [400/486] b32_scattered_per_head s0 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [401/486] b32_scattered_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [402/486] b32_scattered_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [403/486] b32_contiguous_per_head s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1550
+  [404/486] b32_scattered_whole s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [405/486] b32_scattered_per_head s1 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [406/486] b32_scattered_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [407/486] b32_contiguous_per_head s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1550
+  [408/486] b32_scattered_per_head s1 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [409/486] b32_contiguous_per_head s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1549
+  [410/486] b32_scattered_per_head s1 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [411/486] b32_scattered_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [412/486] b32_scattered_per_head s2 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [413/486] b32_scattered_per_head s1 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [414/486] b32_scattered_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [415/486] b32_scattered_per_head s0 ChRaBaRoCo  Open       hit=0.868 conf=0.122 bw=4387
+  [416/486] b32_scattered_per_head s2 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [417/486] b32_scattered_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [418/486] b32_scattered_per_head s1 ChRaBaRoCo  Open       hit=0.867 conf=0.122 bw=4379
+  [419/486] b32_scattered_per_head s2 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [420/486] b32_fragmented_whole s0 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [421/486] b32_scattered_per_head s2 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [422/486] b32_fragmented_whole s0 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [423/486] b32_fragmented_whole s0 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [424/486] b32_scattered_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2751
+  [425/486] b32_scattered_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2752
+  [426/486] b32_scattered_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [427/486] b32_fragmented_whole s0 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [428/486] b32_scattered_per_head s2 ChRaBaRoCo  Open       hit=0.867 conf=0.122 bw=4379
+  [429/486] b32_fragmented_whole s0 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [430/486] b32_fragmented_whole s1 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [431/486] b32_scattered_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [432/486] b32_fragmented_whole s0 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [433/486] b32_fragmented_whole s1 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [434/486] b32_scattered_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.121 bw=2748
+  [435/486] b32_fragmented_whole s1 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [436/486] b32_fragmented_whole s0 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8082
+  [437/486] b32_fragmented_whole s1 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [438/486] b32_fragmented_whole s1 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8086
+  [439/486] b32_fragmented_whole s2 RoBaRaCoCh  Open       hit=0.965 conf=0.001 bw=14852
+  [440/486] b32_scattered_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.121 bw=2747
+  [441/486] b32_fragmented_whole s2 MOP4CLXOR   Open       hit=0.956 conf=0.028 bw=33664
+  [442/486] b32_fragmented_whole s1 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [443/486] b32_fragmented_whole s2 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [444/486] b32_fragmented_whole s2 RoBaRaCoCh  ClosedCAP4 hit=0.781 conf=0.000 bw=7768
+  [445/486] b32_fragmented_whole s2 ChRaBaRoCo  Open       hit=0.968 conf=0.030 bw=8087
+  [446/486] b32_fragmented_whole s2 MOP4CLXOR   Closed     hit=0.446 conf=0.000 bw=19624
+  [447/486] b32_scattered_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.121 bw=2748
+  [448/486] b32_fragmented_whole s0 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2753
+  [449/486] b32_fragmented_per_head s0 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [450/486] b32_fragmented_per_head s0 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [451/486] b32_fragmented_per_head s0 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [452/486] b32_fragmented_whole s1 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [453/486] b32_scattered_per_head s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1549
+  [454/486] b32_fragmented_whole s2 RoBaRaCoCh  Closed     hit=0.497 conf=0.000 bw=4207
+  [455/486] b32_fragmented_per_head s0 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [456/486] b32_fragmented_per_head s1 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [457/486] b32_scattered_per_head s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1548
+  [458/486] b32_fragmented_per_head s0 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [459/486] b32_fragmented_per_head s0 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [460/486] b32_scattered_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [461/486] b32_fragmented_whole s1 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2753
+  [462/486] b32_fragmented_per_head s1 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [463/486] b32_fragmented_per_head s1 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [464/486] b32_fragmented_per_head s1 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [465/486] b32_fragmented_per_head s2 RoBaRaCoCh  Open       hit=0.875 conf=0.109 bw=16832
+  [466/486] b32_fragmented_per_head s1 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [467/486] b32_scattered_per_head s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1548
+  [468/486] b32_fragmented_per_head s0 ChRaBaRoCo  Open       hit=0.869 conf=0.123 bw=4432
+  [469/486] b32_fragmented_per_head s2 RoBaRaCoCh  ClosedCAP4 hit=0.750 conf=0.093 bw=16817
+  [470/486] b32_fragmented_per_head s1 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [471/486] b32_fragmented_per_head s2 MOP4CLXOR   Open       hit=0.738 conf=0.242 bw=26312
+  [472/486] b32_fragmented_per_head s2 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [473/486] b32_fragmented_per_head s2 RoBaRaCoCh  Closed     hit=0.480 conf=0.000 bw=11226
+  [474/486] b32_fragmented_whole s2 ChRaBaRoCo  ClosedCAP4 hit=0.780 conf=0.031 bw=2752
+  [475/486] b32_fragmented_per_head s2 MOP4CLXOR   Closed     hit=0.423 conf=0.000 bw=25203
+  [476/486] b32_fragmented_per_head s1 ChRaBaRoCo  Open       hit=0.869 conf=0.123 bw=4433
+  [477/486] b32_fragmented_per_head s0 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.121 bw=2769
+  [478/486] b32_fragmented_whole s0 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [479/486] b32_fragmented_per_head s2 ChRaBaRoCo  Open       hit=0.869 conf=0.123 bw=4426
+  [480/486] b32_fragmented_whole s1 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [481/486] b32_fragmented_per_head s1 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.121 bw=2769
+  [482/486] b32_fragmented_per_head s2 ChRaBaRoCo  ClosedCAP4 hit=0.746 conf=0.122 bw=2762
+  [483/486] b32_fragmented_per_head s0 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1548
+  [484/486] b32_fragmented_per_head s1 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1548
+  [485/486] b32_fragmented_whole s2 ChRaBaRoCo  Closed     hit=0.497 conf=0.000 bw=1380
+  [486/486] b32_fragmented_per_head s2 ChRaBaRoCo  Closed     hit=0.496 conf=0.000 bw=1548
+[a2] results in /home/abhinav_vk/Documents/AMCAS_Project/results/a2/results.csv

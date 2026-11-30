@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Run one Ramulator2 simulation and print the result as one JSON line.
+
+The DRAM systems, mappers and row policies used in the study are all named
+here, so a run is fully described by (trace, dram, mapper, policy, channels).
+
+  python run_one.py --trace t.trace --dram hbm3 --mapper RoBaRaCoCh --policy Open
+
+Row policies:
+  Open        keep the row open until a conflicting request arrives
+  Closed      precharge right after every access (ClosedCAP with cap=1)
+  ClosedCAP4  precharge after 4 accesses to the bank (Ramulator default cap)
+  ClosedCAP<n> precharge after n accesses to the bank (any n >= 1)
+  Adaptive    AdaptiveCAP (AMCAS, src/ramulator/controller/rowpolicy/impl/
+              adaptive_cap.cpp in ~/ramulator2): per-bank cap on the ladder
+              4 / 8 / 16, trained on premature and early closes
+  Adaptive<lo>_<hi>  the same with caps lo and hi
+  RAdaptive[<lo>_<hi>]  region-aware AdaptiveCAP (B4e): rows in the trace's weight
+              regions close after 4 accesses and do not train; the rest as Adaptive
+
+Mappers: Ramulator's RoBaRaCoCh / ChRaBaRoCo / MOP4CLXOR, or any candidate in
+sim/dram_model.py (KV256, KVX256, ...). A candidate runs as RoBaRaCoCh on a
+trace remapped for it (dram_model.remap_trace; sweep.py does this), which
+reproduces the candidate mapping exactly on one channel.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+
+# Region-aware AdaptiveCAP (B4e, policy "RAdaptive...") lives in a separate build
+# of Ramulator (~/ramulator2-rp: c6c7a5d + AdaptiveCAP + its weight_rows / weight_cap
+# parameters), so it could be built while other sweeps ran on ~/ramulator2. Only runs
+# with that policy import it; with weight_rows empty it is the same AdaptiveCAP.
+RP_PATH = os.path.expanduser("~/ramulator2-rp/python")
+if any(a.startswith("RAdaptive") for a in sys.argv[1:]):
+    if not os.path.isdir(RP_PATH):
+        raise SystemExit(f"RAdaptive needs the region-aware Ramulator build in {RP_PATH}")
+    sys.path.insert(0, RP_PATH)
+import ramulator
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dram_model  # noqa: E402
+
+# Named DRAM setups. HBM3 is the main target, DDR4 is for debugging.
+DRAMS = {
+    "hbm3": dict(
+        req_bytes=32,  # BL8 on a 32-bit pseudo-channel
+        make_dram=lambda: ramulator.dram.HBM3(org_preset="HBM3_16Gb_8hi", timing_preset="HBM3_6400Mbps"),
+        controller=lambda **kw: ramulator.controller.HBM34(**kw),
+        refresh=lambda: ramulator.refresh_manager.HBM34PerBankRefresh(),
+    ),
+    # B5: other DRAM types (one channel, one rank). Candidates run via
+    # sim/dram_geom.py remapped traces.
+    "lpddr5": dict(
+        req_bytes=32,  # x16 channel, BL16
+        make_dram=lambda: ramulator.dram.LPDDR5(org_preset="LPDDR5_16Gb_x16", timing_preset="LPDDR5_6400"),
+        controller=lambda **kw: ramulator.controller.LPDDR5(**kw),
+        refresh=lambda: ramulator.refresh_manager.AllBank(),
+    ),
+    "ddr5": dict(
+        req_bytes=64,  # 32-bit sub-channel, BL16
+        make_dram=lambda: ramulator.dram.DDR5(org_preset="DDR5_16Gb_x8", timing_preset="DDR5_4800AN"),
+        controller=lambda **kw: ramulator.controller.GenericDDR(**kw),
+        refresh=lambda: ramulator.refresh_manager.AllBank(),
+    ),
+    "ddr4": dict(
+        req_bytes=64,
+        make_dram=lambda: ramulator.dram.DDR4(org_preset="DDR4_8Gb_x8", timing_preset="DDR4_2400R", rank=1),
+        controller=lambda **kw: ramulator.controller.GenericDDR(**kw),
+        refresh=lambda: ramulator.refresh_manager.AllBank(),
+    ),
+}
+
+POLICIES = {
+    "Open": lambda: ramulator.row_policy.Open(),
+    "Closed": lambda: ramulator.row_policy.ClosedCAP(cap=1),
+    "ClosedCAP4": lambda: ramulator.row_policy.ClosedCAP(cap=4),
+}
+
+MAPPERS = dram_model.all_mappers()  # baselines first, then the candidates
+
+
+def weight_rows(trace, dram, channels):
+    """Weight regions of the trace (from its meta) as Ramulator row ranges "lo:hi,...".
+    Every AMCAS mapping keeps row = the address's row-set (x channels) index."""
+    meta = {}
+    if os.path.exists(trace + ".meta.json"):
+        with open(trace + ".meta.json") as f:
+            meta = json.load(f)
+    if dram == "hbm3":
+        unit = dram_model.ROWSET_BYTES * channels
+    else:
+        import dram_geom
+        unit = dram_geom.Geometry(dram).rowset_bytes * channels
+    out = []
+    for lo, hi in dram_model.regions_from_meta(meta):
+        if lo % unit or hi % unit:
+            raise SystemExit(f"weight region {lo:#x}-{hi:#x} not aligned to {unit} B rows")
+        out.append(f"{lo // unit}:{hi // unit}")
+    return ",".join(out)
+
+
+def make_policy(name, stats_path="", wrows=""):
+    if name in POLICIES:
+        return POLICIES[name]()
+    if name.startswith("RAdaptive"):
+        caps = name[len("RAdaptive"):]
+        lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
+        return ramulator.row_policy.AdaptiveCAP(cap_lo=lo, cap_hi=hi, stats_path=stats_path,
+                                                weight_rows=wrows, weight_cap=4)
+    if name.startswith("ClosedCAP") and name[len("ClosedCAP"):].isdigit():
+        return ramulator.row_policy.ClosedCAP(cap=int(name[len("ClosedCAP"):]))
+    if name.startswith("Adaptive"):
+        caps = name[len("Adaptive"):]
+        lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
+        return ramulator.row_policy.AdaptiveCAP(cap_lo=lo, cap_hi=hi, stats_path=stats_path)
+    raise SystemExit(f"unknown policy {name}")
+
+# Counters reported by AdaptiveCAP (see adaptive_cap.cpp finalize()).
+POLICY_STATS = ["policy_close_by_level", "premature", "confirmed", "early_close", "banks_by_level_at_end"]
+
+# Per-controller counters that are summed across channels.
+SUM_KEYS = [
+    "row_hits", "row_misses", "row_conflicts",
+    "num_read_reqs_served", "num_write_reqs_served", "read_latency",
+    "total_throughput_MBps", "read_throughput_MBps", "write_throughput_MBps",
+]
+
+
+def check_trace(trace, dram, mapper, channels=1):
+    """Refuse traces generated for a different DRAM request size, or remapped for another
+    mapper or channel count."""
+    meta = {}
+    if os.path.exists(trace + ".meta.json"):
+        with open(trace + ".meta.json") as f:
+            meta = json.load(f)
+    rb = meta.get("req_bytes")
+    if rb is not None and rb != DRAMS[dram]["req_bytes"]:
+        raise SystemExit(f"{trace} was generated with req_bytes={rb}, but {dram} uses {DRAMS[dram]['req_bytes']}")
+    want = None if mapper in dram_model.BASELINES else mapper
+    if meta.get("remap") != want:
+        raise SystemExit(f"{trace} is remapped for {meta.get('remap')}, but the run asks for mapper {mapper}")
+    if want is not None and meta.get("remap_dram", "hbm3") != dram:
+        raise SystemExit(f"{trace} is remapped for {meta.get('remap_dram', 'hbm3')}, run asks for {dram}")
+    if want is not None and meta.get("remap_channels", 1) != channels:
+        raise SystemExit(f"{trace} is remapped for {meta.get('remap_channels', 1)} channel(s), run asks for {channels}")
+
+
+def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1):
+    check_trace(trace, dram, mapper, channels)
+    if mapper not in dram_model.BASELINES and dram not in ("hbm3", "lpddr5", "ddr5"):
+        raise SystemExit("candidate mappers are only modelled for HBM3, LPDDR5 and DDR5")
+    if mapper not in dram_model.BASELINES and dram != "hbm3" and channels != 1:
+        raise SystemExit("LPDDR5 / DDR5 candidates are modelled for one channel only")
+    native = mapper if mapper in dram_model.BASELINES else "RoBaRaCoCh"
+    # AdaptiveCAP writes its counters here at finalize (unique per trace/mapper/policy).
+    stats_path = f"{trace}.{mapper}.{policy}.policy_stats.json" if "Adaptive" in policy else ""
+    wrows = weight_rows(trace, dram, channels) if policy.startswith("RAdaptive") else ""
+    d = DRAMS[dram]
+    ctrls = [
+        d["controller"](
+            dram=d["make_dram"](),
+            scheduler=ramulator.scheduler.FRFCFS(),
+            refresh_manager=d["refresh"](),
+            row_policy=make_policy(policy, stats_path, wrows),
+            addr_mapper=getattr(ramulator.addr_mapper, native)(),
+        )
+        for _ in range(channels)
+    ]
+    mem = ramulator.memory_system.GenericDRAM(
+        clock_ratio=1,
+        controllers=ctrls,
+        channel_mapper=ramulator.channel_mapper.CacheLineInterleave(),
+    )
+    # One trace request per frontend tick. With several channels the frontend ticks
+    # `channels` times per memory cycle, otherwise it caps the system at ~2 channels'
+    # worth (B4d); one channel keeps the original 1:1 setting.
+    fe = ramulator.frontend.LoadStoreTrace(clock_ratio=channels if channels > 1 else 1, path=trace)
+
+    t0 = time.time()
+    sim = ramulator.Simulation(fe, mem)
+    sim.run()
+    sim.finalize()
+    wall = time.time() - t0
+
+    c = sim.stats["memory_system"]["controller"]
+    per_ch = c if isinstance(c, list) else [c]
+    tot = {k: sum(float(ch[k]) for ch in per_ch) for k in SUM_KEYS}
+    cycles = max(float(ch["cycles"]) for ch in per_ch)
+
+    accesses = tot["row_hits"] + tot["row_misses"] + tot["row_conflicts"]
+    acts = tot["row_misses"] + tot["row_conflicts"]
+    reads = tot["num_read_reqs_served"]
+    out = {
+        "dram": dram, "mapper": mapper, "policy": policy, "channels": channels,
+        "row_hits": int(tot["row_hits"]),
+        "row_misses": int(tot["row_misses"]),
+        "row_conflicts": int(tot["row_conflicts"]),
+        "hit_rate": tot["row_hits"] / accesses if accesses else 0.0,
+        "miss_rate": tot["row_misses"] / accesses if accesses else 0.0,
+        "conflict_rate": tot["row_conflicts"] / accesses if accesses else 0.0,
+        "acc_per_act": accesses / acts if acts else float("inf"),
+        "bw_MBps": tot["total_throughput_MBps"],
+        "avg_read_lat_cyc": tot["read_latency"] / reads if reads else 0.0,
+        "cycles": int(cycles),
+        "wall_s": round(wall, 2),
+    }
+    # Policy counters: always present so every CSV row has the same columns.
+    out.update({f"pol_{k}": "" for k in POLICY_STATS})
+    if stats_path and os.path.exists(stats_path):
+        with open(stats_path) as f:
+            out.update({f"pol_{k}": v for k, v in json.loads(f.read()).items()})
+        os.remove(stats_path)
+    return out
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--trace", required=True)
+    p.add_argument("--dram", default="hbm3", choices=sorted(DRAMS))
+    p.add_argument("--mapper", default="RoBaRaCoCh", choices=MAPPERS)
+    p.add_argument("--policy", default="Open", help="Open, Closed, ClosedCAP<n>, Adaptive, Adaptive<lo>_<hi>")
+    p.add_argument("--channels", type=int, default=1)
+    args = p.parse_args(argv)
+
+    res = simulate(args.trace, args.dram, args.mapper, args.policy, args.channels)
+    # Ramulator logs to stdout, so mark the result line for the sweep to find.
+    print("RESULT " + json.dumps(res))
+    sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()

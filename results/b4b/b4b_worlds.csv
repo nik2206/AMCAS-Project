@@ -1,0 +1,34 @@
+world,config,n traces,oracle GBps,classic,chunked,KV single,KV batched,MoE,decode step,all,vs best single,worst trace,worst trace ratio,worst seed ratio,worst seed
+lock step,oracle baseline,25,20.527,1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.062,a0_rand,1.000,,
+lock step,best single baseline,25,20.527,0.749,0.829,0.968,0.941,1.000,0.997,0.942,1.000,a0_rand,0.561,0.560,a0_rand s5
+lock step,prior art v1 (MOP4CLXORX+CAP4),25,20.527,0.754,0.829,0.961,1.358,1.475,2.018,1.295,1.375,a0_rand,0.560,0.560,a0_rand s5
+lock step,prior art v2 (MOP4CLXORXF+CAP4),25,20.527,0.755,0.828,0.953,1.339,1.488,1.946,1.279,1.358,a0_rand,0.560,0.560,a0_rand s5
+lock step,prior art v2 + Adaptive,25,20.527,0.755,0.828,0.922,1.339,1.488,1.817,1.250,1.327,a0_rand,0.560,0.560,a0_rand s5
+lock step,proposal v1 (KVX128+Adaptive),25,20.527,0.869,1.038,1.102,1.627,1.476,2.020,1.432,1.520,a0_rand,0.740,0.740,a0_rand s5
+lock step,proposal v2 (KVX128F+Adaptive),25,20.527,0.869,1.037,1.104,1.628,1.475,1.961,1.422,1.510,a0_rand,0.741,0.740,a0_rand s3
+lock step,KVX128F+Adaptive2_16,25,20.527,1.045,1.016,1.104,1.573,1.415,1.898,1.409,1.495,a1_c4K,0.998,0.955,a3_B4_whole s4
+lock step,KVX128F+CAP4 (mapping only),25,20.527,0.753,0.961,0.749,1.659,1.404,1.994,1.294,1.374,a2_b32_scattered_per_head,0.666,0.664,a2_b32_scattered_per_head s5
+lock step,no hash (KVC128+Adaptive),25,20.527,0.860,1.039,1.091,0.973,0.947,0.964,0.985,1.045,a0_rand,0.741,0.741,a0_rand s5
+lock step,KVC128+Adaptive2_16,25,20.527,1.034,1.016,1.084,0.945,0.903,0.938,0.975,1.035,a3_B4_whole,0.761,0.751,a3_B4_whole s4
+lock step MS,oracle baseline,16,16.658,,,,1.000,1.000,1.000,1.000,1.024,a3_B16_per_head_i256,1.000,,
+lock step MS,best single baseline,16,16.658,,,,0.941,1.000,0.997,0.976,1.000,a3_B16_per_head_i256,0.810,0.808,a3_B16_per_head_i256 s5
+lock step MS,prior art v1 (MOP4CLXORX+CAP4),16,16.658,,,,1.358,1.475,2.018,1.608,1.647,a3_B64_per_head,1.022,1.015,a3_B64_per_head s5
+lock step MS,prior art v2 (MOP4CLXORXF+CAP4),16,16.658,,,,1.339,1.488,1.946,1.582,1.620,a3_B64_per_head,1.006,1.004,a3_B64_per_head s3
+lock step MS,prior art v2 + Adaptive,16,16.658,,,,1.339,1.488,1.817,1.542,1.579,a3_B64_per_head,1.006,1.004,a3_B64_per_head s3
+lock step MS,proposal v1 (KVX128+Adaptive),16,16.658,,,,1.627,1.476,2.020,1.722,1.764,a3_B4_whole,1.016,0.975,a3_B4_whole s4
+lock step MS,proposal v2 (KVX128F+Adaptive),16,16.658,,,,1.628,1.475,1.961,1.703,1.744,a3_B4_whole,1.036,0.968,a3_B4_whole s4
+lock step MS,KVX128F+Adaptive2_16,16,16.658,,,,1.573,1.415,1.898,1.644,1.683,a3_B4_whole,1.017,0.955,a3_B4_whole s4
+lock step MS,KVX128F+CAP4 (mapping only),16,16.658,,,,1.659,1.404,1.994,1.705,1.746,a3_B4_whole,1.139,1.096,a3_B4_whole s4
+lock step MS,no hash (KVC128+Adaptive),16,16.658,,,,0.973,0.947,0.964,0.963,0.987,a3_B4_whole,0.767,0.746,a3_B4_whole s4
+lock step MS,KVC128+Adaptive2_16,16,16.658,,,,0.945,0.903,0.938,0.932,0.954,a3_B4_whole,0.761,0.751,a3_B4_whole s4
+drift 2%,oracle baseline,16,25.606,,,,1.000,1.000,1.000,1.000,1.061,a3_B16_per_head_i256_dr02,1.000,,
+drift 2%,best single baseline,16,25.606,,,,0.877,1.000,0.974,0.943,1.000,a3_B16_per_head_i256_dr02,0.721,0.719,a3_B16_per_head_i256_dr02 s3
+drift 2%,prior art v1 (MOP4CLXORX+CAP4),16,25.606,,,,0.892,1.014,1.145,1.011,1.073,a3_B16_per_head_i256_dr02,0.742,0.732,a3_B16_per_head_i256_dr02 s4
+drift 2%,prior art v2 (MOP4CLXORXF+CAP4),16,25.606,,,,0.891,1.011,1.142,1.009,1.071,a3_B16_per_head_i256_dr02,0.741,0.732,a3_B16_per_head_i256_dr02 s4
+drift 2%,prior art v2 + Adaptive,16,25.606,,,,0.891,1.011,1.070,0.985,1.045,a3_B16_per_head_i256_dr02,0.741,0.732,a3_B16_per_head_i256_dr02 s4
+drift 2%,proposal v1 (KVX128+Adaptive),16,25.606,,,,1.079,0.949,1.167,1.076,1.142,a3_B4_whole_dr02,0.881,0.870,a3_B4_whole_dr02 s3
+drift 2%,proposal v2 (KVX128F+Adaptive),16,25.606,,,,1.078,0.949,1.170,1.077,1.142,a3_B4_whole_dr02,0.882,0.874,a3_B4_whole_dr02 s3
+drift 2%,KVX128F+Adaptive2_16,16,25.606,,,,1.042,0.923,1.126,1.041,1.104,a3_B4_whole_dr02,0.862,0.856,a3_B4_whole_dr02 s3
+drift 2%,KVX128F+CAP4 (mapping only),16,25.606,,,,1.097,0.951,1.187,1.090,1.157,a4_e8k2_t1_uniform_dr02,0.867,0.862,a4_e8k2_t1_uniform_dr02 s3
+drift 2%,no hash (KVC128+Adaptive),16,25.606,,,,0.995,0.899,0.850,0.914,0.970,a5_serial_B1_ctx1K_dr02,0.734,0.730,a5_serial_B1_ctx1K_dr02 s5
+drift 2%,KVC128+Adaptive2_16,16,25.606,,,,0.960,0.871,0.816,0.882,0.935,a5_serial_B1_ctx1K_dr02,0.724,0.721,a5_serial_B1_ctx1K_dr02 s5

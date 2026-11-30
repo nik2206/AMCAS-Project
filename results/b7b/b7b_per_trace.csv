@@ -1,0 +1,25 @@
+channels,trace,oracle_cfg,oracle GBps,best single baseline,best single baseline hit,prior art,prior art hit,proposal,proposal hit,proposal mapping only (CAP4),proposal mapping only (CAP4) hit
+1,r_attn_ctas,MOP4CLXOR/Closed,10.081,0.908,0.010,1.214,0.013,2.208,0.662,2.207,0.662
+1,r_attn_ctas_dr02,MOP4CLXOR/Closed,10.376,0.918,0.005,1.172,0.007,2.128,0.660,2.128,0.660
+1,r_attn_ctas_dr20,MOP4CLXOR/Closed,11.831,0.923,0.004,1.025,0.006,1.869,0.663,1.870,0.663
+1,r_attn_order,MOP4CLXOR/Closed,8.488,0.878,0.001,1.437,0.003,3.004,0.739,3.004,0.739
+1,r_moe13_ctas,MOP4CLXOR/Closed,12.927,0.819,0.019,0.979,0.048,1.476,0.548,1.476,0.548
+1,r_moe13_ctas_dr02,MOP4CLXOR/Closed,13.952,0.901,0.050,0.905,0.051,1.399,0.552,1.399,0.552
+1,r_moe13_ctas_dr20,RoBaRaCoCh/ClosedCAP8,14.947,0.867,0.078,0.868,0.078,1.345,0.568,1.345,0.568
+1,r_moe13_order,RoBaRaCoCh/ClosedCAP8,24.186,0.723,0.475,0.715,0.473,1.137,0.741,1.137,0.741
+1,r_moe2_ctas,MOP4CLXOR/Closed,13.524,0.876,0.060,0.952,0.070,1.478,0.565,1.478,0.565
+1,r_moe2_ctas_dr02,RoBaRaCoCh/ClosedCAP8,14.195,0.901,0.071,0.908,0.073,1.426,0.568,1.426,0.568
+1,r_moe2_ctas_dr20,RoBaRaCoCh/ClosedCAP8,16.064,0.830,0.107,0.831,0.107,1.304,0.587,1.302,0.587
+1,r_moe2_order,RoBaRaCoCh/ClosedCAP8,22.994,0.757,0.475,0.752,0.474,1.192,0.742,1.194,0.742
+16,r_attn_ctas,RoBaRaCoCh/Closed,104.304,0.875,0.048,1.014,0.073,1.185,0.223,1.188,0.220
+16,r_attn_ctas_dr02,RoBaRaCoCh/Closed,110.268,0.858,0.046,0.980,0.072,1.148,0.207,1.148,0.203
+16,r_attn_ctas_dr20,RoBaRaCoCh/Closed,151.394,0.811,0.050,0.912,0.080,1.030,0.146,1.030,0.145
+16,r_attn_order,RoBaRaCoCh/Closed,149.736,0.785,0.047,0.893,0.071,0.999,0.097,1.000,0.096
+16,r_moe13_ctas,RoBaRaCoCh/Closed,101.457,0.585,0.118,0.647,0.139,0.924,0.082,0.923,0.082
+16,r_moe13_ctas_dr02,RoBaRaCoCh/Closed,136.449,0.514,0.092,0.553,0.111,0.824,0.099,0.824,0.099
+16,r_moe13_ctas_dr20,RoBaRaCoCh/ClosedCAP4,243.960,0.476,0.077,0.496,0.084,0.695,0.224,0.696,0.222
+16,r_moe13_order,RoBaRaCoCh/Closed,286.682,0.553,0.162,0.548,0.163,0.725,0.323,0.731,0.320
+16,r_moe2_ctas,RoBaRaCoCh/Closed,107.752,0.784,0.195,0.849,0.230,0.943,0.141,0.940,0.141
+16,r_moe2_ctas_dr02,RoBaRaCoCh/ClosedCAP4,129.354,0.892,0.187,0.942,0.219,0.876,0.132,0.877,0.132
+16,r_moe2_ctas_dr20,RoBaRaCoCh/ClosedCAP4,231.476,0.676,0.162,0.691,0.172,0.682,0.164,0.682,0.164
+16,r_moe2_order,RoBaRaCoCh/ClosedCAP8,300.809,0.706,0.240,0.711,0.241,0.744,0.300,0.744,0.299

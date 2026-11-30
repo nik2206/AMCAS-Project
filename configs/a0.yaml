@@ -1,0 +1,19 @@
+# A0: sanity / controls.
+# Pure sequential and pure random reads, every baseline mapper x row policy.
+# Expected: seq ~100% hits under Open; rand ~0% hits, and Closed turns
+# conflicts into misses. These become the reference lines for later plots.
+exp: a0
+
+traces:
+  - name: seq
+    pattern: seq
+    params: {n: 1000000, footprint: 256M}
+  - name: rand
+    pattern: rand
+    params: {n: 1000000, footprint: 256M}
+
+seeds: [0, 1, 2]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, ChRaBaRoCo, MOP4CLXOR]
+policies: [Open, Closed, ClosedCAP4]

@@ -1,0 +1,29 @@
+# B1: first Ramulator check of the candidate mappings (offline screen:
+# analysis/b1_screen.py). Candidates run as RoBaRaCoCh on remapped traces
+# (exact, see sim/dram_model.py). Representative traces from A0-A5, seed 0
+# only (std was < 1% in Part A); B2 repeats the winners with seeds 0-2.
+#   KV<r>   run of r bytes per bank-row visit, runs rotated over PC/SID/BG
+#   KVC<r>  + column/bank bits above the run XOR-ed into BG/PC/SID
+#   KVX<r>  + row-bit fold XOR-ed into BG/BA/SID/PC (breaks lock-step aliasing)
+# Controls: RoBaRaCoChX / MOP4CLXORX = baseline + the same row hash (classic
+# permutation-based interleaving), to show what the KV layout adds on top.
+# Policies add ClosedCAP8 / ClosedCAP16 (close after r / 32 accesses for
+# r = 256 / 512 B), the "matched cap" form of proposal (B).
+exp: b1
+
+traces:
+  - {name: seq, pattern: seq, params: {n: 1000000, footprint: 256M}}
+  - {name: rand, pattern: rand, params: {n: 1000000, footprint: 256M}}
+  - {name: kv_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: kv_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: batch64_whole_1K, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64}}
+  - {name: batch64_whole_256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 64, interleave_bytes: 256}}
+  - {name: moe_e64_t16, pattern: moe, params: {n: 1000000, footprint: 256M, experts: 64, top_k: 8, tokens: 16, routing: uniform}}
+  - {name: mixed_serial_B16, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial}}
+  - {name: mixed_overlap_B16, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: overlap}}
+
+seeds: [0]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, MOP4CLXOR, RoBaRaCoChX, MOP4CLXORX, KV256, KVC256, KVX128, KVX256, KVX512]
+policies: [Open, Closed, ClosedCAP4, ClosedCAP8, ClosedCAP16]

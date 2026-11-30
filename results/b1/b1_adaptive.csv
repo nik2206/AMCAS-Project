@@ -1,0 +1,10 @@
+mapper,any_policy_vs_oracle,any_policy_vs_best_single,any_policy_worst_vs_oracle,cap4_or_16_vs_oracle,cap4_or_16_vs_best_single
+KVX128,1.421,1.550,1.002,1.313,1.433
+MOP4CLXORX,1.309,1.428,0.644,1.223,1.334
+KVX256,1.285,1.402,0.842,0.977,1.066
+KVX512,1.161,1.267,0.640,1.094,1.194
+MOP4CLXOR,0.952,1.039,0.644,0.917,1.000
+KV256,0.890,0.971,0.779,0.801,0.874
+KVC256,0.886,0.967,0.765,0.833,0.909
+RoBaRaCoChX,0.872,0.951,0.465,0.695,0.758
+RoBaRaCoCh,0.568,0.619,0.410,0.439,0.479

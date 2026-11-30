@@ -1,0 +1,25 @@
+,olmoe_b16.npz,olmoe_b64.npz
+max_num_seqs,16.000,64.000
+gen tokens,142809.000,265833.000
+seconds,1248.500,1029.900
+decode steps,9174.000,4016.000
+batch mean,14.947,55.619
+context tokens median,288.000,288.000
+context tokens p90,640.000,640.000
+block pairs consecutive,0.051,0.042
+mean run (blocks),1.060,1.049
+median gap (blocks),81.000,668.000
+blocks shared by >1 seq,0.000,0.000
+max block id,4095.000,4095.000
+routing entropy (1 = uniform),0.978,0.980
+share of top-8 experts,0.218,0.214
+max/mean expert load,2.184,2.142
+distinct experts T=1,8.000,8.000
+"distinct experts T=1, uniform",8.000,8.000
+distinct experts T=4,25.395,25.684
+"distinct experts T=4, uniform",26.484,26.484
+distinct experts T=16,53.064,53.123
+"distinct experts T=16, uniform",56.444,56.444
+"active-set overlap, consecutive steps (Jaccard)",0.750,0.933
+distinct experts T=64,,63.502
+"distinct experts T=64, uniform",,63.988

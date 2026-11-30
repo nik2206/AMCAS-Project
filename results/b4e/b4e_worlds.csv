@@ -1,0 +1,34 @@
+world,config,n traces,classic,chunked,KV single,KV batched,MoE,decode step,all,vs best single,vs prior art v1,vs proposal v1,vs prior art v3,vs proposal v3,worst trace,worst trace ratio,worst seed ratio,worst seed,traces below oracle
+lock step,best single baseline,25,0.749,0.828,0.969,0.940,1.000,0.997,0.942,1.000,0.727,0.656,0.741,0.672,a0_rand,0.562,0.561,a0_rand s17,7
+lock step,prior art v1,25,0.755,0.828,0.960,1.361,1.493,2.004,1.296,1.376,1.000,0.903,1.019,0.925,a0_rand,0.562,0.561,a0_rand s17,5
+lock step,prior art v3,25,0.754,0.827,0.958,1.359,1.449,1.898,1.272,1.350,0.981,0.886,1.000,0.908,a0_rand,0.561,0.561,a0_rand s17,4
+lock step,proposal v1,25,0.870,1.035,1.106,1.640,1.500,1.998,1.435,1.524,1.108,1.000,1.129,1.024,a0_rand,0.742,0.742,a0_rand s17,1
+lock step,policy only v1,25,0.870,1.035,1.106,1.640,1.428,2.046,1.432,1.521,1.105,0.998,1.126,1.022,a0_rand,0.742,0.742,a0_rand s17,1
+lock step,region-aware v1,25,0.870,1.035,1.106,1.640,1.493,1.998,1.434,1.523,1.107,0.999,1.128,1.023,a0_rand,0.742,0.742,a0_rand s17,1
+lock step,mapping only v1,25,0.870,1.035,1.106,1.640,1.493,1.852,1.408,1.495,1.087,0.981,1.107,1.005,a0_rand,0.742,0.742,a0_rand s17,1
+lock step,proposal v3,25,0.870,1.034,1.108,1.657,1.347,1.920,1.401,1.488,1.081,0.976,1.102,1.000,a0_rand,0.742,0.741,a0_rand s17,2
+lock step,policy only v3,25,0.870,1.034,1.108,1.657,1.347,1.955,1.408,1.495,1.086,0.981,1.107,1.004,a0_rand,0.742,0.741,a0_rand s17,2
+lock step,region-aware v3,25,0.870,1.034,1.108,1.657,1.449,1.891,1.413,1.500,1.090,0.984,1.111,1.008,a0_rand,0.742,0.741,a0_rand s17,1
+lock step,mapping only v3,25,0.870,1.034,1.108,1.657,1.449,1.763,1.389,1.475,1.072,0.968,1.092,0.991,a0_rand,0.742,0.741,a0_rand s17,1
+lock step MS,best single baseline,16,,,,0.940,1.000,0.997,0.976,1.000,0.606,0.565,0.624,0.587,a3_B16_per_head_i256,0.806,0.803,a3_B16_per_head_i256 s16,4
+lock step MS,prior art v1,16,,,,1.361,1.493,2.004,1.611,1.650,1.000,0.933,1.029,0.969,a3_B64_per_head,1.012,0.995,a3_B64_per_head s17,0
+lock step MS,prior art v3,16,,,,1.359,1.449,1.898,1.565,1.604,0.972,0.906,1.000,0.942,a3_B64_per_head,1.017,0.992,a4_e8k2_t1_uniform s17,0
+lock step MS,proposal v1,16,,,,1.640,1.500,1.998,1.727,1.769,1.072,1.000,1.103,1.039,a3_B4_whole,1.051,1.023,a3_B4_whole s15,0
+lock step MS,policy only v1,16,,,,1.640,1.428,2.046,1.721,1.763,1.069,0.997,1.099,1.035,a3_B4_whole,1.051,1.023,a3_B4_whole s15,0
+lock step MS,region-aware v1,16,,,,1.640,1.493,1.998,1.725,1.767,1.071,0.999,1.102,1.038,a3_B4_whole,1.051,1.023,a3_B4_whole s15,0
+lock step MS,mapping only v1,16,,,,1.640,1.493,1.852,1.677,1.718,1.041,0.971,1.071,1.008,a5_serial_B1_ctx1K,1.032,1.023,a5_serial_B1_ctx1K s16,0
+lock step MS,proposal v3,16,,,,1.657,1.347,1.920,1.663,1.703,1.032,0.963,1.062,1.000,a4_e8k2_t1_uniform,0.903,0.885,a4_e8k2_t1_uniform s17,1
+lock step MS,policy only v3,16,,,,1.657,1.347,1.955,1.674,1.715,1.039,0.969,1.069,1.007,a4_e8k2_t1_uniform,0.903,0.885,a4_e8k2_t1_uniform s17,1
+lock step MS,region-aware v3,16,,,,1.657,1.449,1.891,1.684,1.725,1.045,0.975,1.076,1.013,a4_e8k2_t1_uniform,1.056,0.992,a4_e8k2_t1_uniform s17,0
+lock step MS,mapping only v3,16,,,,1.657,1.449,1.763,1.640,1.680,1.018,0.950,1.048,0.986,a5_serial_B1_ctx1K,1.043,0.992,a4_e8k2_t1_uniform s17,0
+drift 2%,best single baseline,16,,,,0.877,1.000,0.974,0.943,1.000,0.935,0.880,0.934,0.876,a3_B16_per_head_i256_dr02,0.723,0.722,a3_B16_per_head_i256_dr02 s15,4
+drift 2%,prior art v1,16,,,,0.892,1.012,1.136,1.008,1.069,1.000,0.941,0.998,0.937,a3_B16_per_head_i256_dr02,0.737,0.733,a3_B16_per_head_i256_dr02 s17,3
+drift 2%,prior art v3,16,,,,0.893,1.018,1.136,1.010,1.071,1.002,0.943,1.000,0.939,a3_B16_per_head_i256_dr02,0.738,0.734,a3_B16_per_head_i256_dr02 s17,3
+drift 2%,proposal v1,16,,,,1.077,0.950,1.153,1.071,1.136,1.062,1.000,1.061,0.995,a3_B4_whole_dr02,0.881,0.872,a3_B4_whole_dr02 s17,6
+drift 2%,policy only v1,16,,,,1.077,0.955,1.178,1.081,1.147,1.072,1.009,1.071,1.005,a4_e8k2_t1_uniform_dr02,0.876,0.872,a3_B4_whole_dr02 s17,6
+drift 2%,region-aware v1,16,,,,1.077,1.012,1.131,1.080,1.146,1.071,1.008,1.070,1.004,a3_B4_whole_dr02,0.881,0.872,a3_B4_whole_dr02 s17,3
+drift 2%,mapping only v1,16,,,,1.077,1.012,1.051,1.051,1.115,1.042,0.981,1.041,0.977,a5_serial_B1_ctx1K_dr02,0.766,0.758,a5_serial_B1_ctx1K_dr02 s16,4
+drift 2%,proposal v3,16,,,,1.081,0.957,1.157,1.076,1.141,1.067,1.005,1.065,1.000,a3_B4_whole_dr02,0.888,0.868,a3_B4_whole_dr02 s17,6
+drift 2%,policy only v3,16,,,,1.081,0.961,1.180,1.085,1.151,1.077,1.013,1.075,1.009,a4_e8k2_t1_uniform_dr02,0.875,0.868,a3_B4_whole_dr02 s17,5
+drift 2%,region-aware v3,16,,,,1.081,1.018,1.131,1.083,1.149,1.075,1.012,1.073,1.007,a3_B4_whole_dr02,0.888,0.868,a3_B4_whole_dr02 s17,3
+drift 2%,mapping only v3,16,,,,1.081,1.017,1.053,1.054,1.119,1.046,0.985,1.044,0.980,a5_serial_B1_ctx1K_dr02,0.767,0.760,a5_serial_B1_ctx1K_dr02 s16,4

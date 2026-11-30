@@ -1,0 +1,34 @@
+# A2: single-sequence paged KV read (one decode step's attention reads).
+# Llama-3-8B-like shapes: 8 KV heads x head_dim 128 x fp16 = 2 KB of K per token
+# per layer. 4096-token context, 4 layers in the 256 MiB footprint (64 MB each,
+# split into K and V regions). Varies block size, how the block table was
+# allocated, and the read order:
+#   whole     read each block's K then V, start to end (B x 2 KB contiguous)
+#   per_head  head by head: 256 B per token at a 2 KB stride
+exp: a2
+
+traces:
+  - {name: b8_contiguous_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 8, alloc: contiguous, order: whole, seq_len: 4096}}
+  - {name: b8_contiguous_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 8, alloc: contiguous, order: per_head, seq_len: 4096}}
+  - {name: b8_scattered_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 8, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: b8_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 8, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: b8_fragmented_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 8, alloc: fragmented, order: whole, seq_len: 4096}}
+  - {name: b8_fragmented_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 8, alloc: fragmented, order: per_head, seq_len: 4096}}
+  - {name: b16_contiguous_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: contiguous, order: whole, seq_len: 4096}}
+  - {name: b16_contiguous_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: contiguous, order: per_head, seq_len: 4096}}
+  - {name: b16_scattered_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: b16_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: b16_fragmented_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: fragmented, order: whole, seq_len: 4096}}
+  - {name: b16_fragmented_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: fragmented, order: per_head, seq_len: 4096}}
+  - {name: b32_contiguous_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: contiguous, order: whole, seq_len: 4096}}
+  - {name: b32_contiguous_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: contiguous, order: per_head, seq_len: 4096}}
+  - {name: b32_scattered_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: b32_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: b32_fragmented_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: fragmented, order: whole, seq_len: 4096}}
+  - {name: b32_fragmented_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: fragmented, order: per_head, seq_len: 4096}}
+
+seeds: [0, 1, 2]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, ChRaBaRoCo, MOP4CLXOR]
+policies: [Open, Closed, ClosedCAP4]

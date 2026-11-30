@@ -1,0 +1,29 @@
+# B7b (plan step 2b): real decode kernels captured with NVBit (bench/nvbit_amcas) on vLLM /
+# OLMoE-1B-7B, batch 16, ~650-token contexts, decode step 20, layer 0: FlashAttention split-KV
+# (attn) and the two Triton fused-MoE GEMMs (moe13 = gate/up, moe2 = down).
+#   _order: the captured global first-touch order (instrumentation-slowed timing)
+#   _ctas:  each CTA's real address order, 48 CTAs at a time (one per SM, as captured),
+#           lock step at a 128 B turn (the measured attention run) / 2% drift / 20% drift
+#           (NVBit timing of the same kernels: concurrent CTAs drift d ~ 0.5)
+# Traces from real/analyze_nvbit.py --trace-out data/traces/b7b. Analysis: analysis/plot_b7b.py.
+exp: b7b
+
+traces:
+  - {name: r_attn_order, pattern: file, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_attn.bin_L8492.trace}}
+  - {name: r_attn_ctas, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_attn.bin_L8492.ctas.npz, resident: 48, interleave_bytes: 128}}
+  - {name: r_attn_ctas_dr02, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_attn.bin_L8492.ctas.npz, resident: 48, interleave_bytes: 128, drift: 0.02}}
+  - {name: r_attn_ctas_dr20, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_attn.bin_L8492.ctas.npz, resident: 48, interleave_bytes: 128, drift: 0.2}}
+  - {name: r_moe13_order, pattern: file, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8206.trace}}
+  - {name: r_moe13_ctas, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8206.ctas.npz, resident: 48, interleave_bytes: 128}}
+  - {name: r_moe13_ctas_dr02, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8206.ctas.npz, resident: 48, interleave_bytes: 128, drift: 0.02}}
+  - {name: r_moe13_ctas_dr20, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8206.ctas.npz, resident: 48, interleave_bytes: 128, drift: 0.2}}
+  - {name: r_moe2_order, pattern: file, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8208.trace}}
+  - {name: r_moe2_ctas, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8208.ctas.npz, resident: 48, interleave_bytes: 128}}
+  - {name: r_moe2_ctas_dr02, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8208.ctas.npz, resident: 48, interleave_bytes: 128, drift: 0.02}}
+  - {name: r_moe2_ctas_dr20, pattern: ctas, params: {n: 2000000, footprint: 1G, file: /home/abhinav_vk/Documents/AMCAS_Project/data/traces/b7b/mem_moe.bin_L8208.ctas.npz, resident: 48, interleave_bytes: 128, drift: 0.2}}
+
+seeds: [21, 22, 23]
+drams: [hbm3]
+channels: [16]
+mappers: [RoBaRaCoCh, MOP4CLXOR, RoBaRaCoCh.I256, MOP4CLXOR.I256]
+policies: [Open, Closed, ClosedCAP4, ClosedCAP8, ClosedCAP16]

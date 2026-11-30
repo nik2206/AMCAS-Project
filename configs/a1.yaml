@@ -1,0 +1,24 @@
+# A1: chunked-random.
+# Read one aligned chunk of C bytes start to end, then jump to a random chunk;
+# C = 64 B ... 64 KB. Finds the chunk size at which each mapper starts to get
+# row locality (expected ~128 B for MOP4CLXOR, larger for RoBaRaCoCh).
+exp: a1
+
+traces:
+  - {name: c64,  pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 64}}
+  - {name: c128, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 128}}
+  - {name: c256, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 256}}
+  - {name: c512, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 512}}
+  - {name: c1K,  pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 1K}}
+  - {name: c2K,  pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 2K}}
+  - {name: c4K,  pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 4K}}
+  - {name: c8K,  pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 8K}}
+  - {name: c16K, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 16K}}
+  - {name: c32K, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 32K}}
+  - {name: c64K, pattern: chunked, params: {n: 1000000, footprint: 256M, chunk: 64K}}
+
+seeds: [0, 1, 2]
+drams: [hbm3]
+channels: [1]
+mappers: [RoBaRaCoCh, ChRaBaRoCo, MOP4CLXOR]
+policies: [Open, Closed, ClosedCAP4]

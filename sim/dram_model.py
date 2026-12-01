@@ -296,6 +296,11 @@ def check_bijection(mapper, chunk_bits=24):
 # so mixing mappers per aligned region is still a bijection.
 HASH_SUFFIX = {1: "", 2: "F", 3: "H", 4: "J", 5: "N"}
 REGION_MAPPERS = {f"RA128{s}": (f"KVX128{s}", f"MOP4CLXORX{s}") for s in HASH_SUFFIX.values()}
+# B9: run size per region at 16 channels. KV keeps KVX128; weight / expert regions
+# use a layout whose per-bank run survives the 32 B channel interleave
+# (KVP128: run spread over 512 B; KVX512: 512 B run). Per channel, v1 hash.
+REGION_MAPPERS["RWP128"] = ("KVX128", "KVP128")
+REGION_MAPPERS["RWX512"] = ("KVX128", "KVX512")
 ROWSET_BYTES = TX_BYTES << (sum(BITS.values()) - BITS["row"])  # 64 KB
 
 

@@ -1,0 +1,31 @@
+exp,group,config,n,vs oracle,vs KVX128,worst
+b8,lock step,prior art,25,1.113,0.761,0.550
+b8,lock step,KVX128,25,1.464,1.000,0.557
+b8,lock step,LA,25,1.643,1.123,0.745
+b8,lock step,LA + RWP128,25,1.433,0.979,0.745
+b8,lock step,LA + RWX512,25,1.659,1.133,0.745
+b8,drift 2%,prior art,16,0.957,0.775,0.435
+b8,drift 2%,KVX128,16,1.235,1.000,0.436
+b8,drift 2%,LA,16,1.361,1.102,0.881
+b8,drift 2%,LA + RWP128,16,1.125,0.911,0.846
+b8,drift 2%,LA + RWX512,16,1.309,1.060,0.784
+b8,both,prior art,41,1.050,0.766,0.435
+b8,both,KVX128,41,1.370,1.000,0.436
+b8,both,LA,41,1.527,1.115,0.745
+b8,both,LA + RWP128,41,1.304,0.952,0.745
+b8,both,LA + RWX512,41,1.513,1.104,0.745
+b8,"weight traces, lock step",prior art,10,1.749,0.641,0.933
+b8,"weight traces, lock step",KVX128,10,2.727,1.000,1.208
+b8,"weight traces, lock step",LA,10,2.727,1.000,1.208
+b8,"weight traces, lock step",LA + RWP128,10,1.937,0.710,1.078
+b8,"weight traces, lock step",LA + RWX512,10,2.793,1.024,1.225
+b8,"weight traces, drift 2%",prior art,10,1.154,0.744,0.940
+b8,"weight traces, drift 2%",KVX128,10,1.551,1.000,0.881
+b8,"weight traces, drift 2%",LA,10,1.551,1.000,0.881
+b8,"weight traces, drift 2%",LA + RWP128,10,1.144,0.737,0.846
+b8,"weight traces, drift 2%",LA + RWX512,10,1.458,0.940,0.784
+b8,"weight traces, both",prior art,20,1.421,0.691,0.933
+b8,"weight traces, both",KVX128,20,2.057,1.000,0.881
+b8,"weight traces, both",LA,20,2.057,1.000,0.881
+b8,"weight traces, both",LA + RWP128,20,1.488,0.724,0.846
+b8,"weight traces, both",LA + RWX512,20,2.018,0.981,0.784

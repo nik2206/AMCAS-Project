@@ -1,0 +1,26 @@
+exp,group,config,n,vs oracle,vs KVX128,worst
+b7c,real lock,prior art,7,2.334,0.629,0.455
+b7c,real lock,KVX128,7,3.710,1.000,0.864
+b7c,real lock,LA,7,3.710,1.000,0.864
+b7c,real lock,LA + RWP128,7,2.744,0.740,0.865
+b7c,real lock,LA + RWX512,7,3.562,0.960,0.859
+b7c,real drift,prior art,4,1.666,0.681,1.255
+b7c,real drift,KVX128,4,2.447,1.000,1.322
+b7c,real drift,LA,4,2.447,1.000,1.322
+b7c,real drift,LA + RWP128,4,1.613,0.659,1.207
+b7c,real drift,LA + RWX512,4,2.288,0.935,1.296
+b7c,twins,prior art,11,2.083,0.633,0.441
+b7c,twins,KVX128,11,3.290,1.000,0.883
+b7c,twins,LA,11,3.290,1.000,0.883
+b7c,twins,LA + RWP128,11,2.298,0.699,0.885
+b7c,twins,LA + RWX512,11,3.149,0.957,0.877
+b7b,moe kernels,prior art,8,0.665,0.836,0.496
+b7b,moe kernels,KVX128,8,0.796,1.000,0.682
+b7b,moe kernels,LA,8,0.796,1.000,0.682
+b7b,moe kernels,LA + RWP128,8,1.102,1.385,0.924
+b7b,moe kernels,LA + RWX512,8,1.064,1.337,0.785
+b7b,all kernels,prior art,12,0.748,0.848,0.496
+b7b,all kernels,KVX128,12,0.883,1.000,0.682
+b7b,all kernels,LA,12,0.883,1.000,0.682
+b7b,all kernels,LA + RWP128,12,1.097,1.242,0.924
+b7b,all kernels,LA + RWX512,12,1.072,1.214,0.785

@@ -4,16 +4,16 @@ b7c,real lock,KVX128,7,3.710,1.000,0.864
 b7c,real lock,LA,7,3.710,1.000,0.864
 b7c,real lock,LA + RWP128,7,2.744,0.740,0.865
 b7c,real lock,LA + RWX512,7,3.562,0.960,0.859
-b7c,real drift,prior art,4,1.666,0.681,1.255
-b7c,real drift,KVX128,4,2.447,1.000,1.322
-b7c,real drift,LA,4,2.447,1.000,1.322
-b7c,real drift,LA + RWP128,4,1.613,0.659,1.207
-b7c,real drift,LA + RWX512,4,2.288,0.935,1.296
-b7c,twins,prior art,11,2.083,0.633,0.441
-b7c,twins,KVX128,11,3.290,1.000,0.883
-b7c,twins,LA,11,3.290,1.000,0.883
-b7c,twins,LA + RWP128,11,2.298,0.699,0.885
-b7c,twins,LA + RWX512,11,3.149,0.957,0.877
+b7c,real drift,prior art,7,1.144,0.666,0.589
+b7c,real drift,KVX128,7,1.718,1.000,0.879
+b7c,real drift,LA,7,1.718,1.000,0.879
+b7c,real drift,LA + RWP128,7,1.296,0.754,0.872
+b7c,real drift,LA + RWX512,7,1.646,0.958,0.870
+b7c,twins,prior art,14,1.660,0.632,0.441
+b7c,twins,KVX128,14,2.629,1.000,0.883
+b7c,twins,LA,14,2.629,1.000,0.883
+b7c,twins,LA + RWP128,14,1.925,0.732,0.885
+b7c,twins,LA + RWX512,14,2.526,0.961,0.877
 b7b,moe kernels,prior art,8,0.665,0.836,0.496
 b7b,moe kernels,KVX128,8,0.796,1.000,0.682
 b7b,moe kernels,LA,8,0.796,1.000,0.682

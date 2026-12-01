@@ -3,3 +3,6 @@
 === sweep b9_conf (exp b8) 2026-12-01 23:45:43
 === pushed: B9: b9_conf (run size per region, 16 ch) 2026-12-01 23:47:45
 === sweep b9_b7c (exp b7c) 2026-12-01 23:47:45
+=== pushed: B9: b9_b7c (run size per region, 16 ch) 2026-12-01 23:50:30
+=== B9 DONE 2026-12-01 23:50:30
+amcas-b9 DONE rc=0 Tue Dec  1 11:50:30 PM IST 2026

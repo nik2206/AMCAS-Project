@@ -1,0 +1,483 @@
+% AMCAS final evaluation. Beamer, Boadilla (same look as the course template).
+% Build: cd slides/final && pdflatex amcas-final.tex && pdflatex amcas-final.tex
+% Numbers: results/b8/b8_worlds.csv (seeds 30-32), results/b8/nvbit_drift.csv,
+% results/b9/*.csv, notes/log.md (B4b2-B4i, B5, B7, B8, B9).
+\documentclass[10pt]{beamer}
+\usetheme{Boadilla}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[ball]
+\setbeamertemplate{itemize subitem}[triangle]
+
+\definecolor{dgreen}{RGB}{0,150,0}
+\definecolor{cbase}{RGB}{190,190,190}
+\definecolor{cprior}{RGB}{110,110,110}
+\definecolor{sblue}{RGB}{51,51,179}
+\colorlet{cprop}{sblue}
+\colorlet{cla}{red!80!black}
+\definecolor{bk}{RGB}{214,234,214}
+\definecolor{run}{RGB}{255,214,204}
+\definecolor{rowc}{RGB}{230,230,230}
+% B9 numbers (results/b9/b9_conf.csv, b9_b7.csv)
+\newcommand{\BNPconf}{0.72}\newcommand{\BNXconf}{0.98}\newcommand{\BNPreal}{1.39}\newcommand{\BNXreal}{1.34}
+\newcommand{\good}[1]{\textcolor{dgreen}{#1}}
+\newcommand{\bad}[1]{\textcolor{red}{#1}}
+
+\title[AMCAS: Final Evaluation]{Address mapping and row-buffer policy optimization for transformer attention access patterns}
+\author[Kota \& Atkuru]{Abhinav Venkata Kota \and Nikhil Venkat Atkuru}
+\date[3-Dec-2026]{3-December-2026}
+
+% one bit-field box: \fld{width}{fill}{label}
+\newcommand{\fld}[3]{\node[draw,fill=#2,minimum height=6mm,minimum width=#1,inner sep=1pt,font=\scriptsize\ttfamily,anchor=west] at (x) {#3}; \path (x) ++(#1,0) coordinate (x);}
+\newcommand{\divider}[1]{\begin{frame}\vfill\centering{\Large\textcolor{red}{#1}}\vfill\end{frame}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- title
+\begin{frame}
+  \centering
+  \vspace*{2mm}
+  {\large\textcolor{red}{AMCAS Project}}\\[10mm]
+  (Final evaluation)\\[2mm]
+  {\Large\textbf{\textcolor{sblue}{Address mapping and row-buffer policy\\[1mm] optimization for transformer attention\\[1mm] access patterns}}}\\[8mm]
+  (3-December-2026)\\[7mm]
+  \textbf{Abhinav Venkata Kota \quad Nikhil Venkat Atkuru}\\[3mm]
+  \textcolor{dgreen}{IIIT Hyderabad}
+\end{frame}
+
+% ---------------------------------------------------------------- recap
+\begin{frame}{Recap: the problem}
+  \begin{itemize}
+    \item LLM decode is \textbf{memory-bandwidth bound}: every token reads the whole KV cache and the active weights.
+    \[ \text{tokens/s} \;\le\; \frac{\text{delivered DRAM bandwidth}}{\text{bytes read per token}} \]
+    \item Two knobs inside the memory controller decide the delivered bandwidth:
+    \begin{itemize}
+      \item \textbf{Address mapping}: which address bits pick channel, bank and row
+      \item \textbf{Row-buffer policy}: how long a bank keeps its row open
+    \end{itemize}
+    \item Existing designs lose \textbf{36--72\%} of bandwidth on batched LLM traffic. Three root causes:
+    \begin{itemize}
+      \item \bad{R1} Lock-step aliasing: concurrent streams pile onto the same bank group
+      \item \bad{R2} Wrong amount per bank: 32 B or 1 KB, while LLM kernels read 128 B--2 KB pieces
+      \item \bad{R3} No single right policy: run length per bank is 2, 4, 8 or 32 reads
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Recap: our proposal}
+  \begin{center}
+  \begin{tikzpicture}
+    \coordinate (x) at (0,0);
+    \fld{2.2cm}{run}{Col$\times$2: 128 B}\fld{0.8cm}{bk}{PC}\fld{0.8cm}{bk}{SID}\fld{0.8cm}{bk}{BG}\fld{1.4cm}{white}{Col$\times$3}\fld{0.8cm}{bk}{BA}\fld{2.6cm}{rowc}{Row$\times$14}
+    \node[font=\scriptsize,anchor=north west] at (0,-0.45) {KVX128, address bits low $\to$ high; row bits XOR-folded into the green bank bits};
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{KVX128 mapping}
+    \begin{itemize}
+      \item 128 B stays in one bank row $\Rightarrow$ small pieces still hit \hfill (R2)
+      \item next 128 B $\to$ another bank group $\Rightarrow$ 16 units busy per stream \hfill (R2)
+      \item block number hashed into the bank bits $\Rightarrow$ aligned streams split up \hfill (R1)
+    \end{itemize}
+    \item \textbf{AdaptiveCAP row policy} \hfill (R3)
+    \begin{itemize}
+      \item each bank closes its row after 4, 8 or 16 accesses
+      \item moves up / down by counting when another cap would have done better
+      \item new C++ row policy in Ramulator2
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Recap: where we stood at mid evaluation}
+  \begin{columns}[T]
+  \begin{column}{0.47\textwidth}
+    \textbf{Results} (HBM3, 1 channel)
+    \begin{itemize}
+      \item \textbf{1.43$\times$} the per-trace oracle (lock step)
+      \item \textbf{1.51$\times$} the best fixed baseline
+      \item With 2\% drift between streams: \textbf{1.13$\times$}
+      \item With drift the row hash matters less; the \textbf{128 B layout + adaptive policy} still win
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \textbf{Open questions}
+    \begin{enumerate}
+      \item Do real GPUs run in lock step? Do real traces look like ours?
+      \item Can the row hash be made safe?
+      \item Should KV and weights get different mappings?
+      \item Does it scale to 16 channels and other DRAM types?
+    \end{enumerate}
+  \end{column}
+  \end{columns}
+  \vspace{5mm}
+  \begin{itemize}
+    \item \textbf{Oracle} = best existing mapping + policy picked per trace afterwards (hardware cannot do this)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Since mid evaluation}
+  \centering\resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}clrl@{}}
+    \toprule
+    Q & Experiment & Runs & Answer \\
+    \midrule
+    1 & GB10 microbenchmark + NVBit on real vLLM kernels & GPU & threads drift (d $\approx$ 0.5) \\
+    1 & Real OLMoE-1B-7B in vLLM: tables, routing, kernels & 7,176 & real = synthetic within 1--7\% \\
+    2 & Four new row hashes (v2--v5) & 16,815 & lottery in lock step; keep v1 \\
+    3 & Region-aware mapping and policy & 5,394 & helps at 1 channel only \\
+    4 & 16 HBM3 channels & 9,576 & \textbf{+29--32\% over prior art} \\
+    4 & Run size, layout-aware mapping (LA) & 5,886 & \textbf{LA: another +10--12\%} \\
+    4 & LPDDR5 and DDR5 & 4,176 & LPDDR5 gains; DDR5 neutral \\
+    -- & \textbf{Final confirmation, fresh seeds 30--32} & 4,305 & all within 1.5\% \\
+    4 & Run size per region for weights & 408 & not adopted \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{4mm}
+  \begin{itemize}
+    \item \textbf{62,379} Ramulator2 runs in total, 0 failed
+    \item Every design choice is made on one seed set and confirmed on fresh seeds
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Q1
+\divider{Q1: Does real hardware behave like our model?}
+
+\begin{frame}{Real GPU: thread blocks drift out of step}
+  \begin{itemize}
+    \item \textbf{Microbenchmark} on NVIDIA GB10: 48--576 blocks stream their own buffers
+    \begin{itemize}
+      \item aligned $\div$ random-offset bandwidth = 0.99--1.01 over 22 configs: \textbf{no aliasing penalty}
+      \item median speed spread 1.6\%
+    \end{itemize}
+    \item \textbf{Real vLLM decode kernels} (our NVBit tool, FlashAttention + fused MoE)
+  \end{itemize}
+  \begin{center}\small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Capture & GPU & interrupted blocks (attn / MoE) & drift d (attn / MoE) \\
+    \midrule
+    Earlier & shared & 16\% / 7\% & 0.51 / 0.49 \\
+    Run 1 & idle & \good{0\% / 0\%} & 0.54 / 0.54 \\
+    Run 2 & idle & \good{0\% / 0\%} & 0.55 / 0.50 \\
+    Run 3 & idle & \good{0\% / 0\%} & 0.51 / 0.54 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Perfect lock step (R1) does not happen on real hardware $\Rightarrow$ we \textbf{lead with the drift results}
+    \item The gain must come from the \textbf{layout + adaptive policy} (R2, R3)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Real vLLM traces confirm the synthetic ones}
+  \begin{itemize}
+    \item \textbf{Real inputs}: every KV block table and expert choice over 13,000 decode steps
+    \begin{itemize}
+      \item KV blocks effectively random (5\% neighbours); routing near uniform (entropy 0.98)
+      \item real vs synthetic twin traces: \textbf{within 1--7\%}, same ranking of designs
+      \item 16 channels, drift: proposal \textbf{1.30$\times$} oracle, \textbf{+46\%} over prior art
+    \end{itemize}
+    \item \textbf{Real kernels}: address streams replayed at 0\%, 2\% and 20\% drift
+    \begin{itemize}
+      \item attention reads \textbf{128 B runs} per block: exactly the KVX128 run; MoE tiles $\sim$300 B
+    \end{itemize}
+  \end{itemize}
+  \begin{center}\small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    12 real-kernel traces & vs oracle & vs prior art \\
+    \midrule
+    1 channel & \textbf{1.60$\times$} & \textbf{1.66$\times$} \\
+    16 channels & \bad{0.88$\times$} & 1.18$\times$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item At 16 channels the 32 B channel interleave splits each 128--300 B run over 4--10 channels
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Q2, Q3
+\divider{Q2--Q3: Design refinements}
+
+\begin{frame}{Row hash: a lottery in lock step, a tie under drift}
+  \begin{itemize}
+    \item A \textbf{linear} XOR hash keeps row differences: two aligned streams that collide once collide on \emph{every} row
+    \item Tried: \textbf{v3} (distinct pattern per row bit), \textbf{v5} (non-linear, two 1.5 kbit lookup tables)
+  \end{itemize}
+  \begin{center}\small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Proposal vs oracle & 1 ch lock & 1 ch drift & 16 ch lock & 16 ch drift \\
+    \midrule
+    \textbf{v1 (reported)} & \textbf{1.42} & \textbf{1.08} & \textbf{1.45} & \textbf{1.24} \\
+    v3 & 1.43 & 1.08 & 1.52 & 1.29 \\
+    v5 (non-linear) & 1.39 & 1.07 & 1.50 & 1.26 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item v5: worst $\div$ best seed on one MoE trace \bad{0.57} $\to$ \good{0.99}, but it also loses the lucky cases
+    \item Under drift all three are within 1\% $\Rightarrow$ \textbf{keep v1}; v3 is +3--4\% at 16 channels
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Region-aware mapping: helps 1 channel, hurts 16}
+  \begin{itemize}
+    \item Range registers pick the mapping per region: KVX128 for KV, a long-run layout for weights
+    \item \textbf{RAdaptive}: weight rows close after 4 accesses and do not train the bank's counter
+  \end{itemize}
+  \begin{center}\small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    vs oracle & 1 ch lock & 1 ch drift & 16 ch lock & 16 ch drift \\
+    \midrule
+    \textbf{Proposal} & \textbf{1.44} & \textbf{1.07} & \textbf{1.46} & \textbf{1.22} \\
+    + RAdaptive & 1.43 & 1.08 & 1.47 & 1.23 \\
+    Region-aware + RAdaptive & 1.43 & 1.08 & \bad{1.25} & \bad{1.06} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item 1 channel: MoE under drift 0.95 $\to$ 1.01$\times$ oracle
+    \item 16 channels: the single KVX128 layout is better for weights too
+    \item Keep \textbf{RAdaptive as an option} (about +1\%); region-aware mapping only for 1 channel
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Q4
+\divider{Q4: A full HBM3 stack and other memories}
+
+\begin{frame}{16-channel HBM3: +31.5\% lock step, +29.1\% with drift}
+  \begin{columns}[c]
+  \begin{column}{0.6\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[ybar, width=\linewidth, height=5.4cm, bar width=7pt, ymin=0, ymax=2.5,
+      symbolic x coords={Lock step,Lock MS,Drift 2\%}, xtick=data, ylabel={vs oracle},
+      ylabel style={font=\scriptsize}, tick label style={font=\scriptsize},
+      nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west, /pgf/number format/.cd, fixed, zerofill, precision=2},
+      area legend, legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none},
+      extra y ticks={1}, extra y tick style={grid=major, grid style={dashed,black}}, enlarge x limits=0.25]
+    \addplot[fill=cbase, draw=none] coordinates {(Lock step,0.868) (Lock MS,0.889) (Drift 2\%,0.838)};
+    \addplot[fill=cprior, draw=none] coordinates {(Lock step,1.113) (Lock MS,1.311) (Drift 2\%,0.957)};
+    \addplot[fill=cprop, draw=none] coordinates {(Lock step,1.464) (Lock MS,1.930) (Drift 2\%,1.235)};
+    \legend{best single, prior art, proposal}
+  \end{axis}
+  \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.38\textwidth}\small
+  \begin{itemize}
+    \item KVX128 applied \textbf{inside each channel}, behind the standard 32 B channel interleave
+    \item Drift world: \textbf{311 GB/s} vs 241 for prior art
+    \item Fresh seeds 30--32 reproduce earlier seeds within 1.5\%
+    \item \bad{Weak spot}: per-head KV reads, 0.44--0.89$\times$ oracle
+  \end{itemize}
+  \end{column}
+  \end{columns}
+  \vspace{1mm}{\scriptsize Lock MS = the 16 multi-stream traces in lock step; dashed line = oracle.}
+\end{frame}
+
+\begin{frame}{Run size at 16 channels: a trade-off}
+  \begin{itemize}
+    \item Why per-head KV is weak: the 32 B channel interleave spreads a stream over 16 channels; a per-head stream \textbf{never stays inside a 128 B run}
+    \item Test: a \textbf{512 B run} per bank (KVX512), fresh seeds 27--29
+  \end{itemize}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[xbar, width=0.8\textwidth, height=4.6cm, bar width=6pt, xmin=0.6, xmax=1.45,
+      symbolic y coords={Sequential,Real attention,Real KV traces,All lock step,All drift,Multi-stream lock,Real MoE GEMMs},
+      ytick=data, tick label style={font=\scriptsize}, xlabel={KVX512 $\div$ KVX128}, xlabel style={font=\scriptsize},
+      nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/.cd, fixed, zerofill, precision=2},
+      extra x ticks={1}, extra x tick style={grid=major, grid style={dashed,black}}]
+    \addplot[fill=cprop, draw=none] coordinates {(0.80,Sequential) (0.918,Real attention) (0.925,Real KV traces)
+      (1.009,All lock step) (1.036,All drift) (1.082,Multi-stream lock) (1.337,Real MoE GEMMs)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Wins with many streams per channel, loses on single streams $\Rightarrow$ \textbf{KVX128 stays}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Layout-aware mapping (LA): +12\% lock step, +10\% drift}
+  \begin{center}
+  \begin{tikzpicture}
+    \coordinate (x) at (0,0);
+    \node[font=\scriptsize\ttfamily,anchor=east] at (-0.1,0) {KVX128};
+    \fld{1.5cm}{run}{Col$\times$2}\fld{0.65cm}{bk}{PC}\fld{0.65cm}{bk}{SID}\fld{0.65cm}{bk}{BG}\fld{1.1cm}{white}{Col$\times$3}\fld{0.65cm}{bk}{BA}\fld{1.4cm}{rowc}{Row}
+    \coordinate (x) at (0,-0.75);
+    \node[font=\scriptsize\ttfamily,anchor=east] at (-0.1,-0.75) {KVP128};
+    \fld{0.65cm}{bk}{PC}\fld{0.65cm}{bk}{SID}\fld{1.5cm}{run}{Col$\times$2}\fld{0.65cm}{bk}{BG}\fld{1.1cm}{white}{Col$\times$3}\fld{0.65cm}{bk}{BA}\fld{1.4cm}{rowc}{Row}
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-1mm}
+  \begin{columns}[c]
+  \begin{column}{0.55\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[ybar, width=\linewidth, height=4.5cm, bar width=6pt, ymin=0, ymax=2.6,
+      symbolic x coords={Lock step,Lock MS,Drift 2\%}, xtick=data, tick label style={font=\scriptsize},
+      nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west, /pgf/number format/.cd, fixed, zerofill, precision=2},
+      area legend, legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none},
+      extra y ticks={1}, extra y tick style={grid=major, grid style={dashed,black}}, enlarge x limits=0.25]
+    \addplot[fill=cprior, draw=none] coordinates {(Lock step,1.113) (Lock MS,1.311) (Drift 2\%,0.957)};
+    \addplot[fill=cprop, draw=none] coordinates {(Lock step,1.464) (Lock MS,1.930) (Drift 2\%,1.235)};
+    \addplot[fill=cla, draw=none] coordinates {(Lock step,1.643) (Lock MS,2.123) (Drift 2\%,1.361)};
+    \legend{prior art, KVX128, LA}
+  \end{axis}
+  \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.43\textwidth}\small
+  \begin{itemize}
+    \item KVP128 swaps the two lowest fields: the 4-read run is spread over 512 B, so a per-head stream stays inside it
+    \item A range register picks it for KV regions with the per-head layout
+    \item Per-head KV: 0.44--0.89 $\to$ \good{1.00--1.67$\times$} oracle
+    \item Real split-head trace: 0.69 $\to$ \good{1.10$\times$}
+  \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Weight regions: good for real GEMM tiles only}
+  \begin{itemize}
+    \item Goal: fix the weakest result, real MoE GEMMs at 16 channels (0.88$\times$ oracle)
+    \item Range register for weight regions: KV keeps KVX128, weights use \textbf{KVP128} or \textbf{KVX512}
+    \item \textbf{Decision rule fixed before any result}: pick on dev seeds 24--26, adopt only if $>$ KVX128
+  \end{itemize}
+  \begin{center}\small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    $\div$ KVX128 (weight traces) & dev seeds & fresh seeds & real inputs & real MoE kernels \\
+    \midrule
+    weights $\to$ KVP128 & \bad{0.72} & \bad{\BNPconf} & \bad{0.74} & \good{\BNPreal} \\
+    weights $\to$ KVX512 & \bad{0.97} & \BNXconf & 0.96 & \good{\BNXreal} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Real MoE kernels with KVP128: 0.80 $\to$ \good{1.10$\times$} oracle. They read \textbf{2-D tiles} ($\sim$300 B)
+    \item Synthetic and logged expert weights are long streams, where KVX128 is already 6$\times$ the oracle
+    \item \textbf{Not adopted} by the pre-declared rule. Choosing it per kernel shape is future work
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Other memories: LPDDR5 gains, DDR5 has no headroom}
+  \begin{columns}[c]
+  \begin{column}{0.58\textwidth}
+  \begin{tikzpicture}
+  \begin{axis}[ybar, width=\linewidth, height=5.2cm, bar width=8pt, ymin=0, ymax=1.45,
+      symbolic x coords={LPDDR5 lock,LPDDR5 drift,DDR5 lock,DDR5 drift}, xtick=data,
+      x tick label style={font=\scriptsize, align=center, text width=1.2cm}, y tick label style={font=\scriptsize},
+      ylabel={vs oracle}, ylabel style={font=\scriptsize},
+      nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west, /pgf/number format/.cd, fixed, zerofill, precision=2},
+      area legend, legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none},
+      extra y ticks={1}, extra y tick style={grid=major, grid style={dashed,black}}, enlarge x limits=0.18]
+    \addplot[fill=cprior, draw=none] coordinates {(LPDDR5 lock,0.978) (LPDDR5 drift,0.947) (DDR5 lock,1.114) (DDR5 drift,1.031)};
+    \addplot[fill=cprop, draw=none] coordinates {(LPDDR5 lock,1.108) (LPDDR5 drift,1.031) (DDR5 lock,1.122) (DDR5 drift,1.035)};
+    \legend{prior art, proposal}
+  \end{axis}
+  \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.4\textwidth}\small
+  \begin{itemize}
+    \item \textbf{LPDDR5} (the GB10's memory family): \textbf{+13\% / +9\%} over prior art
+    \begin{itemize}
+      \item only 16 banks: the adaptive policy matters more
+    \end{itemize}
+    \item \textbf{DDR5}: baselines already reach 81--88\% of peak; proposal = prior art
+    \item Helps where banks are scarce; no harm elsewhere
+  \end{itemize}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- summary
+\divider{Summary}
+
+\begin{frame}{Final design and headline results}
+  \begin{itemize}
+    \item \textbf{KVX128} mapping (v1 hash), per channel behind the 32 B channel interleave
+    \item \textbf{AdaptiveCAP} row policy: each bank learns a cap of 4, 8 or 16
+    \item At 16 channels: \textbf{KVP128} for per-head KV regions (\textbf{LA}, one range register); optional RAdaptive
+  \end{itemize}
+  \begin{center}\small
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Lock step / 2\% drift & vs oracle & vs prior art \\
+    \midrule
+    HBM3, 1 channel & 1.43 / 1.08 & +10.5\% / +6.9\% \\
+    HBM3, 16 channels & 1.46 / 1.24 & +31.5\% / +29.1\% \\
+    \textbf{HBM3, 16 channels + LA} & \textbf{1.64 / 1.36} & \textbf{+47.6\% / +42.2\%} \\
+    Real vLLM inputs, 16 ch & 2.03 / 1.30 & +52\% / +46\% \\
+    Real kernels, 1 ch & 1.60 & +66\% \\
+    LPDDR5, 1 channel & 1.11 / 1.03 & +13\% / +9\% \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  {\scriptsize HBM3 rows: fresh seeds 30--32 (one seed set); real-trace and LPDDR5 rows from B7 / B5.}
+\end{frame}
+
+\begin{frame}{Limitations and future work}
+  \begin{itemize}
+    \item \textbf{Limitations}
+    \begin{itemize}
+      \item Real MoE GEMMs at 16 channels: 0.88$\times$ oracle (32 B channel interleave splits $\sim$300 B tiles)
+      \item Uniform random reads: 0.74$\times$ oracle
+      \item Any fixed linear row hash fails on some lock-step stream pairs
+      \item Simulation only; real traces from one GPU; LA tested with one KV layout per trace
+    \end{itemize}
+    \item \textbf{Future work}
+    \begin{itemize}
+      \item Weight layout chosen per kernel shape: KVP128 gave real MoE GEMMs +39\%
+      \item Channel interleave granule matched to the run for small real tiles
+      \item Hardware cost of AdaptiveCAP in RTL; end-to-end tokens/s
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \vfill\centering{\Large\textcolor{red}{Thank you}}\\[4mm]Questions?\vfill
+\end{frame}
+
+% ---------------------------------------------------------------- backup
+\appendix
+\begin{frame}{Backup: final confirmation, fresh seeds 30--32}
+  \centering\small
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Ch & Configuration & Lock step & Lock MS & Drift 2\% \\
+    \midrule
+    1 & Best single (MOP4CLXOR + CAP4) & 0.942 & 0.977 & 0.943 \\
+    1 & Prior art (MOP4CLXORX + CAP4) & 1.290 & 1.599 & 1.011 \\
+    1 & \textbf{Proposal (KVX128 + Adaptive)} & \textbf{1.426} & \textbf{1.710} & \textbf{1.080} \\
+    \midrule
+    16 & Best single & 0.868 & 0.889 & 0.838 \\
+    16 & Prior art & 1.113 & 1.311 & 0.957 \\
+    16 & \textbf{Proposal} & \textbf{1.464} & \textbf{1.930} & \textbf{1.235} \\
+    16 & \textbf{Proposal + LA} & \textbf{1.643} & \textbf{2.123} & \textbf{1.361} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+  \begin{itemize}
+    \item Geomean vs oracle; 25 lock-step traces, 16 multi-stream traces per world, 4,305 runs
+    \item Earlier seed sets: 1 ch 1.435 / 1.071 (B4e), 16 ch 1.460 / 1.220 (B4f), LA 1.634 / 1.342 (B4i)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: method and setup}
+  \begin{itemize}
+    \item \textbf{Simulator}: Ramulator2, HBM3 (1 and 16 channels, 64 banks each), LPDDR5-6400, DDR5-4800; FR-FCFS
+    \item \textbf{Traces}: 41 (25 lock step + 16 multi-stream at 2\% drift), shaped on Llama-3-8B, Mixtral, OLMoE; plus 24 real-input and 12 real-kernel traces
+    \item \textbf{New mappings} via trace remapping on unmodified Ramulator (bit-identical); AdaptiveCAP and RAdaptive as new C++ row policies
+    \item \textbf{Oracle}: best of RoBaRaCoCh / MOP4CLXOR ($\times$ 32 B and 256 B channel interleave) $\times$ 5 fixed policies, per trace
+    \item \textbf{Prior art}: MOP4CLXOR + row-bit XOR (permutation interleaving) + CAP4
+    \item \textbf{Real GPU}: NVIDIA GB10, vLLM 0.29, OLMoE-1B-7B, NVBit 1.8.0 with our own tool
+  \end{itemize}
+\end{frame}
+
+\end{document}

@@ -1687,3 +1687,35 @@ proposal 1.426 / 1.080 (B4e 1.435 / 1.071), 16 ch 1.464 / 1.930 / 1.235 (B4f
 1.460 / 1.921 / 1.220), LA 1.643 / 2.123 / 1.361 (B4i 1.634 / 2.102 / 1.342), prior
 art 1.113 / 0.957 (B4f 1.109 / 0.952). These are now the headline numbers for
 the final evaluation. Seeds 0–32 used; next fresh seed is 33.
+
+## 2026-12-01 — B9: run size per region for weights at 16 channels (not adopted)
+
+**Why.** The weakest result is real MoE GEMMs at 16 channels (0.88× oracle on the
+B7b kernels; KVX128 0.80× on the MoE GEMM traces alone). B4h/B4i saw KVX512 (+34%)
+and KVP128 (+19%) help those kernels as whole-trace mappings.
+
+**Design.** New region mappers in `sim/dram_model.py`: `RWP128` (KV -> KVX128,
+weight / expert regions -> KVP128) and `RWX512` (weights -> KVX512), per channel,
+v1 hash; regions from the trace meta as in B4c. Exhaustive bijection check at 16
+channels: both True. Only the 20 traces with weight regions (moe / mixed) are run.
+**Decision rule fixed before any result** (in `configs/b9_*.yaml`): on dev seeds
+24–26 pick the candidate with the higher geomean vs KVX128 + Adaptive over the 20
+weight traces, both worlds; adopt only if > 1.00. Judged on seeds 30–32 and the B7
+traces. B7b kernels: the MoE GEMM traces read only expert weights, so the rule
+there = KVP128 / KVX512 on the moe traces (runs from B4h / B4i). 408 runs, 0 failed
+(cumulative 62,379); `sim/queue_b9.sh` (10 jobs, MEMMAX=60G), analysis
+`analysis/plot_b9.py` -> `results/b9/{b9_dev,b9_conf,b9_b7}.csv, b9_summary.txt`.
+
+| ÷ KVX128 + Adaptive, weight traces, 16 ch | dev 24–26 | fresh 30–32 | real inputs (B7c, lock / drift) | real MoE kernels (B7b) |
+|---|---|---|---|---|
+| RWP128 (weights -> KVP128) | 0.719 | 0.724 | 0.740 / 0.754 | **1.385** (0.80 -> 1.10× oracle) |
+| RWX512 (weights -> KVX512) | 0.971 | 0.981 | 0.960 / 0.958 | **1.337** |
+
+Dev split (RWX512): MoE lock +5%, MoE drift −6.5%, mixed −3 to −5%.
+
+**Verdict.** Rule -> RWX512 at 0.971 < 1: **not adopted.** Fresh seeds and real
+inputs agree. The gain is real but only for the real GEMM kernels, which read 2-D
+weight tiles (~300 B runs); the synthetic and logged-routing expert traffic is
+long sequential streams, where KVX128 is already ~6× the oracle and a longer or
+spread run costs. A weight layout chosen per kernel shape (tile vs stream) is
+future work; it would need tile-shaped weight traces to judge fairly.

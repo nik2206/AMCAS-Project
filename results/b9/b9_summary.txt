@@ -1,0 +1,80 @@
+DEV (seeds 24-26, 20 weight traces):
+exp     group      config  n  vs oracle  vs KVX128  worst
+b4g lock step   prior art 10      1.662      0.624  0.939
+b4g lock step      KVX128 10      2.662      1.000  1.171
+b4g lock step          LA 10      2.662      1.000  1.171
+b4g lock step LA + RWP128 10      1.867      0.702  1.083
+b4g lock step LA + RWX512 10      2.667      1.002  1.134
+b4g  drift 2%   prior art 10      1.162      0.752  0.946
+b4g  drift 2%      KVX128 10      1.546      1.000  0.776
+b4g  drift 2%          LA 10      1.546      1.000  0.776
+b4g  drift 2% LA + RWP128 10      1.139      0.737  0.797
+b4g  drift 2% LA + RWX512 10      1.456      0.942  0.711
+b4g      both   prior art 20      1.390      0.685  0.939
+b4g      both      KVX128 20      2.029      1.000  0.776
+b4g      both          LA 20      2.029      1.000  0.776
+b4g      both LA + RWP128 20      1.459      0.719  0.797
+b4g      both LA + RWX512 20      1.971      0.971  0.711
+
+Rule -> RWX512 (0.971 vs KVX128; adopt: False)
+
+CONFIRMATION (seeds 30-32, 16 ch):
+exp                    group      config  n  vs oracle  vs KVX128  worst
+ b8                lock step   prior art 25      1.113      0.761  0.550
+ b8                lock step      KVX128 25      1.464      1.000  0.557
+ b8                lock step          LA 25      1.643      1.123  0.745
+ b8                lock step LA + RWP128 25      1.433      0.979  0.745
+ b8                lock step LA + RWX512 25      1.659      1.133  0.745
+ b8                 drift 2%   prior art 16      0.957      0.775  0.435
+ b8                 drift 2%      KVX128 16      1.235      1.000  0.436
+ b8                 drift 2%          LA 16      1.361      1.102  0.881
+ b8                 drift 2% LA + RWP128 16      1.125      0.911  0.846
+ b8                 drift 2% LA + RWX512 16      1.309      1.060  0.784
+ b8                     both   prior art 41      1.050      0.766  0.435
+ b8                     both      KVX128 41      1.370      1.000  0.436
+ b8                     both          LA 41      1.527      1.115  0.745
+ b8                     both LA + RWP128 41      1.304      0.952  0.745
+ b8                     both LA + RWX512 41      1.513      1.104  0.745
+ b8 weight traces, lock step   prior art 10      1.749      0.641  0.933
+ b8 weight traces, lock step      KVX128 10      2.727      1.000  1.208
+ b8 weight traces, lock step          LA 10      2.727      1.000  1.208
+ b8 weight traces, lock step LA + RWP128 10      1.937      0.710  1.078
+ b8 weight traces, lock step LA + RWX512 10      2.793      1.024  1.225
+ b8  weight traces, drift 2%   prior art 10      1.154      0.744  0.940
+ b8  weight traces, drift 2%      KVX128 10      1.551      1.000  0.881
+ b8  weight traces, drift 2%          LA 10      1.551      1.000  0.881
+ b8  weight traces, drift 2% LA + RWP128 10      1.144      0.737  0.846
+ b8  weight traces, drift 2% LA + RWX512 10      1.458      0.940  0.784
+ b8      weight traces, both   prior art 20      1.421      0.691  0.933
+ b8      weight traces, both      KVX128 20      2.057      1.000  0.881
+ b8      weight traces, both          LA 20      2.057      1.000  0.881
+ b8      weight traces, both LA + RWP128 20      1.488      0.724  0.846
+ b8      weight traces, both LA + RWX512 20      2.018      0.981  0.784
+
+B7 real traces, 16 ch:
+exp       group      config  n  vs oracle  vs KVX128  worst
+b7c   real lock   prior art  7      2.334      0.629  0.455
+b7c   real lock      KVX128  7      3.710      1.000  0.864
+b7c   real lock          LA  7      3.710      1.000  0.864
+b7c   real lock LA + RWP128  7      2.744      0.740  0.865
+b7c   real lock LA + RWX512  7      3.562      0.960  0.859
+b7c  real drift   prior art  7      1.144      0.666  0.589
+b7c  real drift      KVX128  7      1.718      1.000  0.879
+b7c  real drift          LA  7      1.718      1.000  0.879
+b7c  real drift LA + RWP128  7      1.296      0.754  0.872
+b7c  real drift LA + RWX512  7      1.646      0.958  0.870
+b7c       twins   prior art 14      1.660      0.632  0.441
+b7c       twins      KVX128 14      2.629      1.000  0.883
+b7c       twins          LA 14      2.629      1.000  0.883
+b7c       twins LA + RWP128 14      1.925      0.732  0.885
+b7c       twins LA + RWX512 14      2.526      0.961  0.877
+b7b moe kernels   prior art  8      0.665      0.836  0.496
+b7b moe kernels      KVX128  8      0.796      1.000  0.682
+b7b moe kernels          LA  8      0.796      1.000  0.682
+b7b moe kernels LA + RWP128  8      1.102      1.385  0.924
+b7b moe kernels LA + RWX512  8      1.064      1.337  0.785
+b7b all kernels   prior art 12      0.748      0.848  0.496
+b7b all kernels      KVX128 12      0.883      1.000  0.682
+b7b all kernels          LA 12      0.883      1.000  0.682
+b7b all kernels LA + RWP128 12      1.097      1.242  0.924
+b7b all kernels LA + RWX512 12      1.072      1.214  0.785

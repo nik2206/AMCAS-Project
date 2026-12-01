@@ -3,3 +3,10 @@ __pycache__/
 *.o
 *.so
 bench/aliasing
+slides/final/*.aux
+slides/final/*.log
+slides/final/*.nav
+slides/final/*.out
+slides/final/*.snm
+slides/final/*.toc
+slides/final/*.vrb

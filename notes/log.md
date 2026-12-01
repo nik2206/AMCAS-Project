@@ -1643,3 +1643,47 @@ cumulative 57,666). Geomean vs oracle, 16 ch:
   the per-head stride is not diluted and KVP128 gives nothing (dev: per-head traces equal or 0.63x).
 - Verdict: adopt as the 16-channel recommendation: KVX128 + AdaptiveCAP, with KVP128 for split per-head
   KV regions. Seeds 0-29 used; next fresh seed is 30.
+
+## 2026-11-30 — B8: final confirmation on fresh seeds 30–32, and NVBit drift on an idle GPU
+
+**Why.** Before the final evaluation (Dec 3): (a) the B7 2b drift (d ≈ 0.5) was
+measured while another user's jobs time-sliced the GPU; (b) the headline numbers
+came from three seed sets (1 ch B4e 15–17, 16 ch B4f 18–20, LA B4i 27–29).
+
+**B8a, NVBit timing on an idle GPU** (`sim/queue_b8.sh`, `real/drift_clean.py` ->
+`results/b8/nvbit_drift.csv`). Same workload and window as B7 2b (decode step 20,
+FlashAttention launches 432–447, fused-MoE 864–895, AMCAS_MODE=0), 3 repeats; GPU
+utilisation 0–4% during every capture. `drift_clean.py` reproduces the old
+hand-made `nvbit_timing_robust.csv` exactly on the old captures.
+
+| capture | kernel | context-switched CTAs | d first wave (median) | d IQR-based |
+|---|---|---|---|---|
+| B7 2b (shared GPU) | attn / moe | 16.3% / 7.3% | 0.51 / 0.49 | 0.57 / 0.91 |
+| B8 r1 | attn / moe | 0% / 0% | 0.54 / 0.54 | 0.49 / 0.84 |
+| B8 r2 | attn / moe | 0% / 0% | 0.55 / 0.50 | 0.48 / 0.83 |
+| B8 r3 | attn / moe | 0% / 0% | 0.51 / 0.54 | 0.52 / 0.85 |
+
+Clean captures, same drift: d ≈ 0.5 is real, not a time-slicing artefact. The
+B7b replay levels (0 / 2 / 20%) stay as they are; the caveat is removed.
+
+**B8b, fresh seeds 30–32** (configs `configs/b8_{base1,base16,pa,kv,kvp}.yaml`,
+analysis `analysis/plot_b8.py` -> `results/b8/{b8_worlds.csv, b8_per_trace.csv}`).
+**4,305 runs, 0 failed** (cumulative 61,971). Geomean vs oracle:
+
+| channels | config | lock step (25) | lock step MS (16) | drift 2% (16) | vs prior art lock / drift | worst lock / drift |
+|---|---|---|---|---|---|---|
+| 1 | best single | 0.942 | 0.977 | 0.943 | 0.73 / 0.93 | 0.56 / 0.72 |
+| 1 | prior art | 1.290 | 1.599 | 1.011 | 1 / 1 | 0.56 / 0.74 |
+| 1 | **proposal** | **1.426** | **1.710** | **1.080** | **+10.5% / +6.9%** | 0.74 / 0.88 |
+| 16 | best single | 0.868 | 0.889 | 0.838 | 0.78 / 0.88 | 0.55 / 0.43 |
+| 16 | prior art | 1.113 | 1.311 | 0.957 | 1 / 1 | 0.55 / 0.44 |
+| 16 | **proposal** | **1.464** | **1.930** | **1.235** | **+31.5% / +29.1%** | 0.56 / 0.44 |
+| 16 | **proposal + LA** | **1.643** | **2.123** | **1.361** | **+47.6% / +42.2%** | 0.75 / 0.88 |
+
+Drift-world geomean bandwidth at 16 ch: prior art 241, proposal 311, + LA 342 GB/s.
+
+**Findings.** Every number reproduces the earlier seed sets within 1.5%: 1 ch
+proposal 1.426 / 1.080 (B4e 1.435 / 1.071), 16 ch 1.464 / 1.930 / 1.235 (B4f
+1.460 / 1.921 / 1.220), LA 1.643 / 2.123 / 1.361 (B4i 1.634 / 2.102 / 1.342), prior
+art 1.113 / 0.957 (B4f 1.109 / 0.952). These are now the headline numbers for
+the final evaluation. Seeds 0–32 used; next fresh seed is 33.

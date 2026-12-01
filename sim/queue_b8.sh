@@ -12,6 +12,7 @@ mkdir -p results/b8 data/nvbit
 VPY=$HOME/vllm-env/bin/python
 RPY=$HOME/ramulator2/ramulator2-venv/bin/python
 MIN_FREE_GB=50
+export PATH=/usr/local/cuda/bin:$PATH   # NVBit needs nvdisasm; systemd units do not get the login PATH
 
 say() { echo "=== $* $(date '+%F %T')"; }
 disk_ok() {
@@ -41,10 +42,12 @@ if [ "${SKIP_NVBIT:-0}" != 1 ]; then
             [ -s $out ] && caps+=("r${r}=$out")
         done
     done
+    if [ ${#caps[@]} -eq 0 ]; then say "B8a: no capture succeeded"; else
     $RPY real/drift_clean.py "${caps[@]}" old=data/nvbit/time_attn.bin old=data/nvbit/time_moe.bin \
         --out results/b8/nvbit_drift.csv
     push "B8a: NVBit drift of real vLLM kernels on an idle GPU (3 repeats)" \
         real/drift_clean.py results/b8/nvbit_drift.csv results/b8/queue.log
+    fi
 fi
 
 # ---------- B8b: fresh seeds 30-32 ----------

@@ -1,0 +1,16 @@
+exp,group,config,n,vs oracle,vs KVX128,worst
+b4g,lock step,prior art,10,1.662,0.624,0.939
+b4g,lock step,KVX128,10,2.662,1.000,1.171
+b4g,lock step,LA,10,2.662,1.000,1.171
+b4g,lock step,LA + RWP128,10,1.867,0.702,1.083
+b4g,lock step,LA + RWX512,10,2.667,1.002,1.134
+b4g,drift 2%,prior art,10,1.162,0.752,0.946
+b4g,drift 2%,KVX128,10,1.546,1.000,0.776
+b4g,drift 2%,LA,10,1.546,1.000,0.776
+b4g,drift 2%,LA + RWP128,10,1.139,0.737,0.797
+b4g,drift 2%,LA + RWX512,10,1.456,0.942,0.711
+b4g,both,prior art,20,1.390,0.685,0.939
+b4g,both,KVX128,20,2.029,1.000,0.776
+b4g,both,LA,20,2.029,1.000,0.776
+b4g,both,LA + RWP128,20,1.459,0.719,0.797
+b4g,both,LA + RWX512,20,1.971,0.971,0.711

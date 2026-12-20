@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A1 figures and summary table from results/a1/results.csv.
+"""A1 figures and summary table from results/partA_characterisation/a1_chunked_random/results.csv.
 
-  python plot_a1.py            -> results/a1/{a1_hitrate.png, a1_bandwidth.png, summary.csv}
+  python plot_a1.py            -> results/partA_characterisation/a1_chunked_random/{a1_hitrate.png, a1_bandwidth.png, summary.csv}
 
 Figure 1: row-buffer hit rate vs chunk size, one panel per row policy, one
 line per mapper.
@@ -18,7 +18,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, "results", "a1")
+from common import res_dir  # noqa: E402
+
+RES = res_dir("a1")
 
 # Reference categorical palette, slots 1-3 in fixed order (light surface).
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4h: per-channel 512 B run (KVX512) at 16 channels, fresh seeds 27-29, + B7 real traces.
 
-  python plot_b4h.py  -> results/b4h/{b4h_per_trace.csv, b4h_worlds.csv, b4h_b7.csv, b4h_worlds.png}
+  python plot_b4h.py  -> results/partB_proposal/b4h_run_size_16ch/{b4h_per_trace.csv, b4h_worlds.csv, b4h_b7.csv, b4h_worlds.png}
 
 KVX512 was chosen in the B4h dev screen (seeds 18-20, notes/log.md); KVX512H (v3
 hash) is the pre-declared variant. Oracle per trace: best of RoBaRaCoCh / MOP4CLXOR

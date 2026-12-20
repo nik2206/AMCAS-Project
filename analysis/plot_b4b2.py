@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4b2: row hashes v1-v4 on held-out seeds 6-8, in both timing worlds.
 
-  python plot_b4b2.py   -> results/b4b2/{summary.csv, b4b2_per_trace.csv, b4b2_worlds.csv,
+  python plot_b4b2.py   -> results/partB_proposal/b4b2_row_hash_v3_v4/{summary.csv, b4b2_per_trace.csv, b4b2_worlds.csv,
                                          b4b2_worlds.png, b4b2_versions.png}
 
 Same definitions as plot_b4b.py (oracle = best RoBaRaCoCh/MOP4CLXOR x fixed

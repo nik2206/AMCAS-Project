@@ -83,6 +83,25 @@ def run_sim(path, dram, mapper, policy, channels):
     raise RuntimeError(f"run failed: {' '.join(cmd)}\n{r.stderr[-2000:]}")
 
 
+def find_res_dir(exp, results_dir=None):
+    """results/<part>/<exp>_<description>/ (see analysis/common.res_dir).
+
+    A config may set results_dir (relative to results/) for a new experiment,
+    e.g. "partC_row_predictors/c3_pilot_gate"; otherwise an existing folder
+    whose name is exp or starts with exp + "_" is used, else results/<exp>.
+    """
+    base = os.path.join(ROOT, "results")
+    if results_dir:
+        return os.path.join(base, results_dir)
+    for part in sorted(os.listdir(base)):
+        d = os.path.join(base, part)
+        if os.path.isdir(d):
+            for name in os.listdir(d):
+                if name == exp or name.startswith(exp + "_"):
+                    return os.path.join(d, name)
+    return os.path.join(base, exp)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("config")
@@ -92,7 +111,7 @@ def main(argv=None):
     with open(args.config) as f:
         cfg = yaml.safe_load(f)
     exp = cfg["exp"]
-    out_dir = os.path.join(ROOT, "results", exp)
+    out_dir = find_res_dir(exp, cfg.get("results_dir"))
     os.makedirs(out_dir, exist_ok=True)
     out_csv = os.path.join(out_dir, "results.csv")
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A0 figures and summary table from results/a0/results.csv.
+"""A0 figures and summary table from results/partA_characterisation/a0_sanity_controls/results.csv.
 
-  python plot_a0.py            -> results/a0/{a0_rowbuffer.png, a0_bandwidth.png, summary.csv}
+  python plot_a0.py            -> results/partA_characterisation/a0_sanity_controls/{a0_rowbuffer.png, a0_bandwidth.png, summary.csv}
 
 Figure 1: row-buffer outcome breakdown (hit / miss / conflict), one panel per
 trace, one stacked bar per mapper x policy.
@@ -17,7 +17,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RES = os.path.join(ROOT, "results", "a0")
+from common import res_dir  # noqa: E402
+
+RES = res_dir("a0")
 
 # Reference categorical palette, slots 1-3 in fixed order (light surface).
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a"]

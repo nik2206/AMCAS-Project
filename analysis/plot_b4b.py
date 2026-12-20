@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4b: row-hash fix (v2) and the no-hash layout, in both timing worlds.
 
-  python plot_b4b.py   -> results/b4b/{summary.csv, b4b_per_trace.csv, b4b_worlds.csv,
+  python plot_b4b.py   -> results/partB_proposal/b4b_row_hash_v2/{summary.csv, b4b_per_trace.csv, b4b_worlds.csv,
                                        b4b_worlds.png, b4b_fix.png}
 
 Worlds (configs/b4b.yaml, seeds 3-5):

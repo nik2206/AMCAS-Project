@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B7c (plan step 2c): real vLLM block tables and MoE routing, replayed.
 
-  python plot_b7c.py   -> results/b7c/{summary.csv, b7c_per_trace.csv, b7c_worlds.csv, b7c_worlds.png}
+  python plot_b7c.py   -> results/partB_proposal/b7c_real_vllm_inputs/{summary.csv, b7c_per_trace.csv, b7c_worlds.csv, b7c_worlds.png}
 
 Traces come in pairs: r_<x> uses a real OLMoE-1B-7B vLLM log (block placement,
 context lengths, top-8 routing; real/log_vllm.py), s_<x> is its synthetic twin

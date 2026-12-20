@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A4 figures and summary table from results/a4/results.csv.
+"""A4 figures and summary table from results/partA_characterisation/a4_moe_expert_fetch/results.csv.
 
-  python plot_a4.py            -> results/a4/{a4_heatmap.png, a4_vs_tokens.png, summary.csv}
+  python plot_a4.py            -> results/partA_characterisation/a4_moe_expert_fetch/{a4_heatmap.png, a4_vs_tokens.png, summary.csv}
 
 Figure 1: hit rate and bandwidth for every trace (expert shape x tokens per
 step x routing) against every mapper x policy.

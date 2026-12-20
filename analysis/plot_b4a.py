@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4a: does lock-step aliasing survive jitter and real expert sizes?
 
-  python plot_b4a.py   -> results/b4a/{summary.csv, b4a_per_trace.csv, b4a_levels.csv,
+  python plot_b4a.py   -> results/partB_proposal/b4a_lockstep_drift_check/{summary.csv, b4a_per_trace.csv, b4a_levels.csv,
                                        b4a_jitter.png, b4a_levels.png}
 
 Each trace of configs/b4a.yaml is one of the 8 multi-stream B2 traces (or a

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B9: run size per region at 16 channels.
 
-  python plot_b9.py [dev]  -> results/b9/{b9_dev.csv, b9_conf.csv, b9_b7.csv, b9_final.csv}
+  python plot_b9.py [dev]  -> results/partB_proposal/b9_weight_run_size/{b9_dev.csv, b9_conf.csv, b9_b7.csv, b9_final.csv}
 
 KV keeps KVX128; weight / expert regions use KVP128 (RWP128) or KVX512 (RWX512).
 Decision rule (configs/b9_*.yaml, fixed before results): on dev seeds 24-26 pick the

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B7b (plan step 2b): how real vLLM decode kernels move through memory.
 
-  python real/analyze_nvbit.py <capture.bin> [...]     -> results/b7b/nvbit_stats.csv
+  python real/analyze_nvbit.py <capture.bin> [...]     -> results/partB_proposal/b7b_real_kernels_nvbit/nvbit_stats.csv
 
 Input: records from bench/nvbit_amcas (real/nvbit_rec.py), one file per capture,
 with the <file>.launches sidecar (kernel names, grids, opcode ids).
@@ -151,7 +151,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("captures", nargs="+")
     p.add_argument("--trace-out", default=None, help="directory for real-order Ramulator traces")
-    p.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "b7b",
+    p.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "partB_proposal", "b7b_real_kernels_nvbit",
                                                  "nvbit_stats.csv"))
     a = p.parse_args()
     rows = []

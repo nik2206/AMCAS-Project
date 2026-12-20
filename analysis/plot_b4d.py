@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4d: 16 HBM3 channels, held-out seeds 12-14 (final numbers).
 
-  python plot_b4d.py   -> results/b4d/{summary.csv, b4d_per_trace.csv, b4d_worlds.csv, b4d_worlds.png}
+  python plot_b4d.py   -> results/partB_proposal/b4d_16_channels/{summary.csv, b4d_per_trace.csv, b4d_worlds.csv, b4d_worlds.png}
 
 Oracle baseline: per trace, the best of RoBaRaCoCh / MOP4CLXOR with Ramulator's
 default 32 B channel interleave or 256 B interleave (.I256) x 5 fixed policies.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B8a: CTA speed spread (drift d) of real vLLM decode kernels, robust to GPU time-slicing.
 
-  python real/drift_clean.py <tag>=<capture.bin> [...] [--out results/b8/nvbit_drift.csv]
+  python real/drift_clean.py <tag>=<capture.bin> [...] [--out results/partB_proposal/b8_fresh_seed_confirmation/nvbit_drift.csv]
 
 Timing-mode NVBit captures (bench/nvbit_amcas, AMCAS_MODE=0). Per captured launch:
   CTA duration = last warp exit - first warp entry.
@@ -52,7 +52,7 @@ def per_launch(r):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("captures", nargs="+", help="tag=path.bin")
-    p.add_argument("--out", default="results/b8/nvbit_drift.csv")
+    p.add_argument("--out", default="results/partB_proposal/b8_fresh_seed_confirmation/nvbit_drift.csv")
     a = p.parse_args()
     rows = []
     for c in a.captures:

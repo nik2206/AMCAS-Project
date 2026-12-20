@@ -29,7 +29,19 @@ METRICS = ["hit_rate", "miss_rate", "conflict_rate", "acc_per_act", "bw_MBps", "
 
 
 def res_dir(exp):
-    return os.path.join(ROOT, "results", exp)
+    """Folder of experiment `exp` (e.g. "b4g"): results/<part>/<exp>_<description>/.
+
+    Result folders are grouped by project part and named <id>_<what it tests>;
+    the id prefix alone is enough to find one. Falls back to results/<exp>.
+    """
+    base = os.path.join(ROOT, "results")
+    for part in sorted(os.listdir(base)):
+        d = os.path.join(base, part)
+        if os.path.isdir(d):
+            for name in os.listdir(d):
+                if name == exp or name.startswith(exp + "_"):
+                    return os.path.join(d, name)
+    return os.path.join(base, exp)
 
 
 def load(exp):

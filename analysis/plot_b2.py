@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""B2 head-to-head and B3 ablation from results/b2/results.csv.
+"""B2 head-to-head and B3 ablation from results/partB_proposal/b2_head_to_head_and_ablation/results.csv.
 
-  python plot_b2.py   -> results/b2/{b2_speedup.png, b3_ablation.png, summary.csv,
+  python plot_b2.py   -> results/partB_proposal/b2_head_to_head_and_ablation/{b2_speedup.png, b3_ablation.png, summary.csv,
                                      b2_per_trace.csv, b2_classes.csv, b3_ablation.csv}
 
 References (computed from the data, not assumed):

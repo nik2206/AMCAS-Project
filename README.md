@@ -92,7 +92,7 @@ neither: it is "contiguous chunks + random jumps + many streams at once".
    and policy, and reports hits, misses, conflicts, bandwidth and latency.
 3. **Sweep.** Each experiment (a YAML file in `configs/`) runs every
    combination of trace x mapping x policy x random seed (0, 1, 2). Results
-   go to `results/<exp>/`.
+   go to `results/<part>/<exp>_<description>/` (see `results/README.md`).
 4. **Plot and summarise.** `analysis/plot_<exp>.py` makes the tables and
    figures.
 
@@ -138,7 +138,7 @@ below are means over 3 seeds (the spread between seeds was under 1%).
 ### Part A: what goes wrong with today's designs
 
 **A0. Sanity check (purely sequential vs purely random reads).**
-Config `configs/a0.yaml`, results `results/a0/`.
+Config `configs/a0.yaml`, results `results/partA_characterisation/a0_sanity_controls/`.
 - We first checked that the setup gives the textbook answers, and it does.
 - First lesson: on sequential reads all three mappings get ~96% hits, yet
   bandwidth differs 4x (MOP4CLXOR 33.7, RoBaRaCoCh 14.9, ChRaBaRoCo 8.1 GB/s).
@@ -146,7 +146,7 @@ Config `configs/a0.yaml`, results `results/a0/`.
   much.** From here on we always report both.
 
 **A1. Chunked-random (read C bytes in a row, then jump; C = 64 B to 64 KB).**
-Config `configs/a1.yaml`, results `results/a1/`.
+Config `configs/a1.yaml`, results `results/partA_characterisation/a1_chunked_random/`.
 - This is the simplest model of "read a block, then jump".
 - The hit rate follows the mapping exactly: RoBaRaCoCh reuses rows from small
   chunks; MOP4CLXOR needs 64 KB chunks to get full row reuse.
@@ -159,7 +159,7 @@ Config `configs/a1.yaml`, results `results/a1/`.
 - No baseline gets above 34 GB/s (66% of peak) for any chunk size.
 
 **A2. One sequence reading its KV cache.**
-Config `configs/a2.yaml`, results `results/a2/`.
+Config `configs/a2.yaml`, results `results/partA_characterisation/a2_kv_single_sequence/`.
 - Llama-3-8B-like shapes, 4096-token context. We varied the block size (8 /
   16 / 32 tokens), how blocks are placed (contiguous / fragmented / scattered),
   and the read order (whole block vs per-head).
@@ -172,7 +172,7 @@ Config `configs/a2.yaml`, results `results/a2/`.
   single fixed policy is right for all of them**.
 
 **A3. Batched decode (B = 1, 4, 16, 64 sequences read at the same time).**
-Config `configs/a3.yaml`, results `results/a3/`.
+Config `configs/a3.yaml`, results `results/partA_characterisation/a3_kv_batched_decode/`.
 - Concurrent reads are modelled by taking turns between sequences, 1 KB (or
   256 B) at a time.
 - Batching costs **36% to 72%** of bandwidth (34.1 → 22.0 GB/s, or 9.4 GB/s
@@ -186,7 +186,7 @@ Config `configs/a3.yaml`, results `results/a3/`.
   it at different *times*.
 
 **A4. MoE expert weights.**
-Config `configs/a4.yaml`, results `results/a4/`.
+Config `configs/a4.yaml`, results `results/partA_characterisation/a4_moe_expert_fetch/`.
 - 8 experts / pick 2 (Mixtral-like) and 64 experts / pick 8 (OLMoE-like),
   1 to 64 tokens per step, uniform or skewed routing.
 - Only the number of experts read at once matters: bandwidth drops 33.7 →
@@ -194,7 +194,7 @@ Config `configs/a4.yaml`, results `results/a4/`.
   every expert is read from its start at the same time.
 
 **A5. A full MoE decode step (attention weights + KV cache + experts).**
-Config `configs/a5.yaml`, results `results/a5/`.
+Config `configs/a5.yaml`, results `results/partA_characterisation/a5_mixed_moe_decode_step/`.
 - OLMoE-1B-7B-like layer, scaled down to fit in a trace; the three phases run
   one after another or overlapped.
 - The best baseline reaches only **34–38% of peak** (17–19.5 GB/s), and 11%
@@ -239,7 +239,7 @@ places it exactly where the new mapping would. This was checked to give
 bit-identical results. It only works for one channel.
 
 **B1. Screening candidate mappings.** Config `configs/b1.yaml`, results
-`results/b1/`.
+`results/partB_proposal/b1_candidate_mappings/`.
 - First an offline check (`analysis/b1_screen.py`, no simulator) of several
   variants: KV / KVC / KVX with 128, 256 or 512 B per bank.
 - Then Ramulator on 9 representative traces: KVX128 was best overall (1.42x the
@@ -252,7 +252,7 @@ bit-identical results. It only works for one channel.
 
 **B2. Head-to-head comparison** and **B3. ablation** (which half helps how
 much). Config `configs/b2.yaml` (25 traces from A0–A5, 3 seeds, 2,625 runs),
-results `results/b2/`.
+results `results/partB_proposal/b2_head_to_head_and_ablation/`.
 
 Speedup in bandwidth (geometric mean over traces):
 
@@ -278,7 +278,7 @@ Speedup in bandwidth (geometric mean over traces):
 
 **B4a. Reality check: what if the streams are not perfectly in step?**
 Config `configs/b4a.yaml` (44 traces, 3 seeds, 3,696 runs), results
-`results/b4a/`.
+`results/partB_proposal/b4a_lockstep_drift_check/`.
 
 *Why we ran it.* Every multi-stream trace so far (batched KV, MoE, the decode
 step) let the streams take turns in perfect lock step: stream 1 reads its
@@ -342,7 +342,7 @@ on small-granule KV reads is real either way.
 **B4b. Fixing the XOR weakness, and is the XOR needed at all?**
 Config `configs/b4b.yaml` (the 25 B2 traces in lock step + the 16
 multi-stream ones at 2% drift, **new seeds 3–5**, 6,027 runs), results
-`results/b4b/`.
+`results/partB_proposal/b4b_row_hash_v2/`.
 
 *What we tried.* (1) A fixed XOR ("v2", mappers `KVX128F` and
 `MOP4CLXORXF`): every high address bit can now change the bank group. This
@@ -377,7 +377,7 @@ traces):
    still loses on MoE (0.95x).
 
 **B4b2. A better XOR, tested on new seeds 6–8.** Config
-`configs/b4b2*.yaml`, results `results/b4b2/`.
+`configs/b4b2*.yaml`, results `results/partB_proposal/b4b2_row_hash_v3_v4/`.
 
 *Why the old XOR fails.* It gives the same pattern to row bits i and i+6, so
 two streams whose addresses differ in exactly such a pair of bits still land
@@ -406,7 +406,7 @@ seeds 0–5).
    alternative from here on.
 
 **B4c. Region-aware mapping, tested on new seeds 9–11.** Config
-`configs/b4c*.yaml`, results `results/b4c/`.
+`configs/b4c*.yaml`, results `results/partB_proposal/b4c_region_aware_mapping/`.
 
 *Idea.* The serving software knows which memory holds weights and which holds
 the KV cache. Weights get the prior-art layout (best for MoE), the KV cache
@@ -432,7 +432,7 @@ gets ours.
    reads, KV rows stay adaptive. That is **B4e** (below).
 
 **B4e. Region-aware policy, tested on new seeds 15–17.** Configs
-`configs/b4e*.yaml`, results `results/b4e/`.
+`configs/b4e*.yaml`, results `results/partB_proposal/b4e_region_aware_policy/`.
 
 *What changed.* Our adaptive row policy (C++) now accepts the weight regions:
 rows there close after 4 reads and do not count toward what the bank learns.
@@ -455,7 +455,7 @@ rows there close after 4 reads and do not count toward what the bank learns.
    are equal. We keep the old XOR (v1).
 
 **B4d. 16 memory channels, tested on new seeds 12–14.** Config
-`configs/b4d*.yaml`, results `results/b4d/`.
+`configs/b4d*.yaml`, results `results/partB_proposal/b4d_16_channels/`.
 
 *What we did.* One full HBM3 stack (16 channels, 819 GB/s peak), same 41
 traces. Two ways to add channels to our layout: keep Ramulator's default
@@ -488,7 +488,7 @@ hash the channel choice ("channel-aware").
    seeing these results, it was re-tested on fresh seeds (B4f, next).
 
 **B4f. Final 16-channel check, new seeds 18–20.** Configs
-`configs/b4f*.yaml`, results `results/b4f/`. **These are the final
+`configs/b4f*.yaml`, results `results/partB_proposal/b4f_16ch_final_confirmation/`. **These are the final
 multi-channel numbers.**
 
 | configuration (16 channels, per-channel layout) | lock step, all | lock step, MS | 2% drift | 2% drift, GB/s |
@@ -513,7 +513,7 @@ multi-channel numbers.**
    below BPT (0.74). These are open limitations.
 
 **B5. Is the idea HBM-specific? LPDDR5 and DDR5.** Configs
-`configs/b5*.yaml`, results `results/b5/` (seeds 12–14, one channel each).
+`configs/b5*.yaml`, results `results/partB_proposal/b5_lpddr5_ddr5/` (seeds 12–14, one channel each).
 
 | memory | proposal vs BPT: lock step / 2% drift | proposal vs prior art | share of peak (proposal / best baseline) |
 |---|---|---|---|
@@ -530,7 +530,7 @@ multi-channel numbers.**
    as on HBM3 (B4c).
 
 **B7a. Does lock-step aliasing happen on a real GPU?** Code `bench/`,
-results `results/b7a/`.
+results `results/partB_proposal/b7a_gb10_lockstep_bench/`.
 
 *What we did.* On the GB10 (LPDDR5X memory), 48 to 576 thread blocks each
 read their own buffer. The buffers either all start at the same aligned
@@ -552,7 +552,7 @@ step real thread blocks run.
 
 **B7b / B7c. Real inputs and real kernels (plan steps 2b, 2c).** Model
 OLMoE-1B-7B in vLLM on the GB10. Code `real/`, `bench/nvbit_amcas/`. Results
-`results/b7b/`, `results/b7c/`.
+`results/partB_proposal/b7b_real_kernels_nvbit/`, `results/partB_proposal/b7c_real_vllm_inputs/`.
 
 *What we measured.*
 1. **Real block placement and expert routing look like our synthetic ones.**
@@ -764,7 +764,7 @@ the other is simulation only.
 ```
 traces/gen_trace.py     trace generator (patterns: seq, rand, chunked, kv, moe, mixed)
 sim/run_one.py          one simulation -> one JSON result line
-sim/sweep.py            runs an experiment config, appends to results/<exp>/results.csv
+sim/sweep.py            runs an experiment config, appends to results/<part>/<exp>_*/results.csv
 sim/dram_model.py       offline HBM3 address decoder + in-order row-buffer model
                         (Ramulator's mappers re-implemented bit for bit; no simulator),
                         candidate mappers (KV/KVC/KVX<run>, *X controls, row hashes
@@ -789,7 +789,7 @@ real/analyze_nvbit.py   B7b: drift / granule / per-CTA streams from NVBit captur
 traces/real_log.py      replays real vLLM logs in gen_trace.py (--real-log); also --kv-layout vllm,
                         and the file / ctas patterns for captured streams
 data/traces/<exp>/      generated traces (regenerable, don't commit)
-results/<exp>/          results.csv, summary.csv, figures
+results/<part>/<exp>_*/  results.csv, summary.csv, figures (index: results/README.md)
 notes/log.md            lab notebook
 ```
 
@@ -797,25 +797,25 @@ notes/log.md            lab notebook
 
 | experiment | config | results folder | main files |
 |---|---|---|---|
-| A0 sanity | `configs/a0.yaml` | `results/a0/` | `a0_bandwidth.png`, `a0_rowbuffer.png` |
-| A1 chunked | `configs/a1.yaml` | `results/a1/` | `a1_hitrate.png`, `a1_bandwidth.png` |
-| A2 KV single | `configs/a2.yaml` | `results/a2/` | `a2_heatmap.png`, `a2_order.png` |
-| A3 KV batched | `configs/a3.yaml` | `results/a3/` | `a3_heatmap.png`, `a3_vs_batch.png`, `a3_bank_heatmap.png`, `a3_window_spread.png`, `bank_stats.csv`, `window_spread.csv` |
-| A4 MoE | `configs/a4.yaml` | `results/a4/` | `a4_heatmap.png`, `a4_vs_tokens.png` |
-| A5 decode step | `configs/a5.yaml` | `results/a5/` | `a5_heatmap.png`, `a5_modes.png` |
-| B1 candidates | `configs/b1.yaml` | `results/b1/` | `screen.csv`, `b1_screen.png`, `b1_best.png`, `b1_fixed.csv`, `b1_adaptive.csv` |
-| B2 + B3 | `configs/b2.yaml` | `results/b2/` | `b2_speedup.png`, `b3_ablation.png`, `b2_per_trace.csv`, `b2_classes.csv` |
-| B4a drift check | `configs/b4a.yaml` | `results/b4a/` | `b4a_levels.png`, `b4a_jitter.png`, `b4a_levels.csv`, `b4a_per_trace.csv` |
-| B4b hash fix | `configs/b4b.yaml` | `results/b4b/` | `b4b_worlds.png`, `b4b_fix.png`, `b4b_worlds.csv`, `b4b_per_trace.csv` |
-| B4b2 hashes v3/v4 | `configs/b4b2*.yaml` | `results/b4b2/` | `b4b2_worlds.png`, `b4b2_versions.png`, `b4b2_worlds.csv`, `b4b2_per_trace.csv` |
-| B4c region-aware | `configs/b4c*.yaml` | `results/b4c/` | `b4c_worlds.png`, `b4c_worlds.csv`, `b4c_per_trace.csv` |
-| B4d 16 channels | `configs/b4d*.yaml` | `results/b4d/` | `b4d_worlds.png`, `b4d_worlds.csv`, `b4d_per_trace.csv` |
-| B4e region-aware policy | `configs/b4e*.yaml` | `results/b4e/` | `b4e_worlds.png`, `b4e_worlds.csv`, `b4e_per_trace.csv` |
-| B4f final 16 channels | `configs/b4f*.yaml` | `results/b4f/` | `b4f_worlds.png`, `b4f_worlds.csv`, `b4f_per_trace.csv` |
-| B5 LPDDR5 / DDR5 | `configs/b5*.yaml` | `results/b5/` | `b5_worlds.png`, `b5_worlds.csv`, `b5_per_trace.csv` |
-| B7b real kernels (NVBit) | `configs/b7b*.yaml` | `results/b7b/` | `b7b.png`, `b7b_per_trace.csv`, `nvbit_*.csv` |
-| B7c real vLLM inputs | `configs/b7c*.yaml` | `results/b7c/` | `b7c_worlds.png`, `b7c_worlds.csv`, `log_stats.csv` |
-| B7a GB10 bench | `bench/run_b7a.sh` | `results/b7a/` | `b7a_bandwidth.png`, `b7a_timing.png`, `b7a_summary.csv` |
+| A0 sanity | `configs/a0.yaml` | `results/partA_characterisation/a0_sanity_controls/` | `a0_bandwidth.png`, `a0_rowbuffer.png` |
+| A1 chunked | `configs/a1.yaml` | `results/partA_characterisation/a1_chunked_random/` | `a1_hitrate.png`, `a1_bandwidth.png` |
+| A2 KV single | `configs/a2.yaml` | `results/partA_characterisation/a2_kv_single_sequence/` | `a2_heatmap.png`, `a2_order.png` |
+| A3 KV batched | `configs/a3.yaml` | `results/partA_characterisation/a3_kv_batched_decode/` | `a3_heatmap.png`, `a3_vs_batch.png`, `a3_bank_heatmap.png`, `a3_window_spread.png`, `bank_stats.csv`, `window_spread.csv` |
+| A4 MoE | `configs/a4.yaml` | `results/partA_characterisation/a4_moe_expert_fetch/` | `a4_heatmap.png`, `a4_vs_tokens.png` |
+| A5 decode step | `configs/a5.yaml` | `results/partA_characterisation/a5_mixed_moe_decode_step/` | `a5_heatmap.png`, `a5_modes.png` |
+| B1 candidates | `configs/b1.yaml` | `results/partB_proposal/b1_candidate_mappings/` | `screen.csv`, `b1_screen.png`, `b1_best.png`, `b1_fixed.csv`, `b1_adaptive.csv` |
+| B2 + B3 | `configs/b2.yaml` | `results/partB_proposal/b2_head_to_head_and_ablation/` | `b2_speedup.png`, `b3_ablation.png`, `b2_per_trace.csv`, `b2_classes.csv` |
+| B4a drift check | `configs/b4a.yaml` | `results/partB_proposal/b4a_lockstep_drift_check/` | `b4a_levels.png`, `b4a_jitter.png`, `b4a_levels.csv`, `b4a_per_trace.csv` |
+| B4b hash fix | `configs/b4b.yaml` | `results/partB_proposal/b4b_row_hash_v2/` | `b4b_worlds.png`, `b4b_fix.png`, `b4b_worlds.csv`, `b4b_per_trace.csv` |
+| B4b2 hashes v3/v4 | `configs/b4b2*.yaml` | `results/partB_proposal/b4b2_row_hash_v3_v4/` | `b4b2_worlds.png`, `b4b2_versions.png`, `b4b2_worlds.csv`, `b4b2_per_trace.csv` |
+| B4c region-aware | `configs/b4c*.yaml` | `results/partB_proposal/b4c_region_aware_mapping/` | `b4c_worlds.png`, `b4c_worlds.csv`, `b4c_per_trace.csv` |
+| B4d 16 channels | `configs/b4d*.yaml` | `results/partB_proposal/b4d_16_channels/` | `b4d_worlds.png`, `b4d_worlds.csv`, `b4d_per_trace.csv` |
+| B4e region-aware policy | `configs/b4e*.yaml` | `results/partB_proposal/b4e_region_aware_policy/` | `b4e_worlds.png`, `b4e_worlds.csv`, `b4e_per_trace.csv` |
+| B4f final 16 channels | `configs/b4f*.yaml` | `results/partB_proposal/b4f_16ch_final_confirmation/` | `b4f_worlds.png`, `b4f_worlds.csv`, `b4f_per_trace.csv` |
+| B5 LPDDR5 / DDR5 | `configs/b5*.yaml` | `results/partB_proposal/b5_lpddr5_ddr5/` | `b5_worlds.png`, `b5_worlds.csv`, `b5_per_trace.csv` |
+| B7b real kernels (NVBit) | `configs/b7b*.yaml` | `results/partB_proposal/b7b_real_kernels_nvbit/` | `b7b.png`, `b7b_per_trace.csv`, `nvbit_*.csv` |
+| B7c real vLLM inputs | `configs/b7c*.yaml` | `results/partB_proposal/b7c_real_vllm_inputs/` | `b7c_worlds.png`, `b7c_worlds.csv`, `log_stats.csv` |
+| B7a GB10 bench | `bench/run_b7a.sh` | `results/partB_proposal/b7a_gb10_lockstep_bench/` | `b7a_bandwidth.png`, `b7a_timing.png`, `b7a_summary.csv` |
 
 Every folder also has `results.csv` (one row per simulation), `summary.csv`
 (mean and std over seeds) and `sweep.log`.
@@ -840,11 +840,11 @@ Long sweeps should run detached, so closing VS Code / the terminal or
 logging out does not kill them (needs `loginctl enable-linger`, already on):
 
 ```
-sim/detached.sh amcas-b4b results/b4b/sweep.log python sim/sweep.py configs/b4b.yaml --jobs 18
-systemctl --user status amcas-b4b      # or: tail -f results/b4b/sweep.log
+sim/detached.sh amcas-b4b results/partB_proposal/b4b_row_hash_v2/sweep.log python sim/sweep.py configs/b4b.yaml --jobs 18
+systemctl --user status amcas-b4b      # or: tail -f results/partB_proposal/b4b_row_hash_v2/sweep.log
 ```
 
-To rerun from scratch, delete `results/<exp>/results.csv`. Traces are reused
+To rerun from scratch, delete `results/<part>/<exp>_*/results.csv`. Traces are reused
 if they exist in `data/traces/<exp>/`. Adding traces to a config and rerunning
 the sweep only simulates the new ones.
 

@@ -458,7 +458,7 @@ timing: start skew 40–160 B, speed spread d 0.003–0.044, progress spread
 source ~/ramulator2/ramulator2-venv/bin/activate
 cd ~/Documents/AMCAS_Project
 python sim/sweep.py configs/a2.yaml --jobs 18     # any of a0..a4; restartable
-python analysis/plot_a2.py                       # figures + summary.csv in results/a2/
+python analysis/plot_a2.py                       # figures + summary.csv in results/partA_characterisation/a2_kv_single_sequence/
 python sim/dram_model.py --mapper MOP4CLXOR --decode 0 32 64 96   # offline decoder
 python sim/sweep.py configs/b1.yaml --jobs 18     # candidate mappers are remapped automatically
 python analysis/b1_screen.py; python analysis/plot_b1.py

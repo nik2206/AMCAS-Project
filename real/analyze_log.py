@@ -2,7 +2,7 @@
 """B7c: what do real vLLM block tables and MoE routing look like?
 
   python real/analyze_log.py data/real/olmoe_b16.npz [data/real/olmoe_b64.npz ...]
-      -> results/b7c/log_stats.csv (+ printed summary)
+      -> results/partB_proposal/b7c_real_vllm_inputs/log_stats.csv (+ printed summary)
 
 Compares the real logs to the synthetic assumptions of the trace generator:
   KV:  alloc=scattered (random block ids) vs what vLLM's free list really does.
@@ -18,7 +18,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "traces"))
 import real_log  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "b7c")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "partB_proposal", "b7c_real_vllm_inputs")
 
 
 def block_stats(log):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B8: final confirmation of the final design on fresh seeds 30-32.
 
-  python plot_b8.py  -> results/b8/{b8_worlds.csv, b8_per_trace.csv}
+  python plot_b8.py  -> results/partB_proposal/b8_fresh_seed_confirmation/{b8_worlds.csv, b8_per_trace.csv}
 
 HBM3 at 1 and 16 channels, the same 41 traces as B4f-B4i (25 lock step + 16
 multi-stream at 2% drift), seeds 30-32 (never used before). Every headline number

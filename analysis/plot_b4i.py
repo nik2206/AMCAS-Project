@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4i: layout-aware mapping at 16 channels.
 
-  python plot_b4i.py  -> results/b4i/{b4i_worlds.csv, b4i_per_trace.csv, b4i_b7.csv}
+  python plot_b4i.py  -> results/partB_proposal/b4i_layout_aware_kvp128/{b4i_worlds.csv, b4i_per_trace.csv, b4i_b7.csv}
 
 KVP128 = KVX128 with PC/SID rotated below the 4-column run (sim/dram_model.py).
 Rule fixed on spent seeds 24-26 (exp b4g): KV regions with the split per-head

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A5 figures and summary table from results/a5/results.csv.
+"""A5 figures and summary table from results/partA_characterisation/a5_mixed_moe_decode_step/results.csv.
 
-  python plot_a5.py            -> results/a5/{a5_heatmap.png, a5_modes.png, summary.csv}
+  python plot_a5.py            -> results/partA_characterisation/a5_mixed_moe_decode_step/{a5_heatmap.png, a5_modes.png, summary.csv}
 
 Figure 1: hit rate and bandwidth for every trace (mode x batch x context x
 interleave) against every mapper x policy.

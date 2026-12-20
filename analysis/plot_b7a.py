@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """B7a: lock-step aliasing on the real GB10 (bench/aliasing.cu).
 
-  python plot_b7a.py [results/b7a/results.csv]
-      -> results/b7a/{b7a_summary.csv, b7a_bandwidth.png, b7a_timing.png}
+  python plot_b7a.py [results/partB_proposal/b7a_gb10_lockstep_bench/results.csv]
+      -> results/partB_proposal/b7a_gb10_lockstep_bench/{b7a_summary.csv, b7a_bandwidth.png, b7a_timing.png}
 
 Per config (streams x buffer x unroll) and mode: median bandwidth over reps.
   aligned / shifted, aligned / rotated   < 1 means lock-step aliasing costs

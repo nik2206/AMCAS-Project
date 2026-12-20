@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B1 Ramulator check: candidate mappings vs baselines on representative traces.
 
-  python plot_b1.py   -> results/b1/{b1_best.png, b1_fixed.csv, summary.csv}
+  python plot_b1.py   -> results/partB_proposal/b1_candidate_mappings/{b1_best.png, b1_fixed.csv, summary.csv}
 
 Figure: per trace, bandwidth of every mapper under its best policy (label =
 that policy), with the channel peak dashed.

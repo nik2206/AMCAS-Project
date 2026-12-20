@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B7c (plan step 2c): log real KV block tables and MoE routing from vLLM.
 
-  ~/vllm-env/bin/python real/log_vllm.py --max-num-seqs 16 --out results/b7c/log_b16.npz
+  ~/vllm-env/bin/python real/log_vllm.py --max-num-seqs 16 --out results/partB_proposal/b7c_real_vllm_inputs/log_b16.npz
 
 Runs OLMoE-1B-7B (64 experts, top-8, 16 layers) offline in vLLM with continuous
 batching on Alpaca prompts, in-process (VLLM_ENABLE_V1_MULTIPROCESSING=0) and

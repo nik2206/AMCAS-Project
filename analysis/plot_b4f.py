@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4f: final confirmation on 16 HBM3 channels, fresh seeds 18-20.
 
-  python plot_b4f.py   -> results/b4f/{summary.csv, b4f_per_trace.csv, b4f_worlds.csv, b4f_worlds.png}
+  python plot_b4f.py   -> results/partB_proposal/b4f_16ch_final_confirmation/{summary.csv, b4f_per_trace.csv, b4f_worlds.csv, b4f_worlds.png}
 
 B4d (seeds 12-14) chose the per-channel designs (default 32 B channel interleave)
 after the fact; B4f re-tests them on seeds not used for any choice.

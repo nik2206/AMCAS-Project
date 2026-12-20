@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A2 figures and summary table from results/a2/results.csv.
+"""A2 figures and summary table from results/partA_characterisation/a2_kv_single_sequence/results.csv.
 
-  python plot_a2.py            -> results/a2/{a2_heatmap.png, a2_order.png, summary.csv}
+  python plot_a2.py            -> results/partA_characterisation/a2_kv_single_sequence/{a2_heatmap.png, a2_order.png, summary.csv}
 
 Figure 1: hit rate and bandwidth for every trace (block size x allocation x
 read order) against every mapper x policy.

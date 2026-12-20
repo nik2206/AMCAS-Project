@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B7b (plan step 2b): real decode kernels (NVBit captures of vLLM / OLMoE) in Ramulator.
 
-  python plot_b7b.py   -> results/b7b/{summary.csv, b7b_per_trace.csv, b7b.png}
+  python plot_b7b.py   -> results/partB_proposal/b7b_real_kernels_nvbit/{summary.csv, b7b_per_trace.csv, b7b.png}
 
 Traces (configs/b7b_*.yaml): FlashAttention split-KV (attn) and the two fused-MoE
 GEMMs (moe13, moe2) of one real decode step, as captured (_order) and as real

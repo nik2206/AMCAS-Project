@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B5: the comparison on LPDDR5 and DDR5 (one channel each), seeds 12-14.
 
-  python plot_b5.py   -> results/b5/{summary.csv, b5_per_trace.csv, b5_worlds.csv, b5_worlds.png}
+  python plot_b5.py   -> results/partB_proposal/b5_lpddr5_ddr5/{summary.csv, b5_per_trace.csv, b5_worlds.csv, b5_worlds.png}
 
 Per DRAM, the same definitions as B4b-B4d: oracle = best RoBaRaCoCh / MOP4CLXOR x
 fixed policy per trace; best single = MOP4CLXOR + CAP4; worlds lock step (25),

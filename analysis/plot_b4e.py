@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4e: region-aware policy (RAdaptive) with and without region-aware mapping, seeds 15-17.
 
-  python plot_b4e.py   -> results/b4e/{summary.csv, b4e_per_trace.csv, b4e_worlds.csv, b4e_worlds.png}
+  python plot_b4e.py   -> results/partB_proposal/b4e_region_aware_policy/{summary.csv, b4e_per_trace.csv, b4e_worlds.csv, b4e_worlds.png}
 
 RAdaptive = AdaptiveCAP whose rows in declared weight regions close after 4
 accesses and do not train (B4e). Configurations: prior art; proposal KVX128<s> +

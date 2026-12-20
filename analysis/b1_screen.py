@@ -2,7 +2,7 @@
 """B1 offline screen: every mapper (baselines + KV/KVX candidates) on
 representative A0-A5 traces (seed 0), using the offline model only.
 
-  python b1_screen.py          -> results/b1/{screen.csv, b1_screen.png}
+  python b1_screen.py          -> results/partB_proposal/b1_candidate_mappings/{screen.csv, b1_screen.png}
 
 Metrics per (trace, mapper):
   hit      in-order open-page hit rate (locality)
@@ -18,12 +18,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from common import INK, ROOT, SURFACE, heatmap
+from common import INK, ROOT, SURFACE, heatmap, res_dir
 
 sys.path.insert(0, os.path.join(ROOT, "sim"))
 import dram_model as dm  # noqa: E402
 
-RES = os.path.join(ROOT, "results", "b1")
+RES = res_dir("b1")
 TRACES = [  # (label, experiment, trace name)
     ("A0 seq", "a0", "seq"),
     ("A0 rand", "a0", "rand"),

@@ -4,7 +4,7 @@
 # `loginctl show-user $USER -p Linger` must say yes). Not a reboot.
 #
 #   sim/detached.sh <unit-name> <log-file> <command...>
-#   sim/detached.sh amcas-b4b results/b4b/sweep.log python sim/sweep.py configs/b4b.yaml --jobs 18
+#   sim/detached.sh amcas-b4b results/partB_proposal/b4b_row_hash_v2/sweep.log python sim/sweep.py configs/b4b.yaml --jobs 18
 #
 # Runs in the project root with the Ramulator venv active; stdout+stderr are
 # appended to <log-file>, followed by a "<UNIT> DONE <date>" line.

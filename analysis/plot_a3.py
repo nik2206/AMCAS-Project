@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A3 figures and summary table from results/a3/results.csv.
+"""A3 figures and summary table from results/partA_characterisation/a3_kv_batched_decode/results.csv.
 
-  python plot_a3.py   -> results/a3/{a3_heatmap.png, a3_vs_batch.png, a3_bank_heatmap.png,
+  python plot_a3.py   -> results/partA_characterisation/a3_kv_batched_decode/{a3_heatmap.png, a3_vs_batch.png, a3_bank_heatmap.png,
                                      a3_window_spread.png, summary.csv, bank_stats.csv,
                                      window_spread.csv}
 

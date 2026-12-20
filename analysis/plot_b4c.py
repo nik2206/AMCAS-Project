@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4c: region-aware mapping (RA128<s>) vs one mapping for all memory, held-out seeds 9-11.
 
-  python plot_b4c.py   -> results/b4c/{summary.csv, b4c_per_trace.csv, b4c_worlds.csv, b4c_worlds.png}
+  python plot_b4c.py   -> results/partB_proposal/b4c_region_aware_mapping/{summary.csv, b4c_per_trace.csv, b4c_worlds.csv, b4c_worlds.png}
 
 Same definitions as plot_b4b.py / plot_b4b2.py (oracle, best single, worlds).
 RA128<s> sends weight regions (attention weights, experts) to MOP4CLXORX<s> and the

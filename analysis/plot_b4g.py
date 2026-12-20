@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """B4g: non-linear row hash v5 ("N" mappers) vs the linear hashes v1 / v3.
 
-  python plot_b4g.py  -> results/b4g/{b4g_per_trace.csv, b4g_worlds.csv, b4g_seed_spread.csv,
+  python plot_b4g.py  -> results/partB_proposal/b4g_nonlinear_row_hash_v5/{b4g_per_trace.csv, b4g_worlds.csv, b4g_seed_spread.csv,
                                       b4g_b7.csv, b4g_worlds.png}
 
 Fresh seeds 24-26, 41 traces (25 lock step + 16 multi-stream at 2% drift), HBM3

@@ -4,6 +4,13 @@ Summary of the project and of the work done so far, so anyone (a teammate
 or a new Claude session) can pick it up without the original chat.
 Detailed per-experiment entries are in `notes/log.md`.
 
+**Terms.** *BPT (best-per-trace baseline)*: for each trace, the best of
+{RoBaRaCoCh, MOP4CLXOR} x 5 fixed policies (plus their 256 B-interleave
+versions at 16 channels), picked after the fact on the seed-averaged bandwidth.
+It is a baseline, not an upper bound. Older notes, slides, the paper draft and
+the analysis scripts call it the "oracle". The word *oracle* now means only a
+true upper bound: the *policy oracle* in `KVX128_AdaptiveCAP_Run_Plan.docx`.
+
 ## The project
 
 **Address-Mapping and Row-Buffer Policy Optimization for Transformer Attention
@@ -34,20 +41,20 @@ sensitivity / ablation / baseline comparison → write-up and presentation.
 - Project code is in `~/Documents/AMCAS_Project` (see `README.md`).
 - **Part A (A0–A5), B1–B3, B4a, B4b and B7a are done**: 14,670 Ramulator
   runs, no failures, plus the GB10 microbenchmark. Headline (B2, 25 traces x 3 seeds, strict lock step): the
-  proposal KVX128 + AdaptiveCAP is **1.43x the per-trace oracle baseline,
+  proposal KVX128 + AdaptiveCAP is **1.43x the best-per-trace baseline (BPT),
   1.51x the best single baseline, 1.99x on the full decode step**.
 - **B4a changed the story.** With only 2% drift between concurrent streams,
   lock-step aliasing (R1) mostly disappears and the row hash stops helping
-  (prior art 0.88–0.99x oracle). What survives is the 128 B layout +
-  adaptive cap on fine-granule KV traffic (1.06–1.6x oracle, 1.4–1.6x prior
+  (prior art 0.88–0.99x BPT). What survives is the 128 B layout +
+  adaptive cap on fine-granule KV traffic (1.06–1.6x BPT, 1.4–1.6x prior
   art, at every jitter level). The proposal loses 1–8% on coarse traffic with
   heavy jitter. Rule from now on: **report every comparison in two worlds,
   strict lock step and 2% drift.**
 - **B4b (fresh seeds 3–5, both worlds):** B2 reproduces (proposal 1.43x
-  oracle). The pre-registered row-hash fix (v2, `KVX128F` / `MOP4CLXORXF`) is
+  BPT). The pre-registered row-hash fix (v2, `KVX128F` / `MOP4CLXORXF`) is
   neutral to slightly worse (1.42x; −12% on a5_serial_B16_ctx1K_i256 in lock
   step) and the v1 flaw did not recur. The no-hash layout `KVC128` is clearly
-  worse (0.91x oracle at 2% drift vs 1.08x): our layout needs the hash in
+  worse (0.91x BPT at 2% drift vs 1.08x): our layout needs the hash in
   both worlds. **Open decision:** keep v1, or design v3 and judge on seeds 6–8.
 - **B7a (GB10):** no lock-step aliasing penalty (aligned / rotated
   0.986–1.008 over 22 configs); real CTAs start together and drift ~1–4%
@@ -64,20 +71,20 @@ sensitivity / ablation / baseline comparison → write-up and presentation.
   both worlds. -> B4e: region-aware AdaptiveCAP ("RAdaptive", built in
   `~/ramulator2-rp`, bit-identical to Adaptive without weight regions).
 - **B4d (16 channels, seeds 12–14), done:** proposal holds; best as per-channel
-  KVX128 behind the default 32 B channel interleave (vs oracle 1.462 lock step /
+  KVX128 behind the default 32 B channel interleave (vs BPT 1.462 lock step /
   1.226 drift; prior art 1.112 / 0.953). Channel-aware `*M` variants are worse
   (1.146 / 1.120). Per-channel was chosen after seeing B4d -> confirmed on fresh
   seeds 18–20 in B4f.
 - **B4d addendum (seeds 12–14):** per-channel region-aware RA128 + RAdaptive
   is worse at 16 channels (1.251 / 1.063); RAdaptive on KVX128 +0.5–1%;
   per-channel v3 1.510 / 1.275.
-- **B5 (seeds 12–14, 1 channel):** LPDDR5 proposal 1.108 / 1.031 vs oracle
+- **B5 (seeds 12–14, 1 channel):** LPDDR5 proposal 1.108 / 1.031 vs BPT
   (1.13x / 1.09x prior art); DDR5 1.122 / 1.035, equal to prior art.
 - **B4e (seeds 15–17, 1 channel):** RA128 + RAdaptive 1.434 / 1.080 vs
   proposal 1.435 / 1.071; fixes MoE under drift (0.950 -> 1.012) and the B4c
   collapse. v3 hit the E8 T1 failure this time -> hash version is a lottery.
 - **B4f (16 channels, fresh seeds 18–20) = final numbers:** proposal v1
-  (per-channel KVX128 + Adaptive) 1.460 lock / 1.921 MS / 1.220 drift vs oracle;
+  (per-channel KVX128 + Adaptive) 1.460 lock / 1.921 MS / 1.220 drift vs BPT;
   prior art v1 1.109 / 1.303 / 0.952 (+31.6% / +28.1%); + RAdaptive 1.468 /
   1.938 / 1.230; region-aware 1.245 / 1.055 (not for multi-channel). Open
   limitation: per-head KV at 16 ch (RoBaRaCoCh ~2x every XOR mapper), uniform
@@ -87,11 +94,11 @@ sensitivity / ablation / baseline comparison → write-up and presentation.
   - B7c: real block tables and routing logged (data/real/*.npz) match the
     synthetic assumptions (random placement, near-uniform routing). Real vs
     synthetic-twin traces agree within 1–7%. Proposal at 16 ch: 2.03 lock /
-    1.30 drift vs oracle, +46% vs prior art at drift.
+    1.30 drift vs BPT, +46% vs prior art at drift.
   - B7b: NVBit 1.8.0 (1.8.1 broken on GB10) with our tool bench/nvbit_amcas.
     Real FlashAttention reads 128 B runs per CTA; MoE tiles ~300 B. Concurrent
     CTAs drift d ~ 0.5 (GPU shared with another user). Real kernels in
-    Ramulator: proposal 1.60x oracle / 1.66x prior art at 1 ch; 0.88x oracle /
+    Ramulator: proposal 1.60x BPT / 1.66x prior art at 1 ch; 0.88x BPT /
     1.18x prior art at 16 ch. The 32 B channel interleave cuts the real runs,
     and RoBaRaCoCh wins on MoE tiles.
   - 7,176 more runs. Real vLLM KV layout = K|V per token, head-major 128 KB
@@ -102,7 +109,7 @@ sensitivity / ablation / baseline comparison → write-up and presentation.
   RAdaptive; region-aware mapping only at 1 channel.
 - **B4g (2026-11-21, seeds 24–26, 1 + 16 ch, + v5 on B7 traces; 6,606 runs, 0
 - **B4h (2026-11-21, 16 ch, dev seeds 18–20 + fresh 27–29 + B7; 4,788 runs, 0 failed; cumulative 56,568)**: per-channel run size. KVX512 (512 B run) vs KVX128 at 16 ch: +0.9% lock step, +8.2% lock step MS, +3.6% drift; per-head KV and MoE GEMM kernels gain a lot (b7b MoE +34%), but single-stream/sequential traffic loses (classic 0.86→0.69; real KV traces −7.5%). Coarser channel interleave (I128/I256) is worse. KVX128 stays the design; KVX512 is the multi-stream variant. Next fresh seed: 30.
-- **B4i (2026-11-21, 16 ch, dev seeds 24–26, confirmed on 27–29 + B7; 1,098 runs, 0 failed; cumulative 57,666)**: layout-aware mapping. KVP128 (KVX128 with PC/SID below the column run) for KV regions with the split per-head layout, KVX128 elsewhere: +12.3% lock step (1.455→1.634; v3 1.658), +10.1% drift (1.219→1.342; v3 1.398), worst trace 0.55→0.74; B7 real KV +4–5%, real split-head trace 0.69→1.10× oracle. Adopted as the 16-channel recommendation. Next fresh seed: 30.
+- **B4i (2026-11-21, 16 ch, dev seeds 24–26, confirmed on 27–29 + B7; 1,098 runs, 0 failed; cumulative 57,666)**: layout-aware mapping. KVP128 (KVX128 with PC/SID below the column run) for KV regions with the split per-head layout, KVX128 elsewhere: +12.3% lock step (1.455→1.634; v3 1.658), +10.1% drift (1.219→1.342; v3 1.398), worst trace 0.55→0.74; B7 real KV +4–5%, real split-head trace 0.69→1.10× BPT. Adopted as the 16-channel recommendation. Next fresh seed: 30.
   failed, cumulative 51,780):** non-linear row hash v5 (`KVX128N` /
   `MOP4CLXORXN`, two balanced 7->6-bit S-boxes). It removes the persistent
   lock-step collisions (MoE E8 T1 seed spread 0.99 vs v1 0.57) but also the lucky
@@ -210,8 +217,8 @@ conflict rate, accesses per ACT, bandwidth, average read latency.
 - **B4d** Multiple channels (needs a C++ mapper).
 - **B5** LPDDR5 / DDR5 generality.
 - **B6** No regression on classic seq/rand. ✅ met by `KVX128 + Adaptive2_16`
-  (worst trace 0.995x of the oracle); the main `Adaptive` loses on rand (0.74x of
-  the oracle, but 1.32x the best single baseline).
+  (worst trace 0.995x of BPT); the main `Adaptive` loses on rand (0.74x of
+  BPT, but 1.32x the best single baseline).
 - **B7** Real-hardware check on the GB10 (moved up from optional after B4a):
   CUDA microbenchmark (aligned vs randomly shifted per-CTA buffers), then if
   feasible real vLLM access order (e.g. NVBit), at minimum real KV block
@@ -277,8 +284,8 @@ KV + experts; OLMoE-1B-7B-like, scaled 1/32).
   attention GEMV* (8 size-aligned panels). So R1 hits weight reads too.
 
 **B1** (candidates, Ramulator via remapped traces, 9 traces, seed 0).
-- KVX128 with its best cap per trace: **1.42× geomean over the per-trace oracle
-  baseline** (1.55× over MOP4CLXOR + CAP4), never below the oracle on any trace.
+- KVX128 with its best cap per trace: **1.42× geomean over the best-per-trace
+  baseline (BPT)** (1.55× over MOP4CLXOR + CAP4), never below BPT on any trace.
   Per trace: 1.00–1.02× on seq / rand / kv-whole; 1.28–2.91× on per-head,
   batched, MoE and mixed (mixed step 17.6 → 30.7 GB/s).
 - Choosing only between CAP4 and CAP16 per trace keeps 1.31×. A fixed CAP4
@@ -289,7 +296,7 @@ KV + experts; OLMoE-1B-7B-like, scaled 1/32).
 - The best fixed policy for every candidate is the matched cap (run / 32 B).
 
 **B2 + B3** (25 traces x 3 seeds, 5 mappers x 7 policies, 2,625 runs).
-Geomean speedup vs the per-trace oracle baseline:
+Geomean speedup vs the best-per-trace baseline (BPT):
 
 | config | classic | chunked | KV single | KV batched | MoE | decode step | all |
 |---|---|---|---|---|---|---|---|
@@ -312,7 +319,7 @@ Geomean speedup vs the per-trace oracle baseline:
 **B4a** (8 multi-stream B2 traces x 5 jitter levels + real expert sizes,
 4 mappers x 7 policies, 3 seeds, 3,696 runs). Geomean over the 8 traces:
 
-| level | oracle GB/s | prior art vs oracle | **proposal vs oracle** | proposal vs prior art |
+| level | BPT GB/s | prior art vs BPT | **proposal vs BPT** | proposal vs prior art |
 |---|---|---|---|---|
 | none (lock step) | 14.1 | 1.77 | **2.02** | 1.14 |
 | skew 4K | 24.7 | 0.98 | **1.13** | 1.15 |
@@ -320,19 +327,19 @@ Geomean speedup vs the per-trace oracle baseline:
 | drift 2% | 24.5 | 0.99 | **1.13** | 1.14 |
 | drift 10% | 26.4 | 0.92 | 1.03 | 1.13 |
 
-- Lock-step aliasing is fragile: 2% drift lifts the oracle 14.1 → 24.5 GB/s.
+- Lock-step aliasing is fragile: 2% drift lifts BPT 14.1 → 24.5 GB/s.
 - Fine-granule traffic (per-head KV, 256 B interleave): the proposal stays at
-  26–27 GB/s at every level (74% hits vs 47–52%), 1.06–1.6x oracle and
+  26–27 GB/s at every level (74% hits vs 47–52%), 1.06–1.6x BPT and
   1.4–1.6x prior art under jitter.
 - Coarse traffic (1 KB interleave) with heavy jitter: proposal 0.92–0.99x
-  oracle (MOP4CLXOR + CAP4); prior art 3–9% above the proposal. Mapping
+  BPT (MOP4CLXOR + CAP4); prior art 3–9% above the proposal. Mapping
   (KVX128 + CAP4 0.94–1.01x) plus up to 5% from AdaptiveCAP vs fixed CAP4.
 - MoE E8 T1 at 64K skew: 26.3 vs 32.5 GB/s (−19%), partly the row-fold flaw.
 - Real expert sizes (21 MiB, 3 MiB): baselines identical to power-of-two; the
   lock-step row-hash gain shrinks (E8: prior art 31.0 → 28.0 GB/s).
 
 **B4b** (25 B2 traces lock step + 16 multi-stream at 2% drift, seeds 3–5,
-7 mappers x 7 policies, 6,027 runs). Geomean vs oracle (lock step all /
+7 mappers x 7 policies, 6,027 runs). Geomean vs BPT (lock step all /
 lock step MS / drift MS): best single 0.94 / 0.98 / 0.94; prior art v1 1.30 /
 1.61 / 1.01; prior art v2 1.28 / 1.58 / 1.01; **proposal v1 1.43 / 1.72 /
 1.08**; proposal v2 1.42 / 1.70 / 1.08; KVC128 + Adaptive 0.99 / 0.96 / 0.91;

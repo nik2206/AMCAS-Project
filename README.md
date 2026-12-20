@@ -111,9 +111,19 @@ Policies: Open, Closed, ClosedCAP4 (Ramulator's default), and later CAP8/CAP16.
 Two reference points used in the results:
 - **Best single baseline**: the one fixed baseline configuration that is best
   on average: **MOP4CLXOR + ClosedCAP4**.
-- **Oracle baseline**: for each trace separately, the best baseline mapping +
-  policy picked after the fact. Real hardware cannot do this, so beating it
-  is a strong result.
+- **Best-per-trace baseline (BPT)**: for each trace separately, the best
+  baseline configuration picked after the fact (hardware cannot do this).
+  The choice is made on bandwidth averaged over seeds, and that same
+  configuration is then used for every seed of the trace. Candidates:
+  {RoBaRaCoCh, MOP4CLXOR} x {Open, Closed, CAP4, CAP8, CAP16}, i.e. 10
+  configurations at 1 channel; at 16 channels the 256 B-interleave versions of
+  both mappings are added (20 configurations). ChRaBaRoCo, prior art
+  (MOP4CLXORX) and adaptive policies are not candidates. BPT is a strong
+  baseline, not an upper bound: our designs beat it.
+  *Naming:* earlier notes, the slides, the paper draft, the analysis scripts
+  and the result CSVs call this the "oracle". From 2026-12-20 the word
+  "oracle" is kept only for a true upper bound (see the run plan, which defines
+  the *policy oracle*).
 
 ---
 
@@ -233,7 +243,7 @@ bit-identical results. It only works for one channel.
 - First an offline check (`analysis/b1_screen.py`, no simulator) of several
   variants: KV / KVC / KVX with 128, 256 or 512 B per bank.
 - Then Ramulator on 9 representative traces: KVX128 was best overall (1.42x the
-  oracle baseline, never worse than it on any trace).
+  BPT, never worse than it on any trace).
 - We also tested a **prior-art control**, MOP4CLXORX: an existing baseline plus
   the same XOR of high bits, a known technique (Zhang et al., MICRO 2000). It
   recovers much of the gain on its own, so we report our gain *on top of* it.
@@ -246,7 +256,7 @@ results `results/b2/`.
 
 Speedup in bandwidth (geometric mean over traces):
 
-| configuration | vs best single baseline | vs oracle baseline | full decode step vs oracle |
+| configuration | vs best single baseline | vs BPT | full decode step vs BPT |
 |---|---|---|---|
 | best single baseline (MOP4CLXOR + CAP4) | 1.00 | 0.94 | 1.00 |
 | prior art (MOP4CLXORX + CAP4) | 1.37 | 1.29 | 2.00 |
@@ -258,9 +268,9 @@ Speedup in bandwidth (geometric mean over traces):
 - Versus prior art: +10.6% overall, mainly on KV-cache reads, small chunks and
   fine-grained interleaving. On the full decode step the two are tied, so that
   gain comes from the known XOR technique.
-- `KVX128 + Adaptive2_16` is never worse than the oracle baseline on any trace
+- `KVX128 + Adaptive2_16` is never worse than BPT on any trace
   (worst 0.995x), including plain sequential and random reads. The main
-  `Adaptive` version loses on random reads (0.74x the oracle).
+  `Adaptive` version loses on random reads (0.74x BPT).
 - **Known weakness:** for some placements of memory regions the XOR never
   changes the bank group (e.g. one MoE trace: 21.7 vs 37.6 GB/s depending on
   the seed). The prior-art control has the same flaw. A fix is planned; it was
@@ -288,10 +298,10 @@ MoE experts can also have real, non-power-of-two sizes (`--expert-bytes`;
 we tried 21 MB and 3 MB). We re-ran the 8 multi-stream traces of B2 at five
 levels (none, skew 4K, skew 64K, drift 2%, drift 10%).
 
-*Results* (geometric mean over the 8 traces; "vs oracle" = compared with the
+*Results* (geometric mean over the 8 traces; "vs BPT" = compared with the
 best baseline for each trace):
 
-| how much drift | best baseline (GB/s) | prior art vs oracle | **proposal vs oracle** | proposal vs prior art |
+| how much drift | best baseline (GB/s) | prior art vs BPT | **proposal vs BPT** | proposal vs prior art |
 |---|---|---|---|---|
 | none (perfect lock step, as before) | 14.1 | 1.77x | **2.02x** | 1.14x |
 | streams start up to 4 KB apart | 24.7 | 0.98x | **1.13x** | 1.15x |
@@ -310,7 +320,7 @@ best baseline for each trace):
    world.
 3. **What survives is our 128 B layout (R2).** On traffic that comes in small
    pieces (per-head KV reads, streams that switch every 256 B), the proposal
-   stays at ~26.5 GB/s at every drift level: **1.06–1.6x the oracle baseline
+   stays at ~26.5 GB/s at every drift level: **1.06–1.6x BPT
    and 1.4–1.6x prior art**, because it keeps 74% row hits where the baselines
    get 47–52%. This gain does not depend on lock step.
 4. **Where we now lose.** On coarse traffic (streams that switch every 1 KB)
@@ -339,7 +349,7 @@ multi-stream ones at 2% drift, **new seeds 3–5**, 6,027 runs), results
 fix was decided before B2's results were looked at, and judged on new seeds.
 (2) The same 128 B layout with no XOR at all (`KVC128`).
 
-*Results* (geometric mean vs the oracle baseline; "MS" = the 16 multi-stream
+*Results* (geometric mean vs BPT; "MS" = the 16 multi-stream
 traces):
 
 | configuration | lock step, all 25 | lock step, MS | 2% drift, MS |
@@ -352,7 +362,7 @@ traces):
 | proposal layout, no XOR | 0.99 | 0.96 | 0.91 |
 
 *What it means.*
-1. **B2's numbers hold on new seeds** (1.43x the oracle, 1.52x the best
+1. **B2's numbers hold on new seeds** (1.43x BPT, 1.52x the best
    single baseline).
 2. **The fix did not help.** The failure it targets did not happen on seeds
    3–5, and the fix costs 12% on one trace (fine-grained decode step in lock
@@ -363,7 +373,7 @@ traces):
    stops helping the *old* layout under drift, but not ours: our layout
    spreads each stream over many bank groups, and the XOR keeps different
    streams from landing on the same ones. `KVC128` is dropped.
-4. With 2% drift the proposal is 1.08x the oracle and 1.07x prior art, but
+4. With 2% drift the proposal is 1.08x BPT and 1.07x prior art, but
    still loses on MoE (0.95x).
 
 **B4b2. A better XOR, tested on new seeds 6–8.** Config
@@ -378,7 +388,7 @@ so that addresses differing in 1, 2 or 3 row bits can never land in the same
 bank: **v3** (rule fixed in advance) and **v4** (a variant tuned on the old
 seeds 0–5).
 
-*Results* (proposal, vs the oracle baseline, new seeds 6–8):
+*Results* (proposal, vs BPT, new seeds 6–8):
 
 | XOR | lock step | 2% drift | worst single run, multi-stream |
 |---|---|---|---|
@@ -402,7 +412,7 @@ seeds 0–5).
 the KV cache. Weights get the prior-art layout (best for MoE), the KV cache
 gets ours.
 
-*Results* (vs the oracle baseline; "MS" = the multi-stream traces):
+*Results* (vs BPT; "MS" = the multi-stream traces):
 
 | configuration | lock step, all | lock step, MS | 2% drift |
 |---|---|---|---|
@@ -427,7 +437,7 @@ gets ours.
 *What changed.* Our adaptive row policy (C++) now accepts the weight regions:
 rows there close after 4 reads and do not count toward what the bank learns.
 
-| configuration | lock step | 2% drift | MoE at drift | traces below oracle at drift |
+| configuration | lock step | 2% drift | MoE at drift | traces below BPT at drift |
 |---|---|---|---|---|
 | prior art | 1.30 | 1.01 | 1.01 | 3 |
 | proposal (one mapping) | **1.44** | 1.07 | 0.95 | 6 |
@@ -453,7 +463,7 @@ traces. Two ways to add channels to our layout: keep Ramulator's default
 each channel ("per-channel"), or keep each 128 B run inside one channel and
 hash the channel choice ("channel-aware").
 
-*Results* (vs the oracle baseline):
+*Results* (vs BPT):
 
 | configuration | lock step, all | lock step, MS | 2% drift |
 |---|---|---|---|
@@ -500,18 +510,18 @@ multi-channel numbers.**
 4. **What nobody fixes**: per-head KV reads at 16 channels. There plain
    RoBaRaCoCh reaches 160–240 GB/s, while every XOR mapper (ours, prior art
    and the MOP4CLXOR baseline) sits near 100. Uniform random traffic is also
-   below the oracle (0.74). These are open limitations.
+   below BPT (0.74). These are open limitations.
 
 **B5. Is the idea HBM-specific? LPDDR5 and DDR5.** Configs
 `configs/b5*.yaml`, results `results/b5/` (seeds 12–14, one channel each).
 
-| memory | proposal vs oracle: lock step / 2% drift | proposal vs prior art | share of peak (proposal / best baseline) |
+| memory | proposal vs BPT: lock step / 2% drift | proposal vs prior art | share of peak (proposal / best baseline) |
 |---|---|---|---|
 | LPDDR5 (the GB10's memory type) | **1.11 / 1.03** | **1.13x / 1.09x** | 82% / 74% |
 | DDR5 (one 32-bit sub-channel) | 1.12 / 1.04 | 1.01x / 1.00x | 91% / 81% |
 
 1. **On LPDDR5 the idea carries over**, in both timing worlds, and the
-   worst-case run improves a lot (0.85 vs 0.52 of the oracle). The adaptive
+   worst-case run improves a lot (0.85 vs 0.52 of BPT). The adaptive
    policy matters even more there (only 16 banks): with a fixed close-after-4
    the same layout drops to 1.03 / 0.97.
 2. **On DDR5 there is little to fix**: the baselines already reach 81–88%
@@ -559,7 +569,7 @@ OLMoE-1B-7B in vLLM on the GB10. Code `real/`, `bench/nvbit_amcas/`. Results
    B7a microbenchmark; the GPU was shared at the time). Lock step is not
    realistic; the drift world is.
 
-*Simulations* (geomean vs oracle baseline):
+*Simulations* (geomean vs BPT):
 
 | | 1 channel, lock / drift | 16 channels, lock / drift | vs prior art, 16 ch drift |
 |---|---|---|---|
@@ -570,7 +580,7 @@ OLMoE-1B-7B in vLLM on the GB10. Code `real/`, `bench/nvbit_amcas/`. Results
 5. **Real inputs change nothing**: real and synthetic agree within 1–7%,
    with the same ranking.
 6. **On real kernels at 1 channel the proposal wins everywhere**, 1.6x the
-   oracle and 1.66x prior art, even at 20% drift.
+   BPT and 1.66x prior art, even at 20% drift.
 7. **New limitation at 16 channels.** The default 32 B channel interleave cuts
    the real 128–300 B pieces across channels. On MoE tiles, plain RoBaRaCoCh
    then beats everything (proposal 0.68–0.94 of it, still 1.18x prior art
@@ -607,7 +617,7 @@ showed region-aware mapping fixes MoE but needs a region-aware row policy.
 B4e added that policy: with it, region-aware mapping never loses at 1 channel.
 B4d and B4f (fresh seeds) showed the proposal holds at 16 channels, best with
 our layout applied per channel behind the default 32 B channel interleave:
-1.46x / 1.22x vs the oracle baseline in lock step / drift, +32% / +28% over
+1.46x / 1.22x vs BPT in lock step / drift, +32% / +28% over
 prior art. At 16 channels region-aware mapping no longer helps. B5 showed the
 idea carries over to LPDDR5 (1.13x / 1.09x prior art) but not to DDR5 (no
 gain). B7b / B7c checked everything against a real vLLM MoE model on the GB10:
@@ -724,7 +734,7 @@ against Ramulator on both).*
    region-aware policy (weight rows close after 4). Region-aware *mapping*
    helps at 1 channel only.
 3. *Evidence*:
-   - 16 channels, fresh seeds (B4f): 1.46x / 1.22x the oracle baseline and
+   - 16 channels, fresh seeds (B4f): 1.46x / 1.22x BPT and
      +32% / +28% over prior art, in lock step / drift.
    - 1 channel: B4b–B4e.
    - LPDDR5 +13% / +9% over prior art; DDR5 neutral (B5).

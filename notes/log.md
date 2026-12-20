@@ -1751,3 +1751,51 @@ no new runs). KVX128 + A0 vs the best fixed policy picked per trace (Level 1 pol
   cost of holding the row. A training-rule problem, which A1/A2 and the arrival-order label target.
 - A0 never beats the best fixed cap by more than 3% on any trace (1 ch): so far there is no
   sign that adapting *within* a trace pays off. Only the look-ahead oracle (C3) can tell.
+
+## 2026-12-20 — C2: directed tests of the row-closure policies
+
+**New code.** Ramulator (`~/ramulator2`, backed up in `ramulator_patches/ramulator2/`): an
+`on_arrive(req)` hook on the row-policy interface (called when a demand request is buffered)
+and a new policy `PredCAP` (`pred_cap.cpp`) with modes a0 (A0 re-implemented, for logging),
+a1 (two 2-bit counters per bank, P4 and P8, judged by the next request to the bank in
+ARRIVAL order) and a2 (A0 with the plan's two rule changes); optional per-close log.
+`run_one.py`: policies `PA0`, `PA1`, `PA2` (+ `_lo_hi`), `--policy-log`; per-channel policy
+counters are now summed (before, every channel wrote the same file, so older multi-channel
+`pol_*` columns hold one channel only; headline numbers are unaffected).
+Check (`sim/verify_predcap.py`, 64 runs on B8 / C0 traces): rebuilt AdaptiveCAP reproduces B8
+exactly, PA0 == AdaptiveCAP, PA1_4_4 == PA2_4_4 == CAP4 (C0); **64/64 identical**. Old
+binaries kept as `libramulator.so.bak-20261220` and `_ramulator.so.bak-20261220`.
+
+**C2** (`sim/c2_directed.py`, results `results/partC_row_predictors/c2_directed_tests/`, 88 runs,
+5 s). Single bank, fresh row per run, 64 repetitions per motif, 16 padding runs at the end.
+Each run classified from the close log: exact (one activation, policy closed it at its end),
+late (left open until the next row forced it), split (closed too early, reopened). Checks:
+PredCAP fixed caps == ClosedCAP 24/24, rows closed in trace order, 0 unclassified runs.
+
+| test | CAP16 | A0 | A1 | A2 | A0-2 | (cycles vs best policy) |
+|---|---|---|---|---|---|---|
+| stable 4 / 8 / 16 | 1.00 / 1.00 / 1.00 | 1.00 / 1.02 / 1.03 | 1.00 / 1.00 / 1.00 | 1.00 / 1.54 / 1.49 | 1.00 / 1.54 / 1.04 | |
+| disturbance | 1.00 | 1.01 | 1.00 | 1.54 | 1.01 | |
+| alternating 4,16 | 1.00 | 1.57 | 1.01 | 1.58 | 1.45 | |
+| phase shift | 1.00 | 1.01 | 1.00 | 1.23 | 1.02 | |
+| loop 12 | 1.00 | 1.50 | 1.00 | 1.51 | 1.51 | |
+| random 4/8/16 | 1.00 | 1.25 | 1.08 | 1.41 | 1.25 | |
+
+Phase shift, runs until 3 exact closes in a row after a switch (32 = never): A0 0.6 (4->16) /
+31.5 (16->4); A1 1.0 / 1.0; A2 32 / 1.1; CAP16 0.1 / 32.
+
+- **A1 behaves as designed**: exact from the first repetition on stable 4, 8 and 16; adapts in
+  one run both ways; never splits a 12-run (picks cap 16); one short run does not disturb it.
+- **A0 never comes back down** (16->4 lag 31.5 of 32): early closes below half the cap are
+  ignored and confirmations count only at the lowest level. This is the over-promotion C1 found
+  on real traces. A0 also splits every 12-run (stuck at cap 8) and every 16 in 4,16 alternation.
+- **A2 as specified is broken**: stuck at cap 4-8, splits every 8- and 16-run. The leftover
+  fragment of a split run (closed by the next row's conflict) counts as "the run ended early"
+  and votes down, cancelling the premature-close vote up. Fix to test: no down-vote for an
+  early close of a reopened fragment (call it A2r).
+- **A0-2 cannot learn 8** (splits every 8-run): with its 2/4/8/16 ladder the half-cap rule
+  cancels the up-vote at cap 4. Explains part of its ~2% loss in C1.
+- A1 and A1-2 are identical here (all runs >= 4); A1-2 matters for random reads (C3).
+- Caveat: one bank and one stream, so holding a row open costs almost nothing and CAP16 has the
+  best cycles everywhere. C2 tests what each policy learns, not bandwidth; that is C3.
+- Not run (gated on C3, as planned): periodic, gradual, across-bank and mixed tests.

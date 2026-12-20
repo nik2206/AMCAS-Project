@@ -15,6 +15,10 @@ Row policies:
               adaptive_cap.cpp in ~/ramulator2): per-bank cap on the ladder
               4 / 8 / 16, trained on premature and early closes
   Adaptive<lo>_<hi>  the same with caps lo and hi
+  PA0 / PA1 / PA2[_<lo>_<hi>]  Part C PredCAP (pred_cap.cpp in ~/ramulator2): PA0 = A0
+              re-implemented (identical to Adaptive), PA1 = A1 (two 2-bit counters per bank,
+              trained on the next request in arrival order), PA2 = A2 (A0 with two rule
+              changes). --policy-log writes one line per row close.
   RAdaptive[<lo>_<hi>]  region-aware AdaptiveCAP (B4e): rows in the trace's weight
               regions close after 4 accesses and do not train; the rest as Adaptive
 
@@ -102,7 +106,7 @@ def weight_rows(trace, dram, channels):
     return ",".join(out)
 
 
-def make_policy(name, stats_path="", wrows=""):
+def make_policy(name, stats_path="", wrows="", log_path=""):
     if name in POLICIES:
         return POLICIES[name]()
     if name.startswith("RAdaptive"):
@@ -116,10 +120,21 @@ def make_policy(name, stats_path="", wrows=""):
         caps = name[len("Adaptive"):]
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
         return ramulator.row_policy.AdaptiveCAP(cap_lo=lo, cap_hi=hi, stats_path=stats_path)
+    if name[:3] in ("PA0", "PA1", "PA2"):  # Part C PredCAP (pred_cap.cpp): PA1, PA1_2_16, ...
+        caps = name[3:].lstrip("_")
+        lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
+        return ramulator.row_policy.PredCAP(mode="a" + name[2], cap_lo=lo, cap_hi=hi,
+                                            stats_path=stats_path, log_path=log_path)
     raise SystemExit(f"unknown policy {name}")
 
 # Counters reported by AdaptiveCAP (see adaptive_cap.cpp finalize()).
 POLICY_STATS = ["policy_close_by_level", "premature", "confirmed", "early_close", "banks_by_level_at_end"]
+# Extra counters reported by PredCAP (pred_cap.cpp finalize()); per boundary values joined by "|".
+PRED_STATS = ["pred_n", "pred_correct", "pred_cont", "pred_discarded", "fifo_left"]
+
+
+def is_stateful(policy):
+    return "Adaptive" in policy or policy[:3] in ("PA0", "PA1", "PA2")
 
 # Per-controller counters that are summed across channels.
 SUM_KEYS = [
@@ -148,7 +163,7 @@ def check_trace(trace, dram, mapper, channels=1):
         raise SystemExit(f"{trace} is remapped for {meta.get('remap_channels', 1)} channel(s), run asks for {channels}")
 
 
-def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1):
+def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1, policy_log=""):
     check_trace(trace, dram, mapper, channels)
     if mapper not in dram_model.BASELINES and dram not in ("hbm3", "lpddr5", "ddr5"):
         raise SystemExit("candidate mappers are only modelled for HBM3, LPDDR5 and DDR5")
@@ -156,7 +171,7 @@ def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1)
         raise SystemExit("LPDDR5 / DDR5 candidates are modelled for one channel only")
     native = mapper if mapper in dram_model.BASELINES else "RoBaRaCoCh"
     # AdaptiveCAP writes its counters here at finalize (unique per trace/mapper/policy).
-    stats_path = f"{trace}.{mapper}.{policy}.policy_stats.json" if "Adaptive" in policy else ""
+    stats_path = f"{trace}.{mapper}.{policy}.policy_stats.json" if is_stateful(policy) else ""
     wrows = weight_rows(trace, dram, channels) if policy.startswith("RAdaptive") else ""
     d = DRAMS[dram]
     ctrls = [
@@ -164,10 +179,11 @@ def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1)
             dram=d["make_dram"](),
             scheduler=ramulator.scheduler.FRFCFS(),
             refresh_manager=d["refresh"](),
-            row_policy=make_policy(policy, stats_path, wrows),
+            row_policy=make_policy(policy, f"{stats_path}.ch{i}" if stats_path and channels > 1 else stats_path,
+                                   wrows, f"{policy_log}.ch{i}" if policy_log and channels > 1 else policy_log),
             addr_mapper=getattr(ramulator.addr_mapper, native)(),
         )
-        for _ in range(channels)
+        for i in range(channels)
     ]
     mem = ramulator.memory_system.GenericDRAM(
         clock_ratio=1,
@@ -208,12 +224,31 @@ def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1)
         "wall_s": round(wall, 2),
     }
     # Policy counters: always present so every CSV row has the same columns.
-    out.update({f"pol_{k}": "" for k in POLICY_STATS})
-    if stats_path and os.path.exists(stats_path):
-        with open(stats_path) as f:
-            out.update({f"pol_{k}": v for k, v in json.loads(f.read()).items()})
-        os.remove(stats_path)
+    out.update({f"pol_{k}": "" for k in POLICY_STATS + PRED_STATS})
+    if stats_path:
+        out.update({f"pol_{k}": v for k, v in read_policy_stats(stats_path, channels).items()})
     return out
+
+
+def read_policy_stats(stats_path, channels):
+    """Sum the policy counters over channels (one file per channel when channels > 1).
+    Numbers add; "a|b|c" strings add element-wise. Until 2026-12-20 every channel wrote
+    the same file, so older multi-channel pol_* columns hold one channel only."""
+    paths = [f"{stats_path}.ch{i}" for i in range(channels)] if channels > 1 else [stats_path]
+    tot = {}
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        with open(path) as f:
+            for k, v in json.loads(f.read()).items():
+                if isinstance(v, str):
+                    vals = [int(x) for x in v.split("|")]
+                    old = [int(x) for x in tot[k].split("|")] if k in tot else [0] * len(vals)
+                    tot[k] = "|".join(str(a + b) for a, b in zip(old, vals))
+                else:
+                    tot[k] = tot.get(k, 0) + v
+        os.remove(path)
+    return tot
 
 
 def main(argv=None):
@@ -223,9 +258,10 @@ def main(argv=None):
     p.add_argument("--mapper", default="RoBaRaCoCh", choices=MAPPERS)
     p.add_argument("--policy", default="Open", help="Open, Closed, ClosedCAP<n>, Adaptive, Adaptive<lo>_<hi>")
     p.add_argument("--channels", type=int, default=1)
+    p.add_argument("--policy-log", default="", help="PredCAP only: write one line per row close here")
     args = p.parse_args(argv)
 
-    res = simulate(args.trace, args.dram, args.mapper, args.policy, args.channels)
+    res = simulate(args.trace, args.dram, args.mapper, args.policy, args.channels, args.policy_log)
     # Ramulator logs to stdout, so mark the result line for the sweep to find.
     print("RESULT " + json.dumps(res))
     sys.stdout.flush()

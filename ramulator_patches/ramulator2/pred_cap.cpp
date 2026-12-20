@@ -1,0 +1,434 @@
+#include <algorithm>
+#include <deque>
+#include <fstream>
+#include <initializer_list>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include <fmt/format.h>
+#include <fmt/ranges.h>
+
+#include "ramulator/base/param.h"
+#include "ramulator/controller/controller_base.h"
+#include "ramulator/controller/rowpolicy/i_row_policy.h"
+
+namespace Ramulator {
+
+// Predictive CAP row policies (AMCAS project, Part C). ClosedCAP with a per-bank cap on
+// the doubling ladder cap_lo, 2*cap_lo, ..., cap_hi (L = log2(cap_hi/cap_lo) steps).
+// Closing mechanics (RD -> RDA upgrade, PREpb injection) are those of ClosedCAP and
+// AdaptiveCAP. Modes:
+//
+//   a0  Exact re-implementation of AdaptiveCAP (adaptive_cap.cpp): one counter
+//       c in [0, 2L+1] per bank, level = c/2. Up when a cap close is followed by an ACT
+//       to the same row; down when a lowest-level cap close is followed by a different
+//       row; down when a row is closed early after at least half its cap (level > 0).
+//       Exists so A0's decisions can be logged; checked against AdaptiveCAP.
+//
+//   a2  a0 with two rule changes (run plan v2): a lowest-level cap close followed by a
+//       different row holds the counter (no down), and every early close moves it down.
+//
+//   a1  One 2-bit counter per bank and boundary (P at cap_lo, 2*cap_lo, ...; L counters).
+//       The bank's cap is the first boundary whose counter predicts "close" (state < 2),
+//       else cap_hi. When a row reaches a boundary that is consulted, the prediction is
+//       recorded and judged by the next request to this bank in ARRIVAL order: the oldest
+//       unserved request already buffered, or else the next one to arrive. Same row ->
+//       "continue" was right (+1); different row -> "close" was right (-1). The label does
+//       not depend on the decision, unlike the order FR-FCFS serves requests in.
+//       Predictions still open at an all-bank close or at the end are discarded.
+//
+// With cap_lo == cap_hi every mode is exactly ClosedCAP(cap_lo).
+// log_path, if set, gets one line per row close: clk,bank,row,accesses,cap,reason
+// (reason: cap = closed by the policy at its cap, early = closed before the cap,
+// ab = all-bank close).
+class PredCAPRowPolicy : public IRowPolicy, public Implementation {
+  RAMULATOR_REGISTER_IMPLEMENTATION(IRowPolicy, PredCAPRowPolicy, "PredCAP")
+
+  ControllerBase* m_ctrl = nullptr;
+  DRAMDevice* m_device = nullptr;
+  const DRAMSpec* m_spec = nullptr;
+
+  std::string m_mode_str = "a1";
+  int m_mode = 1;  // 0 = a0, 1 = a1, 2 = a2
+  int m_cap_lo = 4;
+  int m_cap_hi = 16;
+  int m_ctr_init = 1;
+  int m_p_init = 1;
+  std::string m_stats_path;
+  std::string m_log_path;
+  std::ofstream m_log;
+
+  int m_levels = 0;  // L
+  int m_ctr_max = 1;
+  int m_row_level = -1;
+  int m_col_level = -1;
+  int m_cmd_prepb = -1;
+  int m_cmd_rd = -1;
+  int m_cmd_wr = -1;
+  int m_cmd_rda = -1;
+  int m_cmd_wra = -1;
+  bool m_has_ap = false;
+
+  // Shared per flat-bank state
+  std::vector<int> m_col_accesses;
+  std::vector<bool> m_prepb_injected;
+  std::vector<int> m_open_row;
+  // a0 / a2
+  std::vector<int> m_ctr;
+  std::vector<int> m_closed_row;
+  std::vector<bool> m_pending;
+  std::vector<bool> m_pending_lo;
+  // a1: per (bank, boundary) counter and open prediction; per-bank arrival FIFO
+  struct Pred {
+    bool valid = false;
+    int row = -1;
+    bool cont = false;
+  };
+  std::vector<int> m_p;
+  std::vector<Pred> m_pred;
+  std::vector<std::deque<std::pair<int, int>>> m_fifo;  // (row, col) of unserved requests
+
+  // Statistics
+  std::vector<size_t> m_s_policy_close;  // per level
+  size_t m_s_premature = 0;
+  size_t m_s_confirmed = 0;
+  size_t m_s_early_close = 0;
+  std::vector<size_t> m_s_pred_n;        // per boundary
+  std::vector<size_t> m_s_pred_correct;  // per boundary
+  std::vector<size_t> m_s_pred_cont;     // per boundary: predictions of "continue"
+  size_t m_s_pred_discarded = 0;
+
+  int ctr_level(int bank) const { return m_ctr[bank] >> 1; }
+
+  int cap_of(int bank) const {
+    if (m_mode != 1) {
+      return m_cap_lo << ctr_level(bank);
+    }
+    for (int b = 0; b < m_levels; b++) {
+      if (m_p[bank * m_levels + b] < 2) {
+        return m_cap_lo << b;
+      }
+    }
+    return m_cap_hi;
+  }
+
+  int level_of_cap(int cap) const {
+    int l = 0;
+    while ((m_cap_lo << l) < cap) {
+      l++;
+    }
+    return l;
+  }
+
+  void init() override {
+    m_ctrl = cast_parent<ControllerBase>();
+    m_device = &m_ctrl->m_device;
+    m_spec = m_device->m_spec;
+    RAMULATOR_PARSE_PARAM(m_mode_str, std::string, "mode").default_val("a1");
+    RAMULATOR_PARSE_PARAM(m_cap_lo, int, "cap_lo").default_val(4);
+    RAMULATOR_PARSE_PARAM(m_cap_hi, int, "cap_hi").default_val(16);
+    RAMULATOR_PARSE_PARAM(m_ctr_init, int, "ctr_init").default_val(1);
+    RAMULATOR_PARSE_PARAM(m_p_init, int, "p_init").default_val(1);
+    RAMULATOR_PARSE_PARAM(m_stats_path, std::string, "stats_path").default_val("");
+    RAMULATOR_PARSE_PARAM(m_log_path, std::string, "log_path").default_val("");
+    if (m_mode_str == "a0") {
+      m_mode = 0;
+    } else if (m_mode_str == "a1") {
+      m_mode = 1;
+    } else if (m_mode_str == "a2") {
+      m_mode = 2;
+    } else {
+      throw std::runtime_error("PredCAP: mode must be a0, a1 or a2");
+    }
+    if (m_cap_lo < 1 || m_cap_hi < m_cap_lo) {
+      throw std::runtime_error("PredCAP: need 1 <= cap_lo <= cap_hi");
+    }
+    while ((m_cap_lo << m_levels) < m_cap_hi) {
+      m_levels++;
+    }
+    if ((m_cap_lo << m_levels) != m_cap_hi) {
+      throw std::runtime_error("PredCAP: cap_hi must be cap_lo times a power of two");
+    }
+    if (m_p_init < 0 || m_p_init > 3) {
+      throw std::runtime_error("PredCAP: p_init must be 0..3");
+    }
+    m_ctr_max = 2 * m_levels + 1;
+    m_ctr_init = std::min(m_ctr_init, m_ctr_max);
+    if (m_ctr_init < 0) {
+      throw std::runtime_error("PredCAP: ctr_init out of range");
+    }
+    m_s_policy_close.assign(m_levels + 1, 0);
+    m_s_pred_n.assign(std::max(m_levels, 1), 0);
+    m_s_pred_correct.assign(std::max(m_levels, 1), 0);
+    m_s_pred_cont.assign(std::max(m_levels, 1), 0);
+
+    auto find_command = [&](std::initializer_list<const char*> names, bool required) {
+      for (const char* name : names) {
+        if (m_spec->has_command(name)) {
+          return m_spec->get_command_id(name);
+        }
+      }
+      if (required) {
+        throw std::runtime_error("PredCAP: DRAM standard does not define required RD/WR commands");
+      }
+      return -1;
+    };
+
+    m_row_level = m_spec->get_level_id("Row");
+    m_col_level = m_spec->get_level_id("Column");
+    m_cmd_prepb = m_spec->get_command_id("PREpb");
+    m_cmd_rd = find_command({"RD", "RD_S"}, true);
+    m_cmd_wr = find_command({"WR", "WR_S"}, true);
+    m_cmd_rda = find_command({"RDA", "RDA_S"}, false);
+    m_cmd_wra = find_command({"WRA", "WRA_S"}, false);
+    m_has_ap = (m_cmd_rda != -1 && m_cmd_wra != -1);
+
+    int num_banks = static_cast<int>(m_device->m_bank_nodes.size());
+    m_col_accesses.assign(num_banks, 0);
+    m_prepb_injected.assign(num_banks, false);
+    m_open_row.assign(num_banks, -1);
+    m_ctr.assign(num_banks, m_ctr_init);
+    m_closed_row.assign(num_banks, -1);
+    m_pending.assign(num_banks, false);
+    m_pending_lo.assign(num_banks, false);
+    m_p.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), m_p_init);
+    m_pred.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), Pred{});
+    m_fifo.assign(num_banks, {});
+
+    if (!m_log_path.empty()) {
+      m_log.open(m_log_path);
+      m_log << "clk,bank,row,accesses,cap,reason\n";
+    }
+  }
+
+  int bank_of(const Request& req) const {
+    if (req.addr_vec.empty()) {
+      return -1;
+    }
+    int bank = m_device->get_flat_bank_id(req.addr_vec);
+    return (bank >= 0 && bank < static_cast<int>(m_col_accesses.size())) ? bank : -1;
+  }
+
+  // a1: judge prediction (bank, b) with the row of the next request in arrival order.
+  void resolve(int bank, int b, int next_row) {
+    Pred& pr = m_pred[bank * m_levels + b];
+    bool same = (next_row == pr.row);
+    int& p = m_p[bank * m_levels + b];
+    m_s_pred_n[b]++;
+    if (pr.cont == same) {
+      m_s_pred_correct[b]++;
+    }
+    p = same ? std::min(p + 1, 3) : std::max(p - 1, 0);
+    pr.valid = false;
+  }
+
+  void log_close(int bank, int row, int acc, int cap, const char* reason) {
+    if (m_log.is_open()) {
+      m_log << m_ctrl->m_clk << ',' << bank << ',' << row << ',' << acc << ',' << cap << ',' << reason << '\n';
+    }
+  }
+
+  void on_arrive(const Request& req) override {
+    if (m_mode != 1) {
+      return;
+    }
+    int bank = bank_of(req);
+    if (bank < 0) {
+      return;
+    }
+    int row = req.addr_vec[m_row_level];
+    if (m_fifo[bank].empty()) {  // open predictions wait only when nothing was buffered
+      for (int b = 0; b < m_levels; b++) {
+        if (m_pred[bank * m_levels + b].valid) {
+          resolve(bank, b, row);
+        }
+      }
+    }
+    m_fifo[bank].emplace_back(row, req.addr_vec[m_col_level]);
+  }
+
+  void try_upgrade_command(Request& req) override {
+    if (!m_has_ap) {
+      return;
+    }
+    int bank = bank_of(req);
+    if (bank < 0 || m_col_accesses[bank] < cap_of(bank)) {
+      return;
+    }
+    if (req.command == m_cmd_rd && m_ctrl->check_timing(m_cmd_rda, req.addr_vec)) {
+      req.command = m_cmd_rda;
+      req.final_command = m_cmd_rda;
+    } else if (req.command == m_cmd_wr && m_ctrl->check_timing(m_cmd_wra, req.addr_vec)) {
+      req.command = m_cmd_wra;
+      req.final_command = m_cmd_wra;
+    }
+  }
+
+  void on_issue(const Request& req) override {
+    const auto& meta = m_spec->command_meta[req.command];
+
+    if (meta.is_opening) {
+      int bank = bank_of(req);
+      if (bank >= 0) {
+        int row = req.addr_vec[m_row_level];
+        if (m_mode != 1 && m_pending[bank]) {
+          if (row == m_closed_row[bank]) {
+            m_ctr[bank] = std::min(m_ctr[bank] + 1, m_ctr_max);
+            m_s_premature++;
+          } else if (m_pending_lo[bank]) {
+            if (m_mode == 0) {
+              m_ctr[bank] = std::max(m_ctr[bank] - 1, 0);
+            }
+            m_s_confirmed++;
+          }
+          m_pending[bank] = false;
+        }
+        m_open_row[bank] = row;
+      }
+    }
+
+    // A served request leaves the arrival FIFO (RD/WR/RDA/WRA all serve one).
+    if (meta.is_accessing && m_mode == 1) {
+      int bank = bank_of(req);
+      if (bank >= 0) {
+        auto& q = m_fifo[bank];
+        int row = req.addr_vec[m_row_level], col = req.addr_vec[m_col_level];
+        for (auto it = q.begin(); it != q.end(); ++it) {
+          if (it->first == row && it->second == col) {
+            q.erase(it);
+            break;
+          }
+        }
+      }
+    }
+
+    if (meta.is_closing) {
+      bool per_bank = (req.command == m_cmd_prepb || req.command == m_cmd_rda || req.command == m_cmd_wra);
+      m_device->for_each_target_bank(req.command, req.addr_vec, [&](int id) {
+        if (per_bank && m_open_row[id] != -1) {
+          int cap = cap_of(id);
+          int lvl = level_of_cap(cap);
+          if (m_col_accesses[id] >= cap) {
+            m_s_policy_close[lvl]++;
+            log_close(id, m_open_row[id], m_col_accesses[id], cap, "cap");
+            if (m_mode != 1) {
+              m_closed_row[id] = m_open_row[id];
+              m_pending[id] = true;
+              m_pending_lo[id] = lvl == 0;
+            }
+          } else {
+            log_close(id, m_open_row[id], m_col_accesses[id], cap, "early");
+            if (m_mode == 0) {
+              if (lvl > 0 && m_col_accesses[id] >= (cap >> 1)) {
+                m_ctr[id] = std::max(m_ctr[id] - 1, 0);
+                m_s_early_close++;
+              }
+            } else if (m_mode == 2) {
+              m_ctr[id] = std::max(m_ctr[id] - 1, 0);
+              m_s_early_close++;
+            } else {
+              m_s_early_close++;
+            }
+            m_pending[id] = false;
+          }
+        } else if (!per_bank) {
+          if (m_open_row[id] != -1) {
+            log_close(id, m_open_row[id], m_col_accesses[id], cap_of(id), "ab");
+          }
+          m_pending[id] = false;
+          if (m_mode == 1) {
+            for (int b = 0; b < m_levels; b++) {
+              Pred& pr = m_pred[id * m_levels + b];
+              if (pr.valid) {
+                pr.valid = false;
+                m_s_pred_discarded++;
+              }
+            }
+          }
+        }
+        m_col_accesses[id] = 0;
+        m_prepb_injected[id] = false;
+        m_open_row[id] = -1;
+      });
+    }
+
+    if (meta.is_accessing && !meta.is_closing) {
+      int bank = bank_of(req);
+      if (bank >= 0) {
+        int acc = ++m_col_accesses[bank];
+        if (m_mode == 1 && m_open_row[bank] != -1) {
+          // Boundary b is reached at access cap_lo << b; it is consulted only if every
+          // earlier boundary predicted "continue" (i.e. the current cap is at least it).
+          for (int b = 0; b < m_levels; b++) {
+            if (acc == (m_cap_lo << b) && cap_of(bank) >= acc) {
+              Pred& pr = m_pred[bank * m_levels + b];
+              if (pr.valid) {  // an older prediction was never resolved: drop it
+                m_s_pred_discarded++;
+              }
+              pr.valid = true;
+              pr.row = m_open_row[bank];
+              pr.cont = m_p[bank * m_levels + b] >= 2;
+              if (pr.cont) {
+                m_s_pred_cont[b]++;
+              }
+              if (!m_fifo[bank].empty()) {
+                resolve(bank, b, m_fifo[bank].front().first);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  void pre_schedule() override {
+    for (int i = 0; i < static_cast<int>(m_col_accesses.size()); i++) {
+      if (m_col_accesses[i] < cap_of(i) || m_prepb_injected[i]) {
+        continue;
+      }
+      AddrVec_t addr(m_spec->level_count, -1);
+      for (auto* n = m_device->m_bank_nodes[i]; n; n = n->m_parent_node) {
+        addr[n->m_level] = n->m_node_id;
+      }
+      if (!m_ctrl->check_timing(m_cmd_prepb, addr)) {
+        continue;
+      }
+      Request req(std::move(addr), Request::Cmd, m_cmd_prepb);
+      if (m_ctrl->priority_send(req)) {
+        m_prepb_injected[i] = true;
+      }
+    }
+  }
+
+  void finalize() override {
+    if (m_log.is_open()) {
+      m_log.close();
+    }
+    if (m_stats_path.empty()) {
+      return;
+    }
+    for (const auto& pr : m_pred) {
+      if (pr.valid) {
+        m_s_pred_discarded++;
+      }
+    }
+    std::vector<int> banks_at(m_levels + 1, 0);
+    size_t fifo_left = 0;
+    for (int i = 0; i < static_cast<int>(m_col_accesses.size()); i++) {
+      banks_at[level_of_cap(cap_of(i))]++;
+      fifo_left += m_fifo[i].size();
+    }
+    std::ofstream out(m_stats_path);
+    out << fmt::format(
+        "{{\"policy_close_by_level\": \"{}\", \"premature\": {}, \"confirmed\": {}, \"early_close\": {}, "
+        "\"banks_by_level_at_end\": \"{}\", \"pred_n\": \"{}\", \"pred_correct\": \"{}\", "
+        "\"pred_cont\": \"{}\", \"pred_discarded\": {}, \"fifo_left\": {}}}\n",
+        fmt::join(m_s_policy_close, "|"), m_s_premature, m_s_confirmed, m_s_early_close, fmt::join(banks_at, "|"),
+        fmt::join(m_s_pred_n, "|"), fmt::join(m_s_pred_correct, "|"), fmt::join(m_s_pred_cont, "|"),
+        m_s_pred_discarded, fifo_left);
+  }
+};
+
+}  // namespace Ramulator

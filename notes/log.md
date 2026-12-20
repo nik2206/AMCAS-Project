@@ -1719,3 +1719,35 @@ weight tiles (~300 B runs); the synthetic and logged-routing expert traffic is
 long sequential streams, where KVX128 is already ~6× the oracle and a longer or
 spread run costs. A weight layout chosen per kernel shape (tile vs stream) is
 future work; it would need tile-shaped weight traces to judge fairly.
+
+## 2026-12-20 — Part C starts. C0: CAP4 equivalence check; C1: headroom from existing data
+
+Plan: `KVX128_AdaptiveCAP_Run_Plan.docx` (v2). Terms: BPT = best-per-trace
+baseline (the old "oracle"); "oracle" now means only a true upper bound.
+
+**C0** (`configs/c0_cap4_check.yaml`, results `results/partC_row_predictors/c0_cap4_equivalence_check/`,
+`analysis/c0_cap4_check.py`). 41 traces x seed 33 x {KVX128, MOP4CLXOR} x {1, 16} ch x
+{ClosedCAP4, Adaptive4_4} = 328 runs, 0 failed, ~10 min. **PASS**: all 164 pairs identical
+(row hits, misses, conflicts, cycles, bandwidth, latency). AdaptiveCAP's code path adds no
+side effects; new policies built on it are comparable with CAP4. Also in Phase 0: sweep.py
+now rejects duplicate entries on any axis; ramulator_patches/ already matched both builds.
+
+**C1** (`analysis/c1_headroom.py`, results `results/partC_row_predictors/c1_headroom_existing_data/`,
+no new runs). KVX128 + A0 vs the best fixed policy picked per trace (Level 1 policy oracle):
+
+| data | lock step | 2% drift | all | traces fixed > A0 by 3% | traces A0 > fixed by 3% |
+|---|---|---|---|---|---|
+| B4b 1 ch, 41 traces, s3-5 | 1.026 | 1.016 | 1.022 | 7 | 0 |
+| B2 1 ch, 25 traces, s0-2 | 1.023 | – | 1.023 | 5 | 1 |
+| B4d 16 ch (only CAP4 available) | 0.987 | 1.009 | 0.996 | 2 | 2 |
+
+- Average Level 1 headroom is small (~2%) and reproduces across seed sets, but it is
+  concentrated: a0_rand 1.35x (Closed; A0's lowest cap of 4 is too high, A0-2 gets 1.45x),
+  a3_B4_whole 1.12x, a5_serial_B1 1.08x, a4_e8k2_t16 drift 1.06x (all CAP4), a1_c4K 1.06x (CAP8).
+- Cause on the CAP4 traces: over-promotion. 18-36% of A0's cap closes are "premature"
+  (the same row reopens next; median over traces 2%), so A0 votes banks up to cap 8/16, but
+  holding rows longer costs other streams more (151k early conflict closes on a3_B4_whole).
+  Banks end spread over all levels (e.g. 32|0|32, 7|2|55): the reopen signal ignores the
+  cost of holding the row. A training-rule problem, which A1/A2 and the arrival-order label target.
+- A0 never beats the best fixed cap by more than 3% on any trace (1 ch): so far there is no
+  sign that adapting *within* a trace pays off. Only the look-ahead oracle (C3) can tell.

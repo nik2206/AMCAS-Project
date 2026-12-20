@@ -1,0 +1,373 @@
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a1_c256_s33_r32.trace: {'requests': 1000000, 'unique_lines': 890232, 'span_bytes': 268434432, 'avg_run_lines': 4.000016000064}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a2_b16_scattered_per_head_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268008960, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a2_b32_scattered_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268042240, 'avg_run_lines': 1023.5414534288639}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a1_c4K_s33_r32.trace: {'requests': 1000000, 'unique_lines': 890560, 'span_bytes': 268349440, 'avg_run_lines': 64.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a2_b32_scattered_per_head_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268041984, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a2_b8_scattered_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268124160, 'avg_run_lines': 255.9508574353724}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B64_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B16_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268009472, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B64_whole_i256_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B4_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 267878400, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a2_b16_scattered_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267681792, 'avg_run_lines': 511.77072671443193}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a0_rand_s33_r32.trace: {'requests': 1000000, 'unique_lines': 889975, 'span_bytes': 268435264, 'avg_run_lines': 1.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B16_per_head_i256_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268009216, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a0_seq_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268435456, 'avg_run_lines': 500000.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B1_ctx1K_s33_r32.trace: {'requests': 1000000, 'unique_lines': 352848, 'span_bytes': 160432128, 'avg_run_lines': 17.029972752043598}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B64_ctx1K_s33_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B64_per_head_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108608, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B16_ctx1K_s33_r32.trace: {'requests': 1000000, 'unique_lines': 470480, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_overlap_B16_ctx1K_s33_r32.trace: {'requests': 1000000, 'unique_lines': 471024, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e64k8_t4_zipf_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 259407872, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e8k2_t16_uniform_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 244023296, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e64k8_t16_uniform_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265307136, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e8k2_t1_uniform_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 65554432, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B16_ctx1K_i256_s33_r32.trace: {'requests': 1000000, 'unique_lines': 470476, 'span_bytes': 160432128, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B16_ctx8K_s33_r32.trace: {'requests': 1000000, 'unique_lines': 909312, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B4_whole_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 267878400, 'avg_run_lines': 16.0274389755261}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B64_whole_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B16_per_head_i256_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268009216, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B64_per_head_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108608, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B64_whole_i256_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 67108864, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B16_ctx1K_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 470480, 'span_bytes': 160432128, 'avg_run_lines': 16.000512016384523}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B1_ctx1K_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 352848, 'span_bytes': 160432128, 'avg_run_lines': 17.036065350346686}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e64k8_t4_zipf_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 259438592, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e8k2_t1_uniform_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 65883136, 'avg_run_lines': 16.166057745158266}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e8k2_t16_uniform_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 244003840, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a3_B16_whole_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268009472, 'avg_run_lines': 16.00153614747016}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_overlap_B16_ctx1K_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 471024, 'span_bytes': 160432128, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B64_ctx1K_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 671744, 'span_bytes': 160432128, 'avg_run_lines': 16.000256004096066}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a4_e64k8_t16_uniform_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 265300992, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B16_ctx1K_i256_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 470480, 'span_bytes': 160432128, 'avg_run_lines': 4.000144005184187}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c0/a5_serial_B16_ctx8K_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 909312, 'span_bytes': 160432128, 'avg_run_lines': 16.000256004096066}
+[c0] remapping 82 traces for candidate mappers
+[c0] 328 runs to do, 0 already done, 14 parallel
+  [1/328] a0_seq s33 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33674
+  [2/328] a0_seq s33 MOP4CLXOR   Adaptive4_4 hit=0.748 conf=0.002 bw=537761
+  [3/328] a0_seq s33 KVX128      ClosedCAP4 hit=0.764 conf=0.005 bw=388483
+  [4/328] a0_seq s33 KVX128      Adaptive4_4 hit=0.764 conf=0.005 bw=388483
+  [5/328] a0_seq s33 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=537761
+  [6/328] a0_seq s33 MOP4CLXOR   Adaptive4_4 hit=0.748 conf=0.002 bw=33674
+  [7/328] a0_seq s33 KVX128      ClosedCAP4 hit=0.767 conf=0.006 bw=25773
+  [8/328] a0_rand s33 KVX128      ClosedCAP4 hit=0.471 conf=0.474 bw=15929
+  [9/328] a0_rand s33 KVX128      Adaptive4_4 hit=0.471 conf=0.474 bw=15929
+  [10/328] a0_seq s33 KVX128      Adaptive4_4 hit=0.767 conf=0.006 bw=25773
+  [11/328] a0_rand s33 KVX128      ClosedCAP4 hit=0.004 conf=0.954 bw=168158
+  [12/328] a0_rand s33 MOP4CLXOR   ClosedCAP4 hit=0.004 conf=0.954 bw=168297
+  [13/328] a0_rand s33 KVX128      Adaptive4_4 hit=0.004 conf=0.954 bw=168158
+  [14/328] a0_rand s33 MOP4CLXOR   ClosedCAP4 hit=0.000 conf=0.967 bw=12040
+  [15/328] a1_c256 s33 KVX128      ClosedCAP4 hit=0.740 conf=0.010 bw=26457
+  [16/328] a1_c256 s33 KVX128      Adaptive4_4 hit=0.740 conf=0.010 bw=26457
+  [17/328] a1_c256 s33 MOP4CLXOR   ClosedCAP4 hit=0.472 conf=0.476 bw=16855
+  [18/328] a0_rand s33 MOP4CLXOR   Adaptive4_4 hit=0.000 conf=0.967 bw=12040
+  [19/328] a1_c4K s33 KVX128      ClosedCAP4 hit=0.739 conf=0.010 bw=423335
+  [20/328] a1_c4K s33 KVX128      Adaptive4_4 hit=0.746 conf=0.019 bw=27774
+  [21/328] a1_c256 s33 KVX128      ClosedCAP4 hit=0.004 conf=0.959 bw=182423
+  [22/328] a1_c256 s33 KVX128      Adaptive4_4 hit=0.004 conf=0.959 bw=182423
+  [23/328] a1_c256 s33 MOP4CLXOR   Adaptive4_4 hit=0.472 conf=0.476 bw=16855
+  [24/328] a0_rand s33 MOP4CLXOR   Adaptive4_4 hit=0.004 conf=0.954 bw=168297
+  [25/328] a1_c4K s33 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=32405
+  [26/328] a1_c4K s33 KVX128      Adaptive4_4 hit=0.739 conf=0.010 bw=423335
+  [27/328] a1_c256 s33 MOP4CLXOR   ClosedCAP4 hit=0.004 conf=0.959 bw=182390
+  [28/328] a1_c4K s33 KVX128      ClosedCAP4 hit=0.746 conf=0.019 bw=27774
+  [29/328] a1_c256 s33 MOP4CLXOR   Adaptive4_4 hit=0.004 conf=0.959 bw=182390
+  [30/328] a1_c4K s33 MOP4CLXOR   ClosedCAP4 hit=0.475 conf=0.473 bw=272008
+  [31/328] a1_c4K s33 MOP4CLXOR   Adaptive4_4 hit=0.744 conf=0.006 bw=32405
+  [32/328] a2_b8_scattered_whole s33 KVX128      ClosedCAP4 hit=0.765 conf=0.007 bw=25269
+  [33/328] a2_b8_scattered_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.746 conf=0.004 bw=34035
+  [34/328] a2_b8_scattered_whole s33 KVX128      Adaptive4_4 hit=0.765 conf=0.007 bw=25269
+  [35/328] a2_b8_scattered_whole s33 KVX128      ClosedCAP4 hit=0.730 conf=0.019 bw=356937
+  [36/328] a1_c4K s33 MOP4CLXOR   Adaptive4_4 hit=0.475 conf=0.473 bw=272008
+  [37/328] a2_b8_scattered_whole s33 KVX128      Adaptive4_4 hit=0.730 conf=0.019 bw=356937
+  [38/328] a2_b8_scattered_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.746 conf=0.004 bw=34035
+  [39/328] a2_b16_scattered_whole s33 KVX128      ClosedCAP4 hit=0.745 conf=0.005 bw=464556
+  [40/328] a2_b8_scattered_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.718 conf=0.031 bw=361556
+  [41/328] a2_b16_scattered_whole s33 KVX128      ClosedCAP4 hit=0.766 conf=0.006 bw=25431
+  [42/328] a2_b16_scattered_whole s33 KVX128      Adaptive4_4 hit=0.766 conf=0.006 bw=25431
+  [43/328] a2_b16_scattered_whole s33 KVX128      Adaptive4_4 hit=0.745 conf=0.005 bw=464556
+  [44/328] a2_b16_scattered_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.747 conf=0.003 bw=33802
+  [45/328] a2_b8_scattered_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.718 conf=0.031 bw=361556
+  [46/328] a2_b16_scattered_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.743 conf=0.007 bw=477380
+  [47/328] a2_b32_scattered_whole s33 KVX128      ClosedCAP4 hit=0.766 conf=0.006 bw=25334
+  [48/328] a2_b32_scattered_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.748 conf=0.002 bw=33660
+  [49/328] a2_b16_scattered_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.747 conf=0.003 bw=33802
+  [50/328] a2_b32_scattered_whole s33 KVX128      Adaptive4_4 hit=0.766 conf=0.006 bw=25334
+  [51/328] a2_b32_scattered_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=523762
+  [52/328] a2_b32_scattered_whole s33 KVX128      ClosedCAP4 hit=0.746 conf=0.019 bw=429325
+  [53/328] a2_b32_scattered_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.748 conf=0.002 bw=33660
+  [54/328] a2_b16_scattered_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.743 conf=0.007 bw=477380
+  [55/328] a2_b32_scattered_whole s33 KVX128      Adaptive4_4 hit=0.746 conf=0.019 bw=429325
+  [56/328] a2_b32_scattered_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.744 conf=0.006 bw=523762
+  [57/328] a2_b16_scattered_per_head s33 KVX128      Adaptive4_4 hit=0.748 conf=0.068 bw=21354
+  [58/328] a2_b16_scattered_per_head s33 KVX128      ClosedCAP4 hit=0.748 conf=0.068 bw=21354
+  [59/328] a2_b16_scattered_per_head s33 MOP4CLXOR   ClosedCAP4 hit=0.495 conf=0.483 bw=21423
+  [60/328] a2_b16_scattered_per_head s33 MOP4CLXOR   Adaptive4_4 hit=0.495 conf=0.483 bw=21423
+  [61/328] a2_b32_scattered_per_head s33 KVX128      Adaptive4_4 hit=0.748 conf=0.067 bw=21546
+  [62/328] a2_b32_scattered_per_head s33 KVX128      ClosedCAP4 hit=0.748 conf=0.067 bw=21546
+  [63/328] a2_b32_scattered_per_head s33 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=32410
+  [64/328] a2_b32_scattered_per_head s33 KVX128      ClosedCAP4 hit=0.463 conf=0.470 bw=134889
+  [65/328] a3_B4_whole s33 KVX128      ClosedCAP4 hit=0.744 conf=0.007 bw=28509
+  [66/328] a2_b16_scattered_per_head s33 KVX128      ClosedCAP4 hit=0.000 conf=0.955 bw=89728
+  [67/328] a2_b16_scattered_per_head s33 KVX128      Adaptive4_4 hit=0.000 conf=0.955 bw=89728
+  [68/328] a3_B4_whole s33 KVX128      Adaptive4_4 hit=0.744 conf=0.007 bw=28509
+  [69/328] a2_b32_scattered_per_head s33 MOP4CLXOR   Adaptive4_4 hit=0.739 conf=0.010 bw=32410
+  [70/328] a2_b16_scattered_per_head s33 MOP4CLXOR   ClosedCAP4 hit=0.007 conf=0.949 bw=91145
+  [71/328] a2_b32_scattered_per_head s33 KVX128      Adaptive4_4 hit=0.463 conf=0.470 bw=134889
+  [72/328] a2_b16_scattered_per_head s33 MOP4CLXOR   Adaptive4_4 hit=0.007 conf=0.949 bw=91145
+  [73/328] a2_b32_scattered_per_head s33 MOP4CLXOR   ClosedCAP4 hit=0.003 conf=0.958 bw=98433
+  [74/328] a3_B4_whole s33 KVX128      ClosedCAP4 hit=0.736 conf=0.017 bw=425081
+  [75/328] a3_B4_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.704 conf=0.069 bw=431056
+  [76/328] a3_B4_whole s33 KVX128      Adaptive4_4 hit=0.736 conf=0.017 bw=425081
+  [77/328] a3_B4_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.729 conf=0.020 bw=23454
+  [78/328] a3_B4_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.729 conf=0.020 bw=23454
+  [79/328] a3_B16_whole s33 KVX128      Adaptive4_4 hit=0.743 conf=0.007 bw=28737
+  [80/328] a2_b32_scattered_per_head s33 MOP4CLXOR   Adaptive4_4 hit=0.003 conf=0.958 bw=98433
+  [81/328] a3_B4_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.704 conf=0.069 bw=431056
+  [82/328] a3_B16_whole s33 KVX128      Adaptive4_4 hit=0.710 conf=0.059 bw=432926
+  [83/328] a3_B16_whole s33 KVX128      ClosedCAP4 hit=0.743 conf=0.007 bw=28737
+  [84/328] a3_B16_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.020 bw=21754
+  [85/328] a3_B64_whole s33 KVX128      ClosedCAP4 hit=0.742 conf=0.007 bw=28219
+  [86/328] a3_B16_whole s33 KVX128      ClosedCAP4 hit=0.710 conf=0.059 bw=432926
+  [87/328] a3_B16_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.481 conf=0.398 bw=310510
+  [88/328] a3_B16_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.730 conf=0.020 bw=21754
+  [89/328] a3_B16_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.481 conf=0.398 bw=310510
+  [90/328] a3_B64_whole s33 KVX128      Adaptive4_4 hit=0.742 conf=0.007 bw=28219
+  [91/328] a3_B64_whole s33 KVX128      ClosedCAP4 hit=0.592 conf=0.271 bw=339918
+  [92/328] a3_B64_whole s33 KVX128      Adaptive4_4 hit=0.592 conf=0.271 bw=339918
+  [93/328] a3_B64_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.730 conf=0.019 bw=21842
+  [94/328] a3_B64_whole_i256 s33 KVX128      ClosedCAP4 hit=0.739 conf=0.010 bw=26648
+  [95/328] a3_B64_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.730 conf=0.019 bw=21842
+  [96/328] a3_B64_whole_i256 s33 KVX128      Adaptive4_4 hit=0.739 conf=0.010 bw=26648
+  [97/328] a3_B64_whole_i256 s33 KVX128      ClosedCAP4 hit=0.431 conf=0.449 bw=266140
+  [98/328] a3_B64_whole_i256 s33 KVX128      Adaptive4_4 hit=0.431 conf=0.449 bw=266140
+  [99/328] a3_B64_whole s33 MOP4CLXOR   ClosedCAP4 hit=0.029 conf=0.930 bw=182087
+  [100/328] a3_B16_per_head_i256 s33 KVX128      ClosedCAP4 hit=0.738 conf=0.011 bw=26579
+  [101/328] a3_B64_whole s33 MOP4CLXOR   Adaptive4_4 hit=0.029 conf=0.930 bw=182087
+  [102/328] a3_B16_per_head_i256 s33 KVX128      Adaptive4_4 hit=0.738 conf=0.011 bw=26579
+  [103/328] a3_B16_per_head_i256 s33 KVX128      ClosedCAP4 hit=0.013 conf=0.948 bw=98963
+  [104/328] a3_B64_per_head s33 KVX128      ClosedCAP4 hit=0.744 conf=0.006 bw=29201
+  [105/328] a3_B64_whole_i256 s33 MOP4CLXOR   Adaptive4_4 hit=0.488 conf=0.490 bw=9072
+  [106/328] a3_B64_whole_i256 s33 MOP4CLXOR   ClosedCAP4 hit=0.040 conf=0.880 bw=96611
+  [107/328] a3_B16_per_head_i256 s33 MOP4CLXOR   ClosedCAP4 hit=0.009 conf=0.950 bw=97117
+  [108/328] a3_B64_whole_i256 s33 MOP4CLXOR   ClosedCAP4 hit=0.488 conf=0.490 bw=9072
+  [109/328] a3_B16_per_head_i256 s33 KVX128      Adaptive4_4 hit=0.013 conf=0.948 bw=98963
+  [110/328] a3_B64_per_head s33 KVX128      Adaptive4_4 hit=0.744 conf=0.006 bw=29201
+  [111/328] a3_B16_per_head_i256 s33 MOP4CLXOR   Adaptive4_4 hit=0.468 conf=0.467 bw=8755
+  [112/328] a3_B64_whole_i256 s33 MOP4CLXOR   Adaptive4_4 hit=0.040 conf=0.880 bw=96611
+  [113/328] a3_B16_per_head_i256 s33 MOP4CLXOR   ClosedCAP4 hit=0.468 conf=0.467 bw=8755
+  [114/328] a3_B64_per_head s33 KVX128      ClosedCAP4 hit=0.017 conf=0.948 bw=98296
+  [115/328] a3_B16_per_head_i256 s33 MOP4CLXOR   Adaptive4_4 hit=0.009 conf=0.950 bw=97117
+  [116/328] a4_e8k2_t1_uniform s33 KVX128      ClosedCAP4 hit=0.752 conf=0.003 bw=30833
+  [117/328] a4_e8k2_t1_uniform s33 KVX128      ClosedCAP4 hit=0.741 conf=0.023 bw=389346
+  [118/328] a4_e8k2_t1_uniform s33 KVX128      Adaptive4_4 hit=0.741 conf=0.023 bw=389346
+  [119/328] a3_B64_per_head s33 MOP4CLXOR   ClosedCAP4 hit=0.476 conf=0.490 bw=16294
+  [120/328] a3_B64_per_head s33 KVX128      Adaptive4_4 hit=0.017 conf=0.948 bw=98296
+  [121/328] a4_e8k2_t1_uniform s33 KVX128      Adaptive4_4 hit=0.752 conf=0.003 bw=30833
+  [122/328] a4_e8k2_t1_uniform s33 MOP4CLXOR   ClosedCAP4 hit=0.715 conf=0.034 bw=24476
+  [123/328] a3_B64_per_head s33 MOP4CLXOR   ClosedCAP4 hit=0.016 conf=0.950 bw=98150
+  [124/328] a3_B64_per_head s33 MOP4CLXOR   Adaptive4_4 hit=0.016 conf=0.950 bw=98150
+  [125/328] a4_e8k2_t16_uniform s33 KVX128      ClosedCAP4 hit=0.741 conf=0.008 bw=27254
+  [126/328] a3_B64_per_head s33 MOP4CLXOR   Adaptive4_4 hit=0.476 conf=0.490 bw=16294
+  [127/328] a4_e8k2_t1_uniform s33 MOP4CLXOR   Adaptive4_4 hit=0.715 conf=0.034 bw=24476
+  [128/328] a4_e8k2_t1_uniform s33 MOP4CLXOR   ClosedCAP4 hit=0.651 conf=0.165 bw=235245
+  [129/328] a4_e8k2_t16_uniform s33 KVX128      Adaptive4_4 hit=0.741 conf=0.008 bw=27254
+  [130/328] a4_e8k2_t16_uniform s33 KVX128      ClosedCAP4 hit=0.727 conf=0.023 bw=365658
+  [131/328] a4_e8k2_t1_uniform s33 MOP4CLXOR   Adaptive4_4 hit=0.651 conf=0.165 bw=235245
+  [132/328] a4_e8k2_t16_uniform s33 KVX128      Adaptive4_4 hit=0.727 conf=0.023 bw=365658
+  [133/328] a4_e64k8_t4_zipf s33 KVX128      Adaptive4_4 hit=0.740 conf=0.010 bw=26778
+  [134/328] a4_e64k8_t4_zipf s33 KVX128      ClosedCAP4 hit=0.722 conf=0.024 bw=448401
+  [135/328] a4_e8k2_t16_uniform s33 MOP4CLXOR   ClosedCAP4 hit=0.734 conf=0.015 bw=18601
+  [136/328] a4_e8k2_t16_uniform s33 MOP4CLXOR   Adaptive4_4 hit=0.734 conf=0.015 bw=18601
+  [137/328] a4_e64k8_t4_zipf s33 KVX128      Adaptive4_4 hit=0.722 conf=0.024 bw=448401
+  [138/328] a4_e64k8_t4_zipf s33 KVX128      ClosedCAP4 hit=0.740 conf=0.010 bw=26778
+  [139/328] a4_e64k8_t16_uniform s33 KVX128      ClosedCAP4 hit=0.738 conf=0.011 bw=478094
+  [140/328] a4_e64k8_t4_zipf s33 MOP4CLXOR   Adaptive4_4 hit=0.744 conf=0.006 bw=17821
+  [141/328] a4_e64k8_t16_uniform s33 KVX128      ClosedCAP4 hit=0.733 conf=0.017 bw=24321
+  [142/328] a4_e64k8_t16_uniform s33 KVX128      Adaptive4_4 hit=0.733 conf=0.017 bw=24321
+  [143/328] a4_e64k8_t16_uniform s33 KVX128      Adaptive4_4 hit=0.738 conf=0.011 bw=478094
+  [144/328] a4_e64k8_t4_zipf s33 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17821
+  [145/328] a4_e64k8_t16_uniform s33 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17367
+  [146/328] a5_serial_B1_ctx1K s33 KVX128      ClosedCAP4 hit=0.746 conf=0.005 bw=30125
+  [147/328] a4_e8k2_t16_uniform s33 MOP4CLXOR   ClosedCAP4 hit=0.436 conf=0.523 bw=99213
+  [148/328] a4_e64k8_t16_uniform s33 MOP4CLXOR   Adaptive4_4 hit=0.744 conf=0.006 bw=17367
+  [149/328] a5_serial_B1_ctx1K s33 KVX128      Adaptive4_4 hit=0.737 conf=0.016 bw=466917
+  [150/328] a5_serial_B1_ctx1K s33 KVX128      Adaptive4_4 hit=0.746 conf=0.005 bw=30125
+  [151/328] a5_serial_B1_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.645 conf=0.181 bw=374586
+  [152/328] a5_serial_B1_ctx1K s33 KVX128      ClosedCAP4 hit=0.737 conf=0.016 bw=466917
+  [153/328] a4_e8k2_t16_uniform s33 MOP4CLXOR   Adaptive4_4 hit=0.436 conf=0.523 bw=99213
+  [154/328] a5_serial_B16_ctx1K s33 KVX128      ClosedCAP4 hit=0.745 conf=0.005 bw=30719
+  [155/328] a5_serial_B1_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.736 conf=0.014 bw=19545
+  [156/328] a5_serial_B1_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.736 conf=0.014 bw=19545
+  [157/328] a5_serial_B16_ctx1K s33 KVX128      Adaptive4_4 hit=0.745 conf=0.005 bw=30719
+  [158/328] a5_serial_B16_ctx1K s33 KVX128      Adaptive4_4 hit=0.613 conf=0.234 bw=323412
+  [159/328] a5_serial_B16_ctx1K s33 KVX128      ClosedCAP4 hit=0.613 conf=0.234 bw=323412
+  [160/328] a5_serial_B16_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.743 conf=0.007 bw=17612
+  [161/328] a5_serial_B64_ctx1K s33 KVX128      ClosedCAP4 hit=0.743 conf=0.006 bw=29217
+  [162/328] a5_serial_B1_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.645 conf=0.181 bw=374586
+  [163/328] a5_serial_B64_ctx1K s33 KVX128      ClosedCAP4 hit=0.559 conf=0.323 bw=293376
+  [164/328] a5_serial_B64_ctx1K s33 KVX128      Adaptive4_4 hit=0.743 conf=0.006 bw=29217
+  [165/328] a5_serial_B16_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.743 conf=0.007 bw=17612
+  [166/328] a5_serial_B64_ctx1K s33 KVX128      Adaptive4_4 hit=0.559 conf=0.323 bw=293376
+  [167/328] a5_serial_B16_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.121 conf=0.829 bw=188014
+  [168/328] a5_overlap_B16_ctx1K s33 KVX128      ClosedCAP4 hit=0.745 conf=0.005 bw=31065
+  [169/328] a5_serial_B64_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.743 conf=0.006 bw=17384
+  [170/328] a5_overlap_B16_ctx1K s33 KVX128      Adaptive4_4 hit=0.745 conf=0.005 bw=31065
+  [171/328] a5_serial_B16_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.121 conf=0.829 bw=188014
+  [172/328] a5_overlap_B16_ctx1K s33 KVX128      ClosedCAP4 hit=0.554 conf=0.334 bw=292334
+  [173/328] a5_serial_B64_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.028 conf=0.934 bw=180053
+  [174/328] a5_serial_B64_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.743 conf=0.006 bw=17384
+  [175/328] a5_overlap_B16_ctx1K s33 KVX128      Adaptive4_4 hit=0.554 conf=0.334 bw=292334
+  [176/328] a5_serial_B16_ctx8K s33 KVX128      ClosedCAP4 hit=0.743 conf=0.006 bw=29332
+  [177/328] a5_serial_B64_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.028 conf=0.934 bw=180053
+  [178/328] a5_serial_B16_ctx8K s33 KVX128      ClosedCAP4 hit=0.659 conf=0.152 bw=373102
+  [179/328] a5_overlap_B16_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.744 conf=0.006 bw=17340
+  [180/328] a5_overlap_B16_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.744 conf=0.006 bw=17340
+  [181/328] a5_serial_B16_ctx8K s33 KVX128      Adaptive4_4 hit=0.743 conf=0.006 bw=29332
+  [182/328] a4_e64k8_t4_zipf s33 MOP4CLXOR   ClosedCAP4 hit=0.000 conf=0.978 bw=42879
+  [183/328] a4_e64k8_t4_zipf s33 MOP4CLXOR   Adaptive4_4 hit=0.000 conf=0.978 bw=42879
+  [184/328] a5_overlap_B16_ctx1K s33 MOP4CLXOR   Adaptive4_4 hit=0.016 conf=0.944 bw=158109
+  [185/328] a5_serial_B16_ctx8K s33 MOP4CLXOR   ClosedCAP4 hit=0.742 conf=0.008 bw=17762
+  [186/328] a5_serial_B16_ctx1K_i256 s33 KVX128      Adaptive4_4 hit=0.745 conf=0.005 bw=30867
+  [187/328] a5_serial_B16_ctx1K_i256 s33 KVX128      ClosedCAP4 hit=0.745 conf=0.005 bw=30867
+  [188/328] a5_overlap_B16_ctx1K s33 MOP4CLXOR   ClosedCAP4 hit=0.016 conf=0.944 bw=158109
+  [189/328] a5_serial_B16_ctx8K s33 MOP4CLXOR   ClosedCAP4 hit=0.302 conf=0.612 bw=235915
+  [190/328] a5_serial_B16_ctx1K_i256 s33 KVX128      ClosedCAP4 hit=0.498 conf=0.358 bw=282007
+  [191/328] a5_serial_B16_ctx8K s33 KVX128      Adaptive4_4 hit=0.659 conf=0.152 bw=373102
+  [192/328] a5_serial_B16_ctx8K s33 MOP4CLXOR   Adaptive4_4 hit=0.302 conf=0.612 bw=235915
+  [193/328] a5_serial_B16_ctx1K_i256 s33 KVX128      Adaptive4_4 hit=0.498 conf=0.358 bw=282007
+  [194/328] a3_B4_whole_dr02 s33 KVX128      ClosedCAP4 hit=0.743 conf=0.008 bw=27760
+  [195/328] a5_serial_B16_ctx8K s33 MOP4CLXOR   Adaptive4_4 hit=0.742 conf=0.008 bw=17762
+  [196/328] a3_B4_whole_dr02 s33 KVX128      Adaptive4_4 hit=0.743 conf=0.008 bw=27760
+  [197/328] a3_B4_whole_dr02 s33 KVX128      ClosedCAP4 hit=0.737 conf=0.017 bw=431930
+  [198/328] a3_B4_whole_dr02 s33 KVX128      Adaptive4_4 hit=0.737 conf=0.017 bw=431930
+  [199/328] a3_B4_whole_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.698 conf=0.082 bw=462294
+  [200/328] a3_B16_whole_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.007 bw=28513
+  [201/328] a3_B4_whole_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.738 conf=0.011 bw=28831
+  [202/328] a3_B4_whole_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.698 conf=0.082 bw=462294
+  [203/328] a3_B16_whole_dr02 s33 KVX128      ClosedCAP4 hit=0.712 conf=0.056 bw=440051
+  [204/328] a3_B4_whole_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.738 conf=0.011 bw=28831
+  [205/328] a3_B16_whole_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.007 bw=28513
+  [206/328] a3_B16_whole_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=29061
+  [207/328] a3_B16_whole_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.739 conf=0.010 bw=29061
+  [208/328] a5_serial_B16_ctx1K_i256 s33 MOP4CLXOR   ClosedCAP4 hit=0.122 conf=0.809 bw=104653
+  [209/328] a5_serial_B16_ctx1K_i256 s33 MOP4CLXOR   Adaptive4_4 hit=0.122 conf=0.809 bw=104653
+  [210/328] a3_B16_whole_dr02 s33 KVX128      Adaptive4_4 hit=0.712 conf=0.056 bw=440051
+  [211/328] a3_B16_whole_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.443 conf=0.470 bw=316286
+  [212/328] a3_B64_whole_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=27994
+  [213/328] a3_B16_whole_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.443 conf=0.470 bw=316286
+  [214/328] a3_B64_whole_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.008 bw=27994
+  [215/328] a3_B64_whole_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.738 conf=0.011 bw=28429
+  [216/328] a5_serial_B16_ctx1K_i256 s33 MOP4CLXOR   Adaptive4_4 hit=0.492 conf=0.491 bw=5524
+  [217/328] a3_B64_whole_dr02 s33 KVX128      ClosedCAP4 hit=0.583 conf=0.285 bw=329497
+  [218/328] a3_B64_whole_dr02 s33 KVX128      Adaptive4_4 hit=0.583 conf=0.285 bw=329497
+  [219/328] a4_e64k8_t16_uniform s33 MOP4CLXOR   ClosedCAP4 hit=0.000 conf=0.983 bw=28019
+  [220/328] a3_B64_whole_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.738 conf=0.011 bw=28429
+  [221/328] a5_serial_B16_ctx1K_i256 s33 MOP4CLXOR   ClosedCAP4 hit=0.492 conf=0.491 bw=5524
+  [222/328] a3_B64_whole_i256_dr02 s33 KVX128      Adaptive4_4 hit=0.739 conf=0.010 bw=26271
+  [223/328] a3_B64_whole_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.042 conf=0.924 bw=199585
+  [224/328] a4_e64k8_t16_uniform s33 MOP4CLXOR   Adaptive4_4 hit=0.000 conf=0.983 bw=28019
+  [225/328] a3_B64_whole_i256_dr02 s33 KVX128      Adaptive4_4 hit=0.415 conf=0.504 bw=287237
+  [226/328] a3_B64_whole_i256_dr02 s33 KVX128      ClosedCAP4 hit=0.739 conf=0.010 bw=26271
+  [227/328] a3_B64_whole_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.042 conf=0.924 bw=199585
+  [228/328] a3_B64_whole_i256_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.476 conf=0.471 bw=16560
+  [229/328] a3_B64_whole_i256_dr02 s33 KVX128      ClosedCAP4 hit=0.415 conf=0.504 bw=287237
+  [230/328] a3_B64_whole_i256_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.476 conf=0.471 bw=16560
+  [231/328] a3_B16_per_head_i256_dr02 s33 KVX128      Adaptive4_4 hit=0.740 conf=0.010 bw=26580
+  [232/328] a3_B64_whole_i256_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.058 conf=0.906 bw=192674
+  [233/328] a3_B16_per_head_i256_dr02 s33 KVX128      ClosedCAP4 hit=0.740 conf=0.010 bw=26580
+  [234/328] a3_B16_per_head_i256_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.472 conf=0.476 bw=16705
+  [235/328] a3_B64_per_head_dr02 s33 KVX128      Adaptive4_4 hit=0.744 conf=0.005 bw=29544
+  [236/328] a3_B64_whole_i256_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.058 conf=0.906 bw=192674
+  [237/328] a3_B16_per_head_i256_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.472 conf=0.476 bw=16705
+  [238/328] a3_B16_per_head_i256_dr02 s33 KVX128      ClosedCAP4 hit=0.019 conf=0.940 bw=102146
+  [239/328] a3_B16_per_head_i256_dr02 s33 KVX128      Adaptive4_4 hit=0.019 conf=0.940 bw=102146
+  [240/328] a3_B64_per_head_dr02 s33 KVX128      ClosedCAP4 hit=0.744 conf=0.005 bw=29544
+  [241/328] a3_B64_per_head_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.479 conf=0.479 bw=18585
+  [242/328] a3_B16_per_head_i256_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.011 conf=0.949 bw=101606
+  [243/328] a3_B16_per_head_i256_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.011 conf=0.949 bw=101606
+  [244/328] a4_e8k2_t1_uniform_dr02 s33 KVX128      ClosedCAP4 hit=0.747 conf=0.008 bw=27679
+  [245/328] a3_B64_per_head_dr02 s33 KVX128      ClosedCAP4 hit=0.015 conf=0.948 bw=101400
+  [246/328] a4_e8k2_t1_uniform_dr02 s33 KVX128      ClosedCAP4 hit=0.750 conf=0.010 bw=439018
+  [247/328] a3_B64_per_head_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.479 conf=0.479 bw=18585
+  [248/328] a4_e8k2_t1_uniform_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.741 conf=0.009 bw=31648
+  [249/328] a4_e8k2_t1_uniform_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.741 conf=0.009 bw=31648
+  [250/328] a4_e8k2_t1_uniform_dr02 s33 KVX128      Adaptive4_4 hit=0.747 conf=0.008 bw=27679
+  [251/328] a4_e8k2_t1_uniform_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.016 bw=519638
+  [252/328] a3_B64_per_head_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.017 conf=0.947 bw=101879
+  [253/328] a3_B64_per_head_dr02 s33 KVX128      Adaptive4_4 hit=0.015 conf=0.948 bw=101400
+  [254/328] a4_e8k2_t1_uniform_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.737 conf=0.016 bw=519638
+  [255/328] a3_B64_per_head_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.017 conf=0.947 bw=101879
+  [256/328] a4_e8k2_t1_uniform_dr02 s33 KVX128      Adaptive4_4 hit=0.750 conf=0.010 bw=439018
+  [257/328] a4_e8k2_t16_uniform_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.008 bw=27901
+  [258/328] a4_e8k2_t16_uniform_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=27901
+  [259/328] a4_e8k2_t16_uniform_dr02 s33 KVX128      ClosedCAP4 hit=0.729 conf=0.027 bw=352445
+  [260/328] a4_e8k2_t16_uniform_dr02 s33 KVX128      Adaptive4_4 hit=0.729 conf=0.027 bw=352445
+  [261/328] a4_e64k8_t4_zipf_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=27965
+  [262/328] a4_e8k2_t16_uniform_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.739 conf=0.010 bw=29319
+  [263/328] a4_e8k2_t16_uniform_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=29319
+  [264/328] a4_e8k2_t16_uniform_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.611 conf=0.234 bw=354661
+  [265/328] a4_e8k2_t16_uniform_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.611 conf=0.234 bw=354661
+  [266/328] a4_e64k8_t4_zipf_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.008 bw=27965
+  [267/328] a4_e64k8_t4_zipf_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.739 conf=0.010 bw=28940
+  [268/328] a4_e64k8_t4_zipf_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.739 conf=0.010 bw=28940
+  [269/328] a4_e64k8_t4_zipf_dr02 s33 KVX128      ClosedCAP4 hit=0.708 conf=0.063 bw=443592
+  [270/328] a4_e64k8_t16_uniform_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.007 bw=28300
+  [271/328] a4_e64k8_t16_uniform_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.007 bw=28300
+  [272/328] a4_e64k8_t16_uniform_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.738 conf=0.011 bw=27959
+  [273/328] a4_e64k8_t16_uniform_dr02 s33 KVX128      Adaptive4_4 hit=0.595 conf=0.263 bw=347213
+  [274/328] a4_e64k8_t16_uniform_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.738 conf=0.011 bw=27959
+  [275/328] a4_e64k8_t16_uniform_dr02 s33 KVX128      ClosedCAP4 hit=0.595 conf=0.263 bw=347213
+  [276/328] a5_serial_B1_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.745 conf=0.007 bw=29101
+  [277/328] a5_serial_B1_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.737 conf=0.017 bw=468213
+  [278/328] a5_serial_B1_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.745 conf=0.007 bw=29101
+  [279/328] a4_e64k8_t4_zipf_dr02 s33 KVX128      Adaptive4_4 hit=0.708 conf=0.063 bw=443592
+  [280/328] a4_e64k8_t4_zipf_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.245 conf=0.718 bw=169450
+  [281/328] a4_e64k8_t4_zipf_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.245 conf=0.718 bw=169450
+  [282/328] a5_serial_B1_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.737 conf=0.017 bw=468213
+  [283/328] a5_serial_B1_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.631 conf=0.209 bw=377020
+  [284/328] a5_serial_B1_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=25735
+  [285/328] a5_serial_B1_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.737 conf=0.013 bw=25735
+  [286/328] a5_serial_B16_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=28295
+  [287/328] a5_serial_B16_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.008 bw=28295
+  [288/328] a5_serial_B16_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.619 conf=0.225 bw=344617
+  [289/328] a5_serial_B1_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.631 conf=0.209 bw=377020
+  [290/328] a5_serial_B16_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.619 conf=0.225 bw=344617
+  [291/328] a5_serial_B16_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.012 bw=24638
+  [292/328] a5_serial_B16_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.737 conf=0.012 bw=24638
+  [293/328] a5_serial_B64_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=27994
+  [294/328] a5_serial_B64_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.008 bw=27994
+  [295/328] a5_serial_B64_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.573 conf=0.302 bw=314183
+  [296/328] a5_serial_B64_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.013 bw=24437
+  [297/328] a5_serial_B16_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.129 conf=0.826 bw=209675
+  [298/328] a5_serial_B64_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.573 conf=0.302 bw=314183
+  [299/328] a5_overlap_B16_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.008 bw=28251
+  [300/328] a5_serial_B16_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.129 conf=0.826 bw=209675
+  [301/328] a5_serial_B64_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.737 conf=0.013 bw=24437
+  [302/328] a5_overlap_B16_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.563 conf=0.321 bw=314835
+  [303/328] a5_overlap_B16_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=28251
+  [304/328] a5_overlap_B16_ctx1K_dr02 s33 KVX128      Adaptive4_4 hit=0.563 conf=0.321 bw=314835
+  [305/328] a5_serial_B64_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.044 conf=0.921 bw=198391
+  [306/328] a5_overlap_B16_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.737 conf=0.012 bw=24763
+  [307/328] a4_e64k8_t16_uniform_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.001 conf=0.982 bw=77580
+  [308/328] a5_serial_B16_ctx8K_dr02 s33 KVX128      Adaptive4_4 hit=0.742 conf=0.008 bw=28323
+  [309/328] a5_serial_B64_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.044 conf=0.921 bw=198391
+  [310/328] a5_overlap_B16_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.012 bw=24763
+  [311/328] a4_e64k8_t16_uniform_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.001 conf=0.982 bw=77580
+  [312/328] a5_serial_B16_ctx8K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.737 conf=0.012 bw=26693
+  [313/328] a5_serial_B16_ctx8K_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=28323
+  [314/328] a5_serial_B16_ctx8K_dr02 s33 KVX128      ClosedCAP4 hit=0.663 conf=0.145 bw=378396
+  [315/328] a5_serial_B16_ctx8K_dr02 s33 KVX128      Adaptive4_4 hit=0.663 conf=0.145 bw=378396
+  [316/328] a5_overlap_B16_ctx1K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.029 conf=0.937 bw=182125
+  [317/328] a5_overlap_B16_ctx1K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.029 conf=0.937 bw=182125
+  [318/328] a5_serial_B16_ctx8K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.737 conf=0.012 bw=26693
+  [319/328] a5_serial_B16_ctx1K_i256_dr02 s33 KVX128      ClosedCAP4 hit=0.740 conf=0.010 bw=26741
+  [320/328] a5_serial_B16_ctx1K_i256_dr02 s33 KVX128      Adaptive4_4 hit=0.740 conf=0.010 bw=26741
+  [321/328] a5_serial_B16_ctx1K_i256_dr02 s33 KVX128      ClosedCAP4 hit=0.508 conf=0.372 bw=312979
+  [322/328] a5_serial_B16_ctx8K_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.291 conf=0.642 bw=256972
+  [323/328] a5_serial_B16_ctx1K_i256_dr02 s33 KVX128      Adaptive4_4 hit=0.508 conf=0.372 bw=312979
+  [324/328] a5_serial_B16_ctx8K_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.291 conf=0.642 bw=256972
+  [325/328] a5_serial_B16_ctx1K_i256_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.490 conf=0.454 bw=13582
+  [326/328] a5_serial_B16_ctx1K_i256_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.490 conf=0.454 bw=13582
+  [327/328] a5_serial_B16_ctx1K_i256_dr02 s33 MOP4CLXOR   ClosedCAP4 hit=0.140 conf=0.814 bw=195362
+  [328/328] a5_serial_B16_ctx1K_i256_dr02 s33 MOP4CLXOR   Adaptive4_4 hit=0.140 conf=0.814 bw=195362
+[c0] results in /home/abhinav_vk/Documents/AMCAS_Project/results/partC_row_predictors/c0_cap4_equivalence_check/results.csv
+amcas-c0 DONE rc=0 Sun Dec 20 04:26:39 PM IST 2026

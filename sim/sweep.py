@@ -111,6 +111,14 @@ def main(argv=None):
     with open(args.config) as f:
         cfg = yaml.safe_load(f)
     exp = cfg["exp"]
+    # Every job key must be unique: reject repeated entries on any axis.
+    axes_lists = {"traces": [t["name"] for t in cfg["traces"]], "seeds": cfg.get("seeds", [0]),
+                  "drams": cfg["drams"], "mappers": cfg["mappers"], "policies": cfg["policies"],
+                  "channels": cfg.get("channels", [1])}
+    for axis, vals in axes_lists.items():
+        dup = sorted({str(v) for v in vals if vals.count(v) > 1})
+        if dup:
+            raise SystemExit(f"[{exp}] duplicate {axis} in {args.config}: {', '.join(dup)}")
     out_dir = find_res_dir(exp, cfg.get("results_dir"))
     os.makedirs(out_dir, exist_ok=True)
     out_csv = os.path.join(out_dir, "results.csv")

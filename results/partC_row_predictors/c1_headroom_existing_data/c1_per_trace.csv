@@ -1,0 +1,108 @@
+dataset,trace,world,class,best_fixed_policy,best_fixed_vs_A0,best_fixed_per_seed_vs_A0,best_existing_policy,best_existing_vs_A0,A0-2_vs_A0,CAP4_vs_A0,A0_GBps
+B4b 1 ch,a0_rand,lock step,classic,Closed,1.3496,1.3496,Adaptive2_16,1.4473,1.4473,1.0000,15.9132
+B4b 1 ch,a0_seq,lock step,classic,ClosedCAP16,1.0010,1.0010,ClosedCAP16,1.0010,1.0007,0.7503,34.3840
+B4b 1 ch,a1_c256,lock step,chunked,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9611,1.0000,26.4201
+B4b 1 ch,a1_c4K,lock step,chunked,ClosedCAP8,1.0613,1.0613,ClosedCAP8,1.0613,0.9971,0.8578,32.4202
+B4b 1 ch,a2_b16_scattered_per_head,lock step,KV single,ClosedCAP8,1.0291,1.0291,ClosedCAP8,1.0291,1.0012,0.6129,34.7554
+B4b 1 ch,a2_b16_scattered_whole,lock step,KV single,ClosedCAP16,1.0008,1.0008,ClosedCAP16,1.0008,0.9991,0.7415,34.3271
+B4b 1 ch,a2_b32_scattered_per_head,lock step,KV single,ClosedCAP8,1.0084,1.0084,ClosedCAP8,1.0084,1.0007,0.5849,36.8714
+B4b 1 ch,a2_b32_scattered_whole,lock step,KV single,ClosedCAP16,1.0037,1.0037,ClosedCAP16,1.0037,1.0018,0.7389,34.3079
+B4b 1 ch,a2_b8_scattered_whole,lock step,KV single,ClosedCAP16,1.0009,1.0009,ClosedCAP16,1.0009,0.9988,0.7378,34.2524
+B4b 1 ch,a3_B16_per_head_i256,lock step,KV batched,ClosedCAP4,1.0019,1.0019,ClosedCAP4,1.0019,0.9402,1.0019,26.4159
+B4b 1 ch,a3_B16_per_head_i256_dr02,drift 2%,KV batched,ClosedCAP4,0.9994,0.9994,ClosedCAP4,0.9994,0.9432,0.9994,26.5859
+B4b 1 ch,a3_B16_whole,lock step,KV batched,ClosedCAP4,1.0209,1.0209,ClosedCAP4,1.0209,0.9622,1.0209,27.6665
+B4b 1 ch,a3_B16_whole_dr02,drift 2%,KV batched,ClosedCAP4,1.0130,1.0130,ClosedCAP4,1.0130,0.9639,1.0130,27.8926
+B4b 1 ch,a3_B4_whole,lock step,KV batched,ClosedCAP4,1.1192,1.1192,ClosedCAP4,1.1192,0.9847,1.1192,25.3433
+B4b 1 ch,a3_B4_whole_dr02,drift 2%,KV batched,ClosedCAP4,1.0998,1.0998,ClosedCAP4,1.0998,0.9802,1.0998,25.4408
+B4b 1 ch,a3_B64_per_head,lock step,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9769,1.0000,29.5880
+B4b 1 ch,a3_B64_per_head_dr02,drift 2%,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9758,1.0000,29.4793
+B4b 1 ch,a3_B64_whole,lock step,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9713,1.0000,28.1878
+B4b 1 ch,a3_B64_whole_dr02,drift 2%,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9698,1.0000,28.1134
+B4b 1 ch,a3_B64_whole_i256,lock step,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9663,1.0000,26.6656
+B4b 1 ch,a3_B64_whole_i256_dr02,drift 2%,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9628,1.0000,26.3589
+B4b 1 ch,a4_e64k8_t16_uniform,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9383,1.0000,24.7671
+B4b 1 ch,a4_e64k8_t16_uniform_dr02,drift 2%,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9699,1.0000,28.2228
+B4b 1 ch,a4_e64k8_t4_zipf,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9650,1.0000,27.7608
+B4b 1 ch,a4_e64k8_t4_zipf_dr02,drift 2%,MoE,ClosedCAP4,1.0007,1.0007,ClosedCAP4,1.0007,0.9756,1.0007,27.8175
+B4b 1 ch,a4_e8k2_t16_uniform,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9606,1.0000,28.2662
+B4b 1 ch,a4_e8k2_t16_uniform_dr02,drift 2%,MoE,ClosedCAP4,1.0607,1.0607,ClosedCAP4,1.0607,0.9590,1.0607,26.6581
+B4b 1 ch,a4_e8k2_t1_uniform,lock step,MoE,ClosedCAP16,1.0038,1.0038,ClosedCAP16,1.0038,1.0000,0.8213,37.5327
+B4b 1 ch,a4_e8k2_t1_uniform_dr02,drift 2%,MoE,ClosedCAP16,0.9770,0.9770,Adaptive2_16,0.9968,0.9968,0.9567,28.7037
+B4b 1 ch,a5_overlap_B16_ctx1K,lock step,decode step,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9832,1.0000,31.0136
+B4b 1 ch,a5_overlap_B16_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9739,1.0000,28.2411
+B4b 1 ch,a5_serial_B16_ctx1K,lock step,decode step,ClosedCAP4,1.0186,1.0186,ClosedCAP4,1.0186,0.9813,1.0186,30.5592
+B4b 1 ch,a5_serial_B16_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,1.0110,1.0110,ClosedCAP4,1.0110,0.9667,1.0110,28.2079
+B4b 1 ch,a5_serial_B16_ctx1K_i256,lock step,decode step,ClosedCAP4,1.0027,1.0027,ClosedCAP4,1.0027,0.9712,1.0027,30.9556
+B4b 1 ch,a5_serial_B16_ctx1K_i256_dr02,drift 2%,decode step,ClosedCAP4,1.0048,1.0048,ClosedCAP4,1.0048,0.9622,1.0048,26.7716
+B4b 1 ch,a5_serial_B16_ctx8K,lock step,decode step,ClosedCAP4,1.0071,1.0071,ClosedCAP4,1.0071,0.9683,1.0071,29.1999
+B4b 1 ch,a5_serial_B16_ctx8K_dr02,drift 2%,decode step,ClosedCAP4,1.0240,1.0240,ClosedCAP4,1.0240,0.9638,1.0240,27.7263
+B4b 1 ch,a5_serial_B1_ctx1K,lock step,decode step,ClosedCAP4,1.0815,1.0815,ClosedCAP4,1.0815,0.9487,1.0815,27.8042
+B4b 1 ch,a5_serial_B1_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,1.0685,1.0685,ClosedCAP4,1.0685,0.9495,1.0685,27.0686
+B4b 1 ch,a5_serial_B64_ctx1K,lock step,decode step,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9775,1.0000,29.4039
+B4b 1 ch,a5_serial_B64_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,1.0009,1.0009,ClosedCAP4,1.0009,0.9676,1.0009,28.0329
+B2 1 ch,a0_rand,lock step,classic,Closed,1.3481,1.3481,Adaptive2_16,1.4481,1.4481,1.0000,15.9245
+B2 1 ch,a0_seq,lock step,classic,ClosedCAP16,1.0017,1.0017,ClosedCAP16,1.0017,0.9983,0.7515,34.3945
+B2 1 ch,a1_c256,lock step,chunked,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9630,1.0000,26.3532
+B2 1 ch,a1_c4K,lock step,chunked,ClosedCAP8,1.0584,1.0584,ClosedCAP8,1.0584,0.9943,0.8576,32.4601
+B2 1 ch,a2_b16_scattered_per_head,lock step,KV single,ClosedCAP8,1.0310,1.0310,ClosedCAP8,1.0310,1.0020,0.6087,34.9364
+B2 1 ch,a2_b16_scattered_whole,lock step,KV single,ClosedCAP16,1.0027,1.0027,ClosedCAP16,1.0027,1.0007,0.7426,34.2597
+B2 1 ch,a2_b32_scattered_per_head,lock step,KV single,ClosedCAP8,1.0112,1.0112,ClosedCAP8,1.0112,0.9954,0.5833,37.1019
+B2 1 ch,a2_b32_scattered_whole,lock step,KV single,ClosedCAP16,1.0013,1.0013,ClosedCAP16,1.0013,0.9989,0.7384,34.3548
+B2 1 ch,a2_b8_scattered_whole,lock step,KV single,ClosedCAP16,1.0010,1.0010,ClosedCAP16,1.0010,1.0002,0.7382,34.2528
+B2 1 ch,a3_B16_per_head_i256,lock step,KV batched,ClosedCAP4,1.0006,1.0006,ClosedCAP4,1.0006,0.9349,1.0006,26.8600
+B2 1 ch,a3_B16_whole,lock step,KV batched,ClosedCAP4,1.0228,1.0228,ClosedCAP4,1.0228,0.9595,1.0228,27.9530
+B2 1 ch,a3_B4_whole,lock step,KV batched,ClosedCAP4,1.1044,1.1044,ClosedCAP4,1.1044,0.9820,1.1044,25.1312
+B2 1 ch,a3_B64_per_head,lock step,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9768,1.0000,29.4709
+B2 1 ch,a3_B64_whole,lock step,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9693,1.0000,28.2291
+B2 1 ch,a3_B64_whole_i256,lock step,KV batched,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9595,1.0000,26.7544
+B2 1 ch,a4_e64k8_t16_uniform,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9465,1.0000,24.5310
+B2 1 ch,a4_e64k8_t4_zipf,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9745,1.0000,27.3953
+B2 1 ch,a4_e8k2_t16_uniform,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9606,1.0000,28.2662
+B2 1 ch,a4_e8k2_t1_uniform,lock step,MoE,ClosedCAP16,0.9175,1.0027,Adaptive2_16,0.9823,0.9823,0.8769,32.2830
+B2 1 ch,a5_overlap_B16_ctx1K,lock step,decode step,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9802,1.0000,30.7709
+B2 1 ch,a5_serial_B16_ctx1K,lock step,decode step,ClosedCAP4,1.0220,1.0220,ClosedCAP4,1.0220,0.9789,1.0220,30.0628
+B2 1 ch,a5_serial_B16_ctx1K_i256,lock step,decode step,ClosedCAP4,1.0102,1.0102,ClosedCAP4,1.0102,0.9697,1.0102,29.8699
+B2 1 ch,a5_serial_B16_ctx8K,lock step,decode step,ClosedCAP4,1.0243,1.0243,ClosedCAP4,1.0243,0.9722,1.0243,28.7237
+B2 1 ch,a5_serial_B1_ctx1K,lock step,decode step,ClosedCAP4,1.0883,1.0883,ClosedCAP4,1.0883,0.9522,1.0883,27.5198
+B2 1 ch,a5_serial_B64_ctx1K,lock step,decode step,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9755,1.0000,29.2787
+B4d 16 ch (CAP4 only),a0_rand,lock step,classic,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9994,1.0000,168.4132
+B4d 16 ch (CAP4 only),a0_seq,lock step,classic,ClosedCAP4,0.7275,0.7275,Adaptive2_16,1.0048,1.0048,0.7275,534.5121
+B4d 16 ch (CAP4 only),a1_c256,lock step,chunked,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.0045,1.0045,1.0000,182.3183
+B4d 16 ch (CAP4 only),a1_c4K,lock step,chunked,ClosedCAP4,0.9929,0.9929,ClosedCAP4,0.9929,0.9543,0.9929,427.8858
+B4d 16 ch (CAP4 only),a2_b16_scattered_per_head,lock step,KV single,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.0026,1.0026,1.0000,90.0753
+B4d 16 ch (CAP4 only),a2_b16_scattered_whole,lock step,KV single,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9704,1.0000,467.4321
+B4d 16 ch (CAP4 only),a2_b32_scattered_per_head,lock step,KV single,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.3134,1.3134,1.0000,137.2733
+B4d 16 ch (CAP4 only),a2_b32_scattered_whole,lock step,KV single,ClosedCAP4,0.8769,0.8769,Adaptive2_16,0.9792,0.9792,0.8769,490.0413
+B4d 16 ch (CAP4 only),a2_b8_scattered_whole,lock step,KV single,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9378,1.0000,356.2082
+B4d 16 ch (CAP4 only),a3_B16_per_head_i256,lock step,KV batched,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.0052,1.0052,1.0000,99.1116
+B4d 16 ch (CAP4 only),a3_B16_per_head_i256_dr02,drift 2%,KV batched,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.0014,1.0014,1.0000,101.8276
+B4d 16 ch (CAP4 only),a3_B16_whole,lock step,KV batched,ClosedCAP4,0.9940,0.9940,ClosedCAP4,0.9940,0.8194,0.9940,436.2085
+B4d 16 ch (CAP4 only),a3_B16_whole_dr02,drift 2%,KV batched,ClosedCAP4,0.9974,0.9974,ClosedCAP4,0.9974,0.8317,0.9974,440.8933
+B4d 16 ch (CAP4 only),a3_B4_whole,lock step,KV batched,ClosedCAP4,1.0001,1.0001,ClosedCAP4,1.0001,0.9368,1.0001,443.0638
+B4d 16 ch (CAP4 only),a3_B4_whole_dr02,drift 2%,KV batched,ClosedCAP4,0.9990,0.9990,ClosedCAP4,0.9990,0.9514,0.9990,451.2601
+B4d 16 ch (CAP4 only),a3_B64_per_head,lock step,KV batched,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.0032,1.0032,1.0000,98.6794
+B4d 16 ch (CAP4 only),a3_B64_per_head_dr02,drift 2%,KV batched,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.0040,1.0040,1.0000,101.6080
+B4d 16 ch (CAP4 only),a3_B64_whole,lock step,KV batched,ClosedCAP4,0.9980,0.9980,Adaptive2_16,1.0580,1.0580,0.9980,341.9977
+B4d 16 ch (CAP4 only),a3_B64_whole_dr02,drift 2%,KV batched,ClosedCAP4,0.9968,0.9968,Adaptive2_16,1.0868,1.0868,0.9968,328.1148
+B4d 16 ch (CAP4 only),a3_B64_whole_i256,lock step,KV batched,ClosedCAP4,1.0019,1.0019,ClosedCAP4,1.0019,0.9105,1.0019,263.6617
+B4d 16 ch (CAP4 only),a3_B64_whole_i256_dr02,drift 2%,KV batched,ClosedCAP4,0.9992,0.9992,ClosedCAP4,0.9992,0.9538,0.9992,282.8806
+B4d 16 ch (CAP4 only),a4_e64k8_t16_uniform,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9211,1.0000,480.2210
+B4d 16 ch (CAP4 only),a4_e64k8_t16_uniform_dr02,drift 2%,MoE,ClosedCAP4,1.0000,1.0000,Adaptive2_16,1.0323,1.0323,1.0000,355.4945
+B4d 16 ch (CAP4 only),a4_e64k8_t4_zipf,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9394,1.0000,500.8928
+B4d 16 ch (CAP4 only),a4_e64k8_t4_zipf_dr02,drift 2%,MoE,ClosedCAP4,0.9989,0.9989,ClosedCAP4,0.9989,0.8366,0.9989,433.8843
+B4d 16 ch (CAP4 only),a4_e8k2_t16_uniform,lock step,MoE,ClosedCAP4,1.0000,1.0000,ClosedCAP4,1.0000,0.9186,1.0000,373.2171
+B4d 16 ch (CAP4 only),a4_e8k2_t16_uniform_dr02,drift 2%,MoE,ClosedCAP4,1.0010,1.0010,ClosedCAP4,1.0010,0.8288,1.0010,339.1817
+B4d 16 ch (CAP4 only),a4_e8k2_t1_uniform,lock step,MoE,ClosedCAP4,1.0013,1.0013,ClosedCAP4,1.0013,0.9355,1.0013,383.7701
+B4d 16 ch (CAP4 only),a4_e8k2_t1_uniform_dr02,drift 2%,MoE,ClosedCAP4,0.9995,0.9995,ClosedCAP4,0.9995,0.9664,0.9995,397.5892
+B4d 16 ch (CAP4 only),a5_overlap_B16_ctx1K,lock step,decode step,ClosedCAP4,0.9999,0.9999,Adaptive2_16,1.2094,1.2094,0.9999,292.0775
+B4d 16 ch (CAP4 only),a5_overlap_B16_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,0.9993,0.9993,Adaptive2_16,1.1590,1.1590,0.9993,311.1355
+B4d 16 ch (CAP4 only),a5_serial_B16_ctx1K,lock step,decode step,ClosedCAP4,1.0247,1.0247,ClosedCAP4,1.0247,0.9990,1.0247,312.1688
+B4d 16 ch (CAP4 only),a5_serial_B16_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,1.0232,1.0232,ClosedCAP4,1.0232,0.9716,1.0232,337.8071
+B4d 16 ch (CAP4 only),a5_serial_B16_ctx1K_i256,lock step,decode step,ClosedCAP4,1.0267,1.0267,ClosedCAP4,1.0267,0.9446,1.0267,270.4895
+B4d 16 ch (CAP4 only),a5_serial_B16_ctx1K_i256_dr02,drift 2%,decode step,ClosedCAP4,1.0250,1.0250,ClosedCAP4,1.0250,0.9431,1.0250,307.2341
+B4d 16 ch (CAP4 only),a5_serial_B16_ctx8K,lock step,decode step,ClosedCAP4,1.0044,1.0044,ClosedCAP4,1.0044,0.9447,1.0044,363.4099
+B4d 16 ch (CAP4 only),a5_serial_B16_ctx8K_dr02,drift 2%,decode step,ClosedCAP4,1.0109,1.0109,ClosedCAP4,1.0109,0.9208,1.0109,385.8099
+B4d 16 ch (CAP4 only),a5_serial_B1_ctx1K,lock step,decode step,ClosedCAP4,1.0597,1.0597,ClosedCAP4,1.0597,0.9450,1.0597,433.9636
+B4d 16 ch (CAP4 only),a5_serial_B1_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,1.0741,1.0741,ClosedCAP4,1.0741,0.9492,1.0741,437.7746
+B4d 16 ch (CAP4 only),a5_serial_B64_ctx1K,lock step,decode step,ClosedCAP4,1.0259,1.0259,ClosedCAP4,1.0259,0.9772,1.0259,297.7443
+B4d 16 ch (CAP4 only),a5_serial_B64_ctx1K_dr02,drift 2%,decode step,ClosedCAP4,1.0265,1.0265,ClosedCAP4,1.0265,0.9630,1.0265,316.5170

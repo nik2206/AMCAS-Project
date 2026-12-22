@@ -19,3 +19,6 @@ class PredCAP(Component):
     p_init = Param(int, default=1)
     stats_path = Param(str, default='')
     log_path = Param(str, default='')
+    arrivals_out = Param(str, default='')
+    arrivals_in = Param(str, default='')
+    oracle_ap = Param(int, default=1)

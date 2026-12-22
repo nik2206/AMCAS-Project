@@ -51,7 +51,7 @@ TESTS = {  # name -> (motif, what it checks)
 POLICIES = {
     "CAP4": "PA0_4_4", "CAP8": "PA0_8_8", "CAP16": "PA0_16_16",
     "A0": "PA0", "A0-2": "PA0_2_16", "A1": "PA1", "A1-2": "PA1_2_16", "A2": "PA2",
-    "A2r": "PA2R",
+    "A2r": "PA2R", "Oracle": "Oracle", "OraclePRE": "OraclePRE",
 }
 CHECK_FIXED = {"ClosedCAP4": "CAP4", "ClosedCAP8": "CAP8", "ClosedCAP16": "CAP16"}  # must equal
 
@@ -88,7 +88,7 @@ def make_trace(test):
 
 def run(job):
     test, label, policy, path = job
-    log = f"{path}.{label}.close_log.csv" if policy.startswith("PA") else ""
+    log = f"{path}.{label}.close_log.csv" if policy.startswith("PA") or policy.startswith("Oracle") else ""
     cmd_res = sweep.run_sim(path, "hbm3", "RoBaRaCoCh", policy, 1) if not log else None
     if log:
         import subprocess

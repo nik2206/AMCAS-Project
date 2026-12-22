@@ -20,6 +20,12 @@ Row policies:
               trained on the next request in arrival order), PA2 = A2 (A0 with two rule
               changes), PA2R = A2r (A2 without the down-vote for an early close of a
               reopened fragment). --policy-log writes one line per row close.
+  Oracle      look-ahead policy oracle (upper bound, PredCAP mode oracle): two passes. Pass 1
+              runs CAP4 and records every controller's arrival sequence (bank, row); pass 2
+              closes a row after an access unless that bank's next request is the same row.
+              Reported numbers are pass 2's; wall_s covers both. Oracle closes with RDA/WRA
+              (as CAP and the predictors do); OraclePRE closes with PREpb only (Ramulator's
+              RDA and PRE timings differ by up to ~0.5% on C2, so both bound the headroom).
   RAdaptive[<lo>_<hi>]  region-aware AdaptiveCAP (B4e): rows in the trace's weight
               regions close after 4 accesses and do not train; the rest as Adaptive
 
@@ -107,7 +113,16 @@ def weight_rows(trace, dram, channels):
     return ",".join(out)
 
 
-def make_policy(name, stats_path="", wrows="", log_path=""):
+ORACLES = ("Oracle", "OraclePRE")
+
+
+def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in=""):
+    if name in ORACLES:
+        return ramulator.row_policy.PredCAP(mode="oracle", stats_path=stats_path, log_path=log_path,
+                                            arrivals_in=arr_in, oracle_ap=0 if name == "OraclePRE" else 1)
+    if arr_out:  # oracle record pass
+        assert name == "PA0_4_4", name
+        return ramulator.row_policy.PredCAP(mode="a0", cap_lo=4, cap_hi=4, arrivals_out=arr_out)
     if name in POLICIES:
         return POLICIES[name]()
     if name.startswith("RAdaptive"):
@@ -132,11 +147,12 @@ def make_policy(name, stats_path="", wrows="", log_path=""):
 # Counters reported by AdaptiveCAP (see adaptive_cap.cpp finalize()).
 POLICY_STATS = ["policy_close_by_level", "premature", "confirmed", "early_close", "banks_by_level_at_end"]
 # Extra counters reported by PredCAP (pred_cap.cpp finalize()); per boundary values joined by "|".
-PRED_STATS = ["pred_n", "pred_correct", "pred_cont", "pred_discarded", "fifo_left", "fragment_close"]
+PRED_STATS = ["pred_n", "pred_correct", "pred_cont", "pred_discarded", "fifo_left", "fragment_close",
+              "oracle_mismatch"]
 
 
 def is_stateful(policy):
-    return "Adaptive" in policy or policy[:3] in ("PA0", "PA1", "PA2")
+    return "Adaptive" in policy or policy[:3] in ("PA0", "PA1", "PA2") or policy in ORACLES
 
 # Per-controller counters that are summed across channels.
 SUM_KEYS = [
@@ -166,6 +182,23 @@ def check_trace(trace, dram, mapper, channels=1):
 
 
 def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1, policy_log=""):
+    if policy not in ORACLES:
+        return _simulate(trace, dram, mapper, policy, channels, policy_log)
+    # Two passes; the arrival files are per run (pid) and per channel, deleted afterwards.
+    arr = f"{trace}.{mapper}.{channels}ch.{os.getpid()}.arrivals"
+    paths = [f"{arr}.ch{i}" for i in range(channels)]
+    try:
+        rec = _simulate(trace, dram, mapper, "PA0_4_4", channels, arr_out=arr)
+        out = _simulate(trace, dram, mapper, policy, channels, policy_log, arr_in=arr)
+    finally:
+        for path in paths:
+            if os.path.exists(path):
+                os.remove(path)
+    out["wall_s"] = round(out["wall_s"] + rec["wall_s"], 2)
+    return out
+
+
+def _simulate(trace, dram, mapper, policy, channels, policy_log="", arr_out="", arr_in=""):
     check_trace(trace, dram, mapper, channels)
     if mapper not in dram_model.BASELINES and dram not in ("hbm3", "lpddr5", "ddr5"):
         raise SystemExit("candidate mappers are only modelled for HBM3, LPDDR5 and DDR5")
@@ -173,7 +206,7 @@ def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1,
         raise SystemExit("LPDDR5 / DDR5 candidates are modelled for one channel only")
     native = mapper if mapper in dram_model.BASELINES else "RoBaRaCoCh"
     # AdaptiveCAP writes its counters here at finalize (unique per trace/mapper/policy).
-    stats_path = f"{trace}.{mapper}.{policy}.policy_stats.json" if is_stateful(policy) else ""
+    stats_path = f"{trace}.{mapper}.{policy}.policy_stats.json" if is_stateful(policy) and not arr_out else ""
     wrows = weight_rows(trace, dram, channels) if policy.startswith("RAdaptive") else ""
     d = DRAMS[dram]
     ctrls = [
@@ -182,7 +215,8 @@ def simulate(trace, dram="hbm3", mapper="RoBaRaCoCh", policy="Open", channels=1,
             scheduler=ramulator.scheduler.FRFCFS(),
             refresh_manager=d["refresh"](),
             row_policy=make_policy(policy, f"{stats_path}.ch{i}" if stats_path and channels > 1 else stats_path,
-                                   wrows, f"{policy_log}.ch{i}" if policy_log and channels > 1 else policy_log),
+                                   wrows, f"{policy_log}.ch{i}" if policy_log and channels > 1 else policy_log,
+                                   f"{arr_out}.ch{i}" if arr_out else "", f"{arr_in}.ch{i}" if arr_in else ""),
             addr_mapper=getattr(ramulator.addr_mapper, native)(),
         )
         for i in range(channels)

@@ -1824,3 +1824,36 @@ the rebuild left A0/A1/A2 unchanged. C2 rerun: all old rows identical to before.
   up-vote). Disturbance: the short 4-run drops cap 16 -> 8, so the next 16-run splits (then
   recovers). Loop 12: cap 16 -> early close at 12 -> cap 8 -> split -> up -> cap 16 -> ...
 - A1 is still the only policy that passes every test. A2r goes into C3 as specified.
+
+## 2026-12-22 — Policy oracle built and checked
+
+**New code.** PredCAP mode `oracle` + param `arrivals_out` (any mode: one line `bank row` per
+arrival) and `arrivals_in`. run_one policies `Oracle` / `OraclePRE` run two passes: pass 1 =
+CAP4 recording each controller's arrival sequence, pass 2 = oracle replay (files deleted after;
+wall_s covers both, ~2x a normal run). Oracle rule, after each access: keep the row open if a
+buffered unserved request hits it (FR-FCFS serves it next); else close if another row is
+buffered; else close unless the next request to arrive at the bank is the same row. No cap.
+Every replayed arrival is checked against the recording (`pol_oracle_mismatch`).
+`Oracle` closes with RDA/WRA (like CAP and the predictors), else PREpb when nothing is buffered;
+`OraclePRE` (`oracle_ap=0`) closes only with injected PREpb. verify_predcap: still 80/80.
+
+**C2 check (passes).** Both oracles: 0 conflicts, 0 premature closes, 0 mismatches; every run
+exact except the 1-in-64 run split by refresh that every policy has; best of the two = the
+fastest policy on all 8 tests. Oracle alone is 0.5% slower than CAP16 on loop12 / alternating
+and 0.3% faster on stable8; OraclePRE equals CAP16 to the cycle on all non-stable8 tests. So the
+gap is Ramulator's RDA-vs-PRE timing, not the decisions. Use max(Oracle, OraclePRE) as headroom.
+
+**Smoke test (not a result set; seed 33 C0 traces, KVX128; speed-up vs A0).**
+
+| trace | ch | CAP4 | best fixed / Closed | A1 | Oracle | OraclePRE |
+|---|---|---|---|---|---|---|
+| a3_B4_whole | 1 | 1.131 | CAP4 1.131 | 1.090 | **1.172** | 1.171 |
+| a3_B4_whole | 16 | 1.010 | CAP4 1.010 | 1.016 | **1.040** | 1.035 |
+| a3_B64_per_head | 1 | 1.000 | 1.000 | 1.000 | **1.016** | 1.001 |
+| a3_B64_per_head | 16 | 1.000 | Closed 1.150 | 1.000 | **1.187** | 1.150 |
+| a0_rand | 1 | 1.000 | CAP2 1.445 | 1.000 | **1.460** | 1.443 |
+| a0_rand | 16 | 1.000 | Closed 1.135 | 1.000 | **1.201** | 1.134 |
+
+Mismatch 0 everywhere (1 and 16 ch), so arrival order is indeed policy-independent here.
+The oracle beats every fixed cap, Open, Closed and A0 on all six. First sign that headroom
+over A0 is well above 3% on some traces; the gate itself is C3.

@@ -44,6 +44,17 @@ namespace Ramulator {
 //       not depend on the decision, unlike the order FR-FCFS serves requests in.
 //       Predictions still open at an all-bank close or at the end are discarded.
 //
+//   oracle  Look-ahead upper bound (run plan v3, Section 3). Needs arrivals_in: the
+//       per-bank arrival sequence (bank,row per line) recorded by an earlier run of the
+//       same trace with arrivals_out set (any mode; arrival order does not depend on the
+//       row policy, and every arrival is checked against the file: oracle_mismatch).
+//       After each access the row is closed (RD -> RDA, else PREpb) unless the bank's next
+//       request is to the same row: a buffered unserved request to the open row (FR-FCFS
+//       serves it next as a hit) means keep; otherwise, if other rows are buffered, close;
+//       if nothing is buffered, the next request to arrive decides. No cap: a row stays
+//       open for as long as its run lasts. Closes made by the oracle log as "cap".
+//
+// arrivals_out, if set (any mode), gets one line per arrival: bank row.
 // With cap_lo == cap_hi every mode is exactly ClosedCAP(cap_lo).
 // log_path, if set, gets one line per row close: clk,bank,row,accesses,cap,reason
 // (reason: cap = closed by the policy at its cap, early = closed before the cap,
@@ -56,14 +67,18 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   const DRAMSpec* m_spec = nullptr;
 
   std::string m_mode_str = "a1";
-  int m_mode = 1;  // 0 = a0, 1 = a1, 2 = a2, 3 = a2r
+  int m_mode = 1;  // 0 = a0, 1 = a1, 2 = a2, 3 = a2r, 4 = oracle
   int m_cap_lo = 4;
   int m_cap_hi = 16;
   int m_ctr_init = 1;
   int m_p_init = 1;
+  int m_oracle_ap = 1;  // oracle: 1 = close with RDA/WRA when possible, 0 = PREpb only
   std::string m_stats_path;
   std::string m_log_path;
   std::ofstream m_log;
+  std::string m_arr_out_path;
+  std::string m_arr_in_path;
+  std::ofstream m_arr_out;
 
   int m_levels = 0;  // L
   int m_ctr_max = 1;
@@ -94,7 +109,11 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   };
   std::vector<int> m_p;
   std::vector<Pred> m_pred;
-  std::vector<std::deque<std::pair<int, int>>> m_fifo;  // (row, col) of unserved requests
+  std::vector<std::deque<std::pair<int, int>>> m_fifo;  // (row, col) of unserved requests (a1, oracle)
+  // oracle: recorded per-bank arrival rows, arrivals seen so far, close made by the oracle
+  std::vector<std::vector<int>> m_future;
+  std::vector<size_t> m_arrived;
+  std::vector<bool> m_oracle_closing;
 
   // Statistics
   std::vector<size_t> m_s_policy_close;  // per level
@@ -106,10 +125,16 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   std::vector<size_t> m_s_pred_correct;  // per boundary
   std::vector<size_t> m_s_pred_cont;     // per boundary: predictions of "continue"
   size_t m_s_pred_discarded = 0;
+  size_t m_s_oracle_mismatch = 0;  // arrivals that differ from the recorded sequence
 
   int ctr_level(int bank) const { return m_ctr[bank] >> 1; }
 
+  bool uses_fifo() const { return m_mode == 1 || m_mode == 4; }
+
   int cap_of(int bank) const {
+    if (m_mode == 4) {
+      return m_cap_hi;  // only used for logging; the oracle has no cap
+    }
     if (m_mode != 1) {
       return m_cap_lo << ctr_level(bank);
     }
@@ -140,6 +165,9 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     RAMULATOR_PARSE_PARAM(m_p_init, int, "p_init").default_val(1);
     RAMULATOR_PARSE_PARAM(m_stats_path, std::string, "stats_path").default_val("");
     RAMULATOR_PARSE_PARAM(m_log_path, std::string, "log_path").default_val("");
+    RAMULATOR_PARSE_PARAM(m_arr_out_path, std::string, "arrivals_out").default_val("");
+    RAMULATOR_PARSE_PARAM(m_arr_in_path, std::string, "arrivals_in").default_val("");
+    RAMULATOR_PARSE_PARAM(m_oracle_ap, int, "oracle_ap").default_val(1);
     if (m_mode_str == "a0") {
       m_mode = 0;
     } else if (m_mode_str == "a1") {
@@ -148,8 +176,13 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       m_mode = 2;
     } else if (m_mode_str == "a2r") {
       m_mode = 3;
+    } else if (m_mode_str == "oracle") {
+      m_mode = 4;
+      if (m_arr_in_path.empty()) {
+        throw std::runtime_error("PredCAP: mode oracle needs arrivals_in");
+      }
     } else {
-      throw std::runtime_error("PredCAP: mode must be a0, a1, a2 or a2r");
+      throw std::runtime_error("PredCAP: mode must be a0, a1, a2, a2r or oracle");
     }
     if (m_cap_lo < 1 || m_cap_hi < m_cap_lo) {
       throw std::runtime_error("PredCAP: need 1 <= cap_lo <= cap_hi");
@@ -206,6 +239,25 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     m_p.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), m_p_init);
     m_pred.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), Pred{});
     m_fifo.assign(num_banks, {});
+    m_future.assign(num_banks, {});
+    m_arrived.assign(num_banks, 0);
+    m_oracle_closing.assign(num_banks, false);
+    if (m_mode == 4) {
+      std::ifstream in(m_arr_in_path);
+      if (!in) {
+        throw std::runtime_error("PredCAP: cannot read arrivals_in " + m_arr_in_path);
+      }
+      int b, row;
+      while (in >> b >> row) {
+        if (b < 0 || b >= num_banks) {
+          throw std::runtime_error("PredCAP: bank out of range in arrivals_in");
+        }
+        m_future[b].push_back(row);
+      }
+    }
+    if (!m_arr_out_path.empty()) {
+      m_arr_out.open(m_arr_out_path);
+    }
 
     if (!m_log_path.empty()) {
       m_log.open(m_log_path);
@@ -240,15 +292,48 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     }
   }
 
-  void on_arrive(const Request& req) override {
-    if (m_mode != 1) {
-      return;
+  // oracle: should the open row `row` of `bank` close? skip = the request being served now
+  // (still in the FIFO), excluded once.
+  bool oracle_close(int bank, int row, const std::pair<int, int>* skip) const {
+    bool others = false;
+    bool skipped = (skip == nullptr);
+    for (const auto& e : m_fifo[bank]) {
+      if (!skipped && e == *skip) {
+        skipped = true;
+        continue;
+      }
+      if (e.first == row) {
+        return false;
+      }
+      others = true;
     }
+    if (others) {
+      return true;
+    }
+    size_t i = m_arrived[bank];
+    return i >= m_future[bank].size() || m_future[bank][i] != row;
+  }
+
+  void on_arrive(const Request& req) override {
     int bank = bank_of(req);
     if (bank < 0) {
       return;
     }
     int row = req.addr_vec[m_row_level];
+    if (m_arr_out.is_open()) {
+      m_arr_out << bank << ' ' << row << '\n';
+    }
+    if (m_mode == 4) {
+      size_t i = m_arrived[bank]++;
+      if (i >= m_future[bank].size() || m_future[bank][i] != row) {
+        m_s_oracle_mismatch++;
+      }
+      m_fifo[bank].emplace_back(row, req.addr_vec[m_col_level]);
+      return;
+    }
+    if (m_mode != 1) {
+      return;
+    }
     if (m_fifo[bank].empty()) {  // open predictions wait only when nothing was buffered
       for (int b = 0; b < m_levels; b++) {
         if (m_pred[bank * m_levels + b].valid) {
@@ -264,7 +349,26 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       return;
     }
     int bank = bank_of(req);
-    if (bank < 0 || m_col_accesses[bank] < cap_of(bank)) {
+    if (bank < 0) {
+      return;
+    }
+    if (m_mode == 4) {
+      if (!m_oracle_ap || (req.command != m_cmd_rd && req.command != m_cmd_wr)) {
+        return;
+      }
+      std::pair<int, int> cur(req.addr_vec[m_row_level], req.addr_vec[m_col_level]);
+      if (!oracle_close(bank, cur.first, &cur)) {
+        return;
+      }
+      int ap = (req.command == m_cmd_rd) ? m_cmd_rda : m_cmd_wra;
+      if (m_ctrl->check_timing(ap, req.addr_vec)) {
+        req.command = ap;
+        req.final_command = ap;
+        m_oracle_closing[bank] = true;
+      }
+      return;
+    }
+    if (m_col_accesses[bank] < cap_of(bank)) {
       return;
     }
     if (req.command == m_cmd_rd && m_ctrl->check_timing(m_cmd_rda, req.addr_vec)) {
@@ -301,7 +405,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     }
 
     // A served request leaves the arrival FIFO (RD/WR/RDA/WRA all serve one).
-    if (meta.is_accessing && m_mode == 1) {
+    if (meta.is_accessing && uses_fifo()) {
       int bank = bank_of(req);
       if (bank >= 0) {
         auto& q = m_fifo[bank];
@@ -321,7 +425,11 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
         if (per_bank && m_open_row[id] != -1) {
           int cap = cap_of(id);
           int lvl = level_of_cap(cap);
-          if (m_col_accesses[id] >= cap) {
+          if (m_mode == 4 ? m_oracle_closing[id] : m_col_accesses[id] >= cap) {
+            if (m_mode == 4) {
+              cap = m_col_accesses[id];
+              lvl = 0;
+            }
             m_s_policy_close[lvl]++;
             log_close(id, m_open_row[id], m_col_accesses[id], cap, "cap");
             if (m_mode != 1) {
@@ -365,6 +473,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
         m_prepb_injected[id] = false;
         m_open_row[id] = -1;
         m_fragment[id] = false;
+        m_oracle_closing[id] = false;
       });
     }
 
@@ -399,7 +508,15 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
 
   void pre_schedule() override {
     for (int i = 0; i < static_cast<int>(m_col_accesses.size()); i++) {
-      if (m_col_accesses[i] < cap_of(i) || m_prepb_injected[i]) {
+      if (m_mode == 4) {
+        // Close ahead of a different row that has not arrived yet (a buffered one is
+        // handled by the RDA upgrade or the scheduler's own precharge).
+        if (m_prepb_injected[i] || m_open_row[i] == -1 || m_col_accesses[i] == 0 ||
+            (m_oracle_ap && !m_fifo[i].empty()) ||
+            !oracle_close(i, m_open_row[i], nullptr)) {
+          continue;
+        }
+      } else if (m_col_accesses[i] < cap_of(i) || m_prepb_injected[i]) {
         continue;
       }
       AddrVec_t addr(m_spec->level_count, -1);
@@ -412,6 +529,9 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       Request req(std::move(addr), Request::Cmd, m_cmd_prepb);
       if (m_ctrl->priority_send(req)) {
         m_prepb_injected[i] = true;
+        if (m_mode == 4) {
+          m_oracle_closing[i] = true;
+        }
       }
     }
   }
@@ -419,6 +539,9 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   void finalize() override {
     if (m_log.is_open()) {
       m_log.close();
+    }
+    if (m_arr_out.is_open()) {
+      m_arr_out.close();
     }
     if (m_stats_path.empty()) {
       return;
@@ -438,10 +561,10 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     out << fmt::format(
         "{{\"policy_close_by_level\": \"{}\", \"premature\": {}, \"confirmed\": {}, \"early_close\": {}, "
         "\"banks_by_level_at_end\": \"{}\", \"pred_n\": \"{}\", \"pred_correct\": \"{}\", "
-        "\"pred_cont\": \"{}\", \"pred_discarded\": {}, \"fifo_left\": {}, \"fragment_close\": {}}}\n",
+        "\"pred_cont\": \"{}\", \"pred_discarded\": {}, \"fifo_left\": {}, \"fragment_close\": {}, \"oracle_mismatch\": {}}}\n",
         fmt::join(m_s_policy_close, "|"), m_s_premature, m_s_confirmed, m_s_early_close, fmt::join(banks_at, "|"),
         fmt::join(m_s_pred_n, "|"), fmt::join(m_s_pred_correct, "|"), fmt::join(m_s_pred_cont, "|"),
-        m_s_pred_discarded, fifo_left, m_s_fragment_close);
+        m_s_pred_discarded, fifo_left, m_s_fragment_close, m_s_oracle_mismatch);
   }
 };
 

@@ -5,7 +5,7 @@
 1. Old results reproduce: KVX128 + Adaptive (AdaptiveCAP) on B8 traces (seed 30), 1 and
    16 channels, must match results/partB_proposal/b8_*/results.csv exactly.
 2. PA0 (PredCAP mode a0) must match AdaptiveCAP exactly on the same jobs.
-3. PA1_4_4 and PA2_4_4 must match ClosedCAP4 from C0 (seed 33) exactly.
+3. PA1_4_4, PA2_4_4 and PA2R_4_4 must match ClosedCAP4 from C0 (seed 33) exactly.
 "Exactly" = same row hits, misses, conflicts and cycles. Writes nothing in results/.
 """
 import argparse
@@ -41,7 +41,7 @@ def main():
     for t in TRACES:
         for ch in (1, 16):
             jobs += [("b8", t, 30, "KVX128", "Adaptive", ch), ("b8", t, 30, "KVX128", "PA0", ch)]
-            jobs += [("c0", t, 33, "KVX128", pol, ch) for pol in ("PA1_4_4", "PA2_4_4")]
+            jobs += [("c0", t, 33, "KVX128", pol, ch) for pol in ("PA1_4_4", "PA2_4_4", "PA2R_4_4")]
     with ProcessPoolExecutor(a.jobs) as pool:
         out = list(pool.map(run, jobs))
     got = {k: r for k, r in out}
@@ -60,13 +60,14 @@ def main():
                 ("PA0 == AdaptiveCAP", got[("b8", t, 30, "KVX128", "PA0", ch)], got[("b8", t, 30, "KVX128", "Adaptive", ch)]),
                 ("PA1_4_4 == CAP4 (C0)", got[("c0", t, 33, "KVX128", "PA1_4_4", ch)], ref(c0, t, 33, "ClosedCAP4", ch)),
                 ("PA2_4_4 == CAP4 (C0)", got[("c0", t, 33, "KVX128", "PA2_4_4", ch)], ref(c0, t, 33, "ClosedCAP4", ch)),
+                ("PA2R_4_4 == CAP4 (C0)", got[("c0", t, 33, "KVX128", "PA2R_4_4", ch)], ref(c0, t, 33, "ClosedCAP4", ch)),
             ]
             for label, x, y in checks:
                 diff = {f: (int(x[f]), int(y[f])) for f in FIELDS if int(x[f]) != int(y[f])}
                 if diff:
                     fails += 1
                     print(f"DIFF {label} {t} {ch}ch: {diff}")
-    n = len(TRACES) * 2 * 4
+    n = len(TRACES) * 2 * 5
     print(f"{n - fails}/{n} checks identical")
     print("VERIFY", "PASS" if fails == 0 else "FAIL")
     sys.exit(1 if fails else 0)

@@ -30,6 +30,11 @@ namespace Ramulator {
 //   a2  a0 with two rule changes (run plan v2): a lowest-level cap close followed by a
 //       different row holds the counter (no down), and every early close moves it down.
 //
+//   a2r a2, except that an early close of a fragment does not move the counter down.
+//       A fragment is an activation that reopened the row the policy had just closed at
+//       its cap (a premature close, which already voted up); when the next row's
+//       conflict closes it, that is the end of the split run, not evidence of a short run.
+//
 //   a1  One 2-bit counter per bank and boundary (P at cap_lo, 2*cap_lo, ...; L counters).
 //       The bank's cap is the first boundary whose counter predicts "close" (state < 2),
 //       else cap_hi. When a row reaches a boundary that is consulted, the prediction is
@@ -51,7 +56,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   const DRAMSpec* m_spec = nullptr;
 
   std::string m_mode_str = "a1";
-  int m_mode = 1;  // 0 = a0, 1 = a1, 2 = a2
+  int m_mode = 1;  // 0 = a0, 1 = a1, 2 = a2, 3 = a2r
   int m_cap_lo = 4;
   int m_cap_hi = 16;
   int m_ctr_init = 1;
@@ -80,6 +85,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   std::vector<int> m_closed_row;
   std::vector<bool> m_pending;
   std::vector<bool> m_pending_lo;
+  std::vector<bool> m_fragment;  // a2r: the open activation reopened the row closed at its cap
   // a1: per (bank, boundary) counter and open prediction; per-bank arrival FIFO
   struct Pred {
     bool valid = false;
@@ -95,6 +101,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   size_t m_s_premature = 0;
   size_t m_s_confirmed = 0;
   size_t m_s_early_close = 0;
+  size_t m_s_fragment_close = 0;  // a2r: early closes of fragments (no down-vote)
   std::vector<size_t> m_s_pred_n;        // per boundary
   std::vector<size_t> m_s_pred_correct;  // per boundary
   std::vector<size_t> m_s_pred_cont;     // per boundary: predictions of "continue"
@@ -139,8 +146,10 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       m_mode = 1;
     } else if (m_mode_str == "a2") {
       m_mode = 2;
+    } else if (m_mode_str == "a2r") {
+      m_mode = 3;
     } else {
-      throw std::runtime_error("PredCAP: mode must be a0, a1 or a2");
+      throw std::runtime_error("PredCAP: mode must be a0, a1, a2 or a2r");
     }
     if (m_cap_lo < 1 || m_cap_hi < m_cap_lo) {
       throw std::runtime_error("PredCAP: need 1 <= cap_lo <= cap_hi");
@@ -193,6 +202,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     m_closed_row.assign(num_banks, -1);
     m_pending.assign(num_banks, false);
     m_pending_lo.assign(num_banks, false);
+    m_fragment.assign(num_banks, false);
     m_p.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), m_p_init);
     m_pred.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), Pred{});
     m_fifo.assign(num_banks, {});
@@ -273,6 +283,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       int bank = bank_of(req);
       if (bank >= 0) {
         int row = req.addr_vec[m_row_level];
+        m_fragment[bank] = (m_mode == 3 && m_pending[bank] && row == m_closed_row[bank]);
         if (m_mode != 1 && m_pending[bank]) {
           if (row == m_closed_row[bank]) {
             m_ctr[bank] = std::min(m_ctr[bank] + 1, m_ctr_max);
@@ -325,9 +336,11 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
                 m_ctr[id] = std::max(m_ctr[id] - 1, 0);
                 m_s_early_close++;
               }
-            } else if (m_mode == 2) {
+            } else if (m_mode == 2 || (m_mode == 3 && !m_fragment[id])) {
               m_ctr[id] = std::max(m_ctr[id] - 1, 0);
               m_s_early_close++;
+            } else if (m_mode == 3) {
+              m_s_fragment_close++;
             } else {
               m_s_early_close++;
             }
@@ -351,6 +364,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
         m_col_accesses[id] = 0;
         m_prepb_injected[id] = false;
         m_open_row[id] = -1;
+        m_fragment[id] = false;
       });
     }
 
@@ -424,10 +438,10 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     out << fmt::format(
         "{{\"policy_close_by_level\": \"{}\", \"premature\": {}, \"confirmed\": {}, \"early_close\": {}, "
         "\"banks_by_level_at_end\": \"{}\", \"pred_n\": \"{}\", \"pred_correct\": \"{}\", "
-        "\"pred_cont\": \"{}\", \"pred_discarded\": {}, \"fifo_left\": {}}}\n",
+        "\"pred_cont\": \"{}\", \"pred_discarded\": {}, \"fifo_left\": {}, \"fragment_close\": {}}}\n",
         fmt::join(m_s_policy_close, "|"), m_s_premature, m_s_confirmed, m_s_early_close, fmt::join(banks_at, "|"),
         fmt::join(m_s_pred_n, "|"), fmt::join(m_s_pred_correct, "|"), fmt::join(m_s_pred_cont, "|"),
-        m_s_pred_discarded, fifo_left);
+        m_s_pred_discarded, fifo_left, m_s_fragment_close);
   }
 };
 

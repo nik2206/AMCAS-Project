@@ -1799,3 +1799,28 @@ Phase shift, runs until 3 exact closes in a row after a switch (32 = never): A0 
 - Caveat: one bank and one stream, so holding a row open costs almost nothing and CAP16 has the
   best cycles everywhere. C2 tests what each policy learns, not bandwidth; that is C3.
 - Not run (gated on C3, as planned): periodic, gradual, across-bank and mixed tests.
+
+## 2026-12-22 — A2r built; C2 rerun
+
+**New code.** PredCAP mode `a2r` (`pred_cap.cpp`, run_one policy `PA2R[_lo_hi]`): A2, except an
+early close of a *fragment* (an activation that reopened the row the policy had just closed at
+its cap) does not move the counter down. New counter `fragment_close` (pol_fragment_close).
+Check: `sim/verify_predcap.py` now also checks PA2R_4_4 == CAP4 (C0): **80/80 identical**, so
+the rebuild left A0/A1/A2 unchanged. C2 rerun: all old rows identical to before.
+
+| test (cycles vs best) | A0 | A1 | A2 | **A2r** | A2r split runs |
+|---|---|---|---|---|---|
+| stable 8 / 16 | 1.02 / 1.03 | 1.00 / 1.00 | 1.54 / 1.49 | **1.02 / 1.03** | 3% / 5% |
+| disturbance | 1.01 | 1.00 | 1.54 | **1.09** | 16% (the 16-run after each short run) |
+| alternating 4,16 | 1.57 | 1.01 | 1.58 | **1.31** | 51% |
+| phase shift | 1.01 | 1.00 | 1.23 | **1.02** | 3%; lag 2.7 (4->16) / 3.0 (16->4) |
+| loop 12 | 1.50 | 1.00 | 1.51 | **1.28** | 53% (alternates late / split) |
+| random 4/8/16 | 1.25 | 1.08 | 1.41 | **1.23** | 33% |
+
+- **Fixes stable 8/16** (A2's failure) and phase shift: adapts both ways in ~3 runs, where A0
+  never comes back down (lag 31.5).
+- **Still fails disturbance and loop 12.** Every early close that is not a fragment still votes
+  down, and one vote crosses a level (the counter sits just above a level boundary after an
+  up-vote). Disturbance: the short 4-run drops cap 16 -> 8, so the next 16-run splits (then
+  recovers). Loop 12: cap 16 -> early close at 12 -> cap 8 -> split -> up -> cap 16 -> ...
+- A1 is still the only policy that passes every test. A2r goes into C3 as specified.

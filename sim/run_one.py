@@ -15,10 +15,11 @@ Row policies:
               adaptive_cap.cpp in ~/ramulator2): per-bank cap on the ladder
               4 / 8 / 16, trained on premature and early closes
   Adaptive<lo>_<hi>  the same with caps lo and hi
-  PA0 / PA1 / PA2[_<lo>_<hi>]  Part C PredCAP (pred_cap.cpp in ~/ramulator2): PA0 = A0
+  PA0 / PA1 / PA2 / PA2R[_<lo>_<hi>]  Part C PredCAP (pred_cap.cpp in ~/ramulator2): PA0 = A0
               re-implemented (identical to Adaptive), PA1 = A1 (two 2-bit counters per bank,
               trained on the next request in arrival order), PA2 = A2 (A0 with two rule
-              changes). --policy-log writes one line per row close.
+              changes), PA2R = A2r (A2 without the down-vote for an early close of a
+              reopened fragment). --policy-log writes one line per row close.
   RAdaptive[<lo>_<hi>]  region-aware AdaptiveCAP (B4e): rows in the trace's weight
               regions close after 4 accesses and do not train; the rest as Adaptive
 
@@ -120,17 +121,18 @@ def make_policy(name, stats_path="", wrows="", log_path=""):
         caps = name[len("Adaptive"):]
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
         return ramulator.row_policy.AdaptiveCAP(cap_lo=lo, cap_hi=hi, stats_path=stats_path)
-    if name[:3] in ("PA0", "PA1", "PA2"):  # Part C PredCAP (pred_cap.cpp): PA1, PA1_2_16, ...
-        caps = name[3:].lstrip("_")
+    if name[:3] in ("PA0", "PA1", "PA2"):  # Part C PredCAP (pred_cap.cpp): PA1, PA1_2_16, PA2R, ...
+        mode = "a2r" if name.startswith("PA2R") else "a" + name[2]
+        caps = name[len(mode) + 1:].lstrip("_")
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
-        return ramulator.row_policy.PredCAP(mode="a" + name[2], cap_lo=lo, cap_hi=hi,
+        return ramulator.row_policy.PredCAP(mode=mode, cap_lo=lo, cap_hi=hi,
                                             stats_path=stats_path, log_path=log_path)
     raise SystemExit(f"unknown policy {name}")
 
 # Counters reported by AdaptiveCAP (see adaptive_cap.cpp finalize()).
 POLICY_STATS = ["policy_close_by_level", "premature", "confirmed", "early_close", "banks_by_level_at_end"]
 # Extra counters reported by PredCAP (pred_cap.cpp finalize()); per boundary values joined by "|".
-PRED_STATS = ["pred_n", "pred_correct", "pred_cont", "pred_discarded", "fifo_left"]
+PRED_STATS = ["pred_n", "pred_correct", "pred_cont", "pred_discarded", "fifo_left", "fragment_close"]
 
 
 def is_stateful(policy):

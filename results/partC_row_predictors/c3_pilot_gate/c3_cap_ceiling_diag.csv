@@ -1,0 +1,9 @@
+trace,PA0,Open,ClosedCAP16,ClosedCAP32,ClosedCAP64,PA0_4_64,PA1_4_64,Oracle
+a2_b16_scattered_whole,1.0,0.874,1.001,1.166,0.874,1.066,1.166,1.177
+a2_b16_scattered_whole acc/act,15.1,28.2,15.2,29.7,28.2,23.3,29.6,29.7
+a2_b16_scattered_per_head,1.0,0.656,0.656,0.656,0.656,1.0,1.019,1.029
+a2_b16_scattered_per_head acc/act,7.5,7.8,7.8,7.8,7.8,7.5,7.8,7.8
+a5_serial_B16_ctx1K_dr02,1.0,0.63,0.63,0.63,0.63,1.0,1.001,1.007
+a5_serial_B16_ctx1K_dr02 acc/act,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9
+a3_B4_whole,1.0,0.881,0.919,0.907,0.881,0.984,1.084,1.172
+a3_B4_whole acc/act,5.2,6.3,5.9,6.4,6.3,5.3,5.6,6.5

@@ -1,0 +1,40 @@
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c3/a3_B4_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 262144, 'span_bytes': 267878400, 'avg_run_lines': 16.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c3/a5_serial_B16_ctx1K_dr02_s33_r32.trace: {'requests': 1000000, 'unique_lines': 470480, 'span_bytes': 160432128, 'avg_run_lines': 16.000512016384523}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c3/a2_b16_scattered_per_head_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 268008960, 'avg_run_lines': 4.0}
+wrote /home/abhinav_vk/Documents/AMCAS_Project/data/traces/c3/a2_b16_scattered_whole_s33_r32.trace: {'requests': 1000000, 'unique_lines': 1000000, 'span_bytes': 267681792, 'avg_run_lines': 511.77072671443193}
+[c3] remapping 4 traces for candidate mappers
+[c3] 32 runs to do, 0 already done, 16 parallel
+  [1/32] a2_b16_scattered_whole s33 KVX128      PA0        hit=0.934 conf=0.008 bw=34355
+  [2/32] a2_b16_scattered_per_head s33 KVX128      PA0_2_16   hit=0.867 conf=0.007 bw=35176
+  [3/32] a2_b16_scattered_per_head s33 KVX128      PA1        hit=0.872 conf=0.003 bw=35995
+  [4/32] a2_b16_scattered_per_head s33 KVX128      PA1_2_16   hit=0.872 conf=0.003 bw=35995
+  [5/32] a2_b16_scattered_whole s33 KVX128      PA1_2_16   hit=0.934 conf=0.008 bw=34355
+  [6/32] a2_b16_scattered_whole s33 KVX128      PA1        hit=0.934 conf=0.008 bw=34355
+  [7/32] a2_b16_scattered_whole s33 KVX128      ClosedCAP4 hit=0.766 conf=0.006 bw=25431
+  [8/32] a2_b16_scattered_whole s33 KVX128      PA0_2_16   hit=0.934 conf=0.008 bw=34357
+  [9/32] a2_b16_scattered_per_head s33 KVX128      PA0        hit=0.867 conf=0.007 bw=35328
+  [10/32] a2_b16_scattered_per_head s33 KVX128      PA2R       hit=0.869 conf=0.004 bw=35593
+  [11/32] a2_b16_scattered_whole s33 KVX128      PA2R       hit=0.934 conf=0.008 bw=34336
+  [12/32] a2_b16_scattered_per_head s33 KVX128      ClosedCAP4 hit=0.748 conf=0.068 bw=21354
+  [13/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      ClosedCAP4 hit=0.742 conf=0.008 bw=28295
+  [14/32] a2_b16_scattered_whole s33 KVX128      OraclePRE  hit=0.966 conf=0.000 bw=40321
+  [15/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      PA0_2_16   hit=0.734 conf=0.018 bw=27285
+  [16/32] a2_b16_scattered_whole s33 KVX128      Oracle     hit=0.966 conf=0.000 bw=40420
+  [17/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      PA1        hit=0.742 conf=0.008 bw=28295
+  [18/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      PA0        hit=0.742 conf=0.008 bw=28276
+  [19/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      PA1_2_16   hit=0.742 conf=0.008 bw=28295
+  [20/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      PA2R       hit=0.742 conf=0.012 bw=27958
+  [21/32] a3_B4_whole s33 KVX128      ClosedCAP4 hit=0.744 conf=0.007 bw=28509
+  [22/32] a2_b16_scattered_per_head s33 KVX128      Oracle     hit=0.872 conf=0.001 bw=36370
+  [23/32] a2_b16_scattered_per_head s33 KVX128      OraclePRE  hit=0.872 conf=0.001 bw=36104
+  [24/32] a3_B4_whole s33 KVX128      PA1        hit=0.810 conf=0.019 bw=27459
+  [25/32] a3_B4_whole s33 KVX128      PA0        hit=0.807 conf=0.074 bw=25196
+  [26/32] a3_B4_whole s33 KVX128      PA0_2_16   hit=0.809 conf=0.080 bw=24974
+  [27/32] a3_B4_whole s33 KVX128      PA2R       hit=0.807 conf=0.050 bw=26309
+  [28/32] a3_B4_whole s33 KVX128      PA1_2_16   hit=0.810 conf=0.019 bw=27456
+  [29/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      OraclePRE  hit=0.745 conf=0.005 bw=28295
+  [30/32] a5_serial_B16_ctx1K_dr02 s33 KVX128      Oracle     hit=0.745 conf=0.005 bw=28474
+  [31/32] a3_B4_whole s33 KVX128      Oracle     hit=0.846 conf=0.005 bw=29518
+  [32/32] a3_B4_whole s33 KVX128      OraclePRE  hit=0.846 conf=0.005 bw=29493
+[c3] results in /home/abhinav_vk/Documents/AMCAS_Project/results/partC_row_predictors/c3_pilot_gate/results.csv
+amcas-c3 DONE rc=0 Tue Dec 22 07:56:16 AM IST 2026

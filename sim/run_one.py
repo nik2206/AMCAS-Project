@@ -15,11 +15,15 @@ Row policies:
               adaptive_cap.cpp in ~/ramulator2): per-bank cap on the ladder
               4 / 8 / 16, trained on premature and early closes
   Adaptive<lo>_<hi>  the same with caps lo and hi
-  PA0 / PA1 / PA2 / PA2R[_<lo>_<hi>]  Part C PredCAP (pred_cap.cpp in ~/ramulator2): PA0 = A0
+  PA0 .. PA7, PA2R[_<lo>_<hi>]  Part C PredCAP (pred_cap.cpp in ~/ramulator2): PA0 = A0
               re-implemented (identical to Adaptive), PA1 = A1 (two 2-bit counters per bank,
               trained on the next request in arrival order), PA2 = A2 (A0 with two rule
               changes), PA2R = A2r (A2 without the down-vote for an early close of a
-              reopened fragment). --policy-log writes one line per row close.
+              reopened fragment). PA3..PA7 = history predictors A3 local history, A4 GShare,
+              A5 tournament, A6 loop count, A7 TAGE-style (A1's framework, pred_cap.cpp).
+              Suffix P / N / L after the digit (PA1P, PA7N_4_32): decide = peek / pure /
+              legacy (default: legacy for PA1, peek for PA3..PA7; see pred_cap.cpp).
+              --policy-log writes one line per row close.
   Oracle      look-ahead policy oracle (upper bound, PredCAP mode oracle): two passes. Pass 1
               runs CAP4 and records every controller's arrival sequence (bank, row); pass 2
               closes a row after an access unless that bank's next request is the same row.
@@ -114,6 +118,7 @@ def weight_rows(trace, dram, channels):
 
 
 ORACLES = ("Oracle", "OraclePRE")
+DECIDE = {"P": "peek", "N": "pure", "L": "legacy"}
 
 
 def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in=""):
@@ -136,11 +141,15 @@ def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in="
         caps = name[len("Adaptive"):]
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
         return ramulator.row_policy.AdaptiveCAP(cap_lo=lo, cap_hi=hi, stats_path=stats_path)
-    if name[:3] in ("PA0", "PA1", "PA2"):  # Part C PredCAP (pred_cap.cpp): PA1, PA1_2_16, PA2R, ...
+    if name[:3] in ("PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7"):  # Part C PredCAP (pred_cap.cpp): PA1, PA1_2_16, PA2R, ...
         mode = "a2r" if name.startswith("PA2R") else "a" + name[2]
-        caps = name[len(mode) + 1:].lstrip("_")
+        rest = name[len(mode) + 1:]
+        decide = ""
+        if rest[:1] in DECIDE:  # PA1P / PA3N ...: how a prediction sets the open row's cap
+            decide, rest = DECIDE[rest[0]], rest[1:]
+        caps = rest.lstrip("_")
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
-        return ramulator.row_policy.PredCAP(mode=mode, cap_lo=lo, cap_hi=hi,
+        return ramulator.row_policy.PredCAP(mode=mode, cap_lo=lo, cap_hi=hi, decide=decide,
                                             stats_path=stats_path, log_path=log_path)
     raise SystemExit(f"unknown policy {name}")
 
@@ -148,11 +157,11 @@ def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in="
 POLICY_STATS = ["policy_close_by_level", "premature", "confirmed", "early_close", "banks_by_level_at_end"]
 # Extra counters reported by PredCAP (pred_cap.cpp finalize()); per boundary values joined by "|".
 PRED_STATS = ["pred_n", "pred_correct", "pred_cont", "pred_discarded", "fifo_left", "fragment_close",
-              "oracle_mismatch"]
+              "oracle_mismatch", "loop_cap"]
 
 
 def is_stateful(policy):
-    return "Adaptive" in policy or policy[:3] in ("PA0", "PA1", "PA2") or policy in ORACLES
+    return "Adaptive" in policy or policy[:3] in ("PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7") or policy in ORACLES
 
 # Per-controller counters that are summed across channels.
 SUM_KEYS = [

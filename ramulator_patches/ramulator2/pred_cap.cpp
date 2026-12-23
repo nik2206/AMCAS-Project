@@ -44,6 +44,34 @@ namespace Ramulator {
 //       not depend on the decision, unlike the order FR-FCFS serves requests in.
 //       Predictions still open at an all-bank close or at the end are discarded.
 //
+//   a3..a7  History predictors in A1's framework (run plan v3, Section 5): same boundaries,
+//       same cap walk (first boundary predicted "close"), same arrival-order label; only
+//       the predictor of each (bank, boundary) decision differs. Outcome o = 1 if the next
+//       request in arrival order was to the same row ("continue" was right).
+//     a3  Local history: per (bank, boundary) the last 2 outcomes select one of four 2-bit
+//         counters.
+//     a4  GShare: per channel (this controller), 6 bits of outcome history (all banks and
+//         boundaries, in resolve order) XOR bank id index 64 counters per boundary.
+//     a5  Tournament: runs a3 and a4 (both always train); a 2-bit selector per bank moves
+//         toward whichever was right when they disagree.
+//     a6  Loop count: per bank, the length of the last run of same-row arrivals (arrival
+//         order). Seen twice in a row (confidence >= 2): the cap is that length exactly
+//         (any value up to cap_hi, not only ladder steps). Otherwise the A1 cap (A1 always
+//         trains).
+//     a7  TAGE-style: A1 counters as the base; three tagged tables per boundary (256 entries,
+//         6-bit tags) indexed by bank and 2, 4 or 8 bits of the (bank, boundary) local
+//         outcome history; the longest matching table predicts. Mispredictions allocate in a
+//         longer table; useful bits protect entries that beat the alternate prediction.
+//
+//   decide (a1, a3..a7): how a recorded boundary prediction sets the cap of the open row.
+//     legacy  recompute from the current predictor state after it trains (the original a1:
+//             a resolved prediction retrains the counter, which can flip this row's cap; with
+//             a history predictor the index shifts, so the row gets the NEXT run's prediction)
+//     peek    the recorded prediction until it is resolved, then the actual outcome (the
+//             controller sees its queue: same row buffered -> keep, other row -> close)
+//     pure    the recorded prediction, never changed during the activation
+//     Default: legacy for a1 (reproduces earlier results), peek for a3..a7.
+//
 //   oracle  Look-ahead upper bound (run plan v3, Section 3). Needs arrivals_in: the
 //       per-bank arrival sequence (bank,row per line) recorded by an earlier run of the
 //       same trace with arrivals_out set (any mode; arrival order does not depend on the
@@ -67,12 +95,14 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   const DRAMSpec* m_spec = nullptr;
 
   std::string m_mode_str = "a1";
-  int m_mode = 1;  // 0 = a0, 1 = a1, 2 = a2, 3 = a2r, 4 = oracle
+  int m_mode = 1;  // 0 = a0, 1 = a1, 2 = a2, 3 = a2r, 4 = oracle, 5..9 = a3..a7
   int m_cap_lo = 4;
   int m_cap_hi = 16;
   int m_ctr_init = 1;
   int m_p_init = 1;
   int m_oracle_ap = 1;  // oracle: 1 = close with RDA/WRA when possible, 0 = PREpb only
+  std::string m_decide_str;
+  int m_decide = 0;     // 0 = legacy, 1 = peek, 2 = pure
   std::string m_stats_path;
   std::string m_log_path;
   std::ofstream m_log;
@@ -106,10 +136,43 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     bool valid = false;
     int row = -1;
     bool cont = false;
+    // what the history predictors used, saved at prediction time for the update
+    int h3 = 0;           // a3 history
+    int i4 = 0;           // a4 counter index
+    bool c3 = false;      // a5: a3's and a4's predictions
+    bool c4 = false;
+    int prov = -1;        // a7: providing table (-1 = base), alternate prediction, indices
+    bool alt = false;
+    int idx[3] = {0, 0, 0};
+    int tag[3] = {0, 0, 0};
   };
   std::vector<int> m_p;
   std::vector<Pred> m_pred;
+  std::vector<int> m_dec;  // per (bank, boundary) decision for the open row: -1 none, 0 close, 1 continue
   std::vector<std::deque<std::pair<int, int>>> m_fifo;  // (row, col) of unserved requests (a1, oracle)
+  // a3: per (bank, boundary) 2-bit history and 4 counters
+  std::vector<int> m_hist3;
+  std::vector<int> m_ctr3;
+  // a4: channel history, 64 counters per boundary
+  int m_ghist = 0;
+  std::vector<int> m_ctr4;
+  // a5: per-bank selector (>= 2 -> a4)
+  std::vector<int> m_sel;
+  // a6: current arrival run and learned loop per bank
+  std::vector<int> m_run_row;
+  std::vector<int> m_run_len;
+  std::vector<int> m_loop_len;
+  std::vector<int> m_loop_conf;
+  // a7: local 8-bit history per (bank, boundary); tagged tables [t][boundary][256]
+  struct TEntry {
+    int tag = -1;
+    int ctr = 1;
+    int u = 0;
+  };
+  static constexpr int kTageLen[3] = {2, 4, 8};
+  static constexpr int kTageSize = 256;
+  std::vector<int> m_lhist;
+  std::vector<TEntry> m_tage;
   // oracle: recorded per-bank arrival rows, arrivals seen so far, close made by the oracle
   std::vector<std::vector<int>> m_future;
   std::vector<size_t> m_arrived;
@@ -126,24 +189,105 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   std::vector<size_t> m_s_pred_cont;     // per boundary: predictions of "continue"
   size_t m_s_pred_discarded = 0;
   size_t m_s_oracle_mismatch = 0;  // arrivals that differ from the recorded sequence
+  size_t m_s_loop_cap = 0;         // a6: activations closed at a learned loop length
 
   int ctr_level(int bank) const { return m_ctr[bank] >> 1; }
 
-  bool uses_fifo() const { return m_mode == 1 || m_mode == 4; }
+  // A1 and the history predictors (a3..a7): boundary predictions judged in arrival order.
+  bool is_pred() const { return m_mode == 1 || m_mode >= 5; }
+  bool uses_fifo() const { return is_pred() || m_mode == 4; }
+
+  int k(int bank, int b) const { return bank * m_levels + b; }
+
+  int idx4(int bank, int b) const { return b * 64 + ((bank ^ m_ghist) & 63); }
+
+  // a7: index and tag of (bank, history) in table t
+  void tage_hash(int bank, int b, int t, int& idx, int& tag) const {
+    unsigned h = static_cast<unsigned>(m_lhist[k(bank, b)]) & ((1u << kTageLen[t]) - 1);
+    unsigned x = static_cast<unsigned>(bank) * 2654435761u ^ (h + 97u * (t + 1)) * 40503u;
+    x ^= x >> 15;
+    x *= 2246822519u;
+    x ^= x >> 13;
+    idx = (b * 3 + t) * kTageSize + static_cast<int>(x & (kTageSize - 1));
+    tag = static_cast<int>((x >> 16) & 63);
+  }
+
+  // Prediction for (bank, b): true = continue past boundary b. Fills pr if given.
+  bool predict(int bank, int b, Pred* pr) const {
+    bool base = m_p[k(bank, b)] >= 2;
+    switch (m_mode) {
+      case 5: {
+        int h = m_hist3[k(bank, b)];
+        if (pr) pr->h3 = h;
+        return m_ctr3[k(bank, b) * 4 + h] >= 2;
+      }
+      case 6: {
+        int i = idx4(bank, b);
+        if (pr) pr->i4 = i;
+        return m_ctr4[i] >= 2;
+      }
+      case 7: {
+        int h = m_hist3[k(bank, b)], i = idx4(bank, b);
+        bool c3 = m_ctr3[k(bank, b) * 4 + h] >= 2, c4 = m_ctr4[i] >= 2;
+        if (pr) {
+          pr->h3 = h;
+          pr->i4 = i;
+          pr->c3 = c3;
+          pr->c4 = c4;
+        }
+        return m_sel[bank] >= 2 ? c4 : c3;
+      }
+      case 9: {
+        bool pred = base, alt = base;
+        int prov = -1;
+        for (int t = 0; t < 3; t++) {
+          int idx, tag;
+          tage_hash(bank, b, t, idx, tag);
+          if (pr) {
+            pr->idx[t] = idx;
+            pr->tag[t] = tag;
+          }
+          if (m_tage[idx].tag == tag) {
+            alt = pred;
+            pred = m_tage[idx].ctr >= 2;
+            prov = t;
+          }
+        }
+        if (pr) {
+          pr->prov = prov;
+          pr->alt = alt;
+        }
+        return pred;
+      }
+      default:  // a1, a6
+        return base;
+    }
+  }
+
+  // Cap from the boundary predictions: the first boundary predicted "close".
+  int pred_cap(int bank) const {
+    for (int b = 0; b < m_levels; b++) {
+      int d = m_decide ? m_dec[k(bank, b)] : -1;
+      if (d >= 0 ? d == 0 : !predict(bank, b, nullptr)) {
+        return m_cap_lo << b;
+      }
+    }
+    return m_cap_hi;
+  }
+
+  bool loop_active(int bank) const { return m_mode == 8 && m_loop_conf[bank] >= 2; }
 
   int cap_of(int bank) const {
     if (m_mode == 4) {
       return m_cap_hi;  // only used for logging; the oracle has no cap
     }
-    if (m_mode != 1) {
+    if (!is_pred()) {
       return m_cap_lo << ctr_level(bank);
     }
-    for (int b = 0; b < m_levels; b++) {
-      if (m_p[bank * m_levels + b] < 2) {
-        return m_cap_lo << b;
-      }
+    if (loop_active(bank)) {
+      return std::max(1, std::min(m_loop_len[bank], m_cap_hi));
     }
-    return m_cap_hi;
+    return pred_cap(bank);
   }
 
   int level_of_cap(int cap) const {
@@ -168,6 +312,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     RAMULATOR_PARSE_PARAM(m_arr_out_path, std::string, "arrivals_out").default_val("");
     RAMULATOR_PARSE_PARAM(m_arr_in_path, std::string, "arrivals_in").default_val("");
     RAMULATOR_PARSE_PARAM(m_oracle_ap, int, "oracle_ap").default_val(1);
+    RAMULATOR_PARSE_PARAM(m_decide_str, std::string, "decide").default_val("");
     if (m_mode_str == "a0") {
       m_mode = 0;
     } else if (m_mode_str == "a1") {
@@ -176,13 +321,26 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       m_mode = 2;
     } else if (m_mode_str == "a2r") {
       m_mode = 3;
+    } else if (m_mode_str.size() == 2 && m_mode_str[0] == 'a' && m_mode_str[1] >= '3' && m_mode_str[1] <= '7') {
+      m_mode = 5 + (m_mode_str[1] - '3');
     } else if (m_mode_str == "oracle") {
       m_mode = 4;
       if (m_arr_in_path.empty()) {
         throw std::runtime_error("PredCAP: mode oracle needs arrivals_in");
       }
     } else {
-      throw std::runtime_error("PredCAP: mode must be a0, a1, a2, a2r or oracle");
+      throw std::runtime_error("PredCAP: mode must be a0, a1, a2, a2r, a3..a7 or oracle");
+    }
+    if (m_decide_str.empty()) {
+      m_decide = (m_mode >= 5) ? 1 : 0;
+    } else if (m_decide_str == "legacy") {
+      m_decide = 0;
+    } else if (m_decide_str == "peek") {
+      m_decide = 1;
+    } else if (m_decide_str == "pure") {
+      m_decide = 2;
+    } else {
+      throw std::runtime_error("PredCAP: decide must be legacy, peek or pure");
     }
     if (m_cap_lo < 1 || m_cap_hi < m_cap_lo) {
       throw std::runtime_error("PredCAP: need 1 <= cap_lo <= cap_hi");
@@ -239,6 +397,19 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     m_p.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), m_p_init);
     m_pred.assign(static_cast<size_t>(num_banks) * std::max(m_levels, 1), Pred{});
     m_fifo.assign(num_banks, {});
+    size_t nkb = static_cast<size_t>(num_banks) * std::max(m_levels, 1);
+    m_dec.assign(nkb, -1);
+    m_hist3.assign(nkb, 0);
+    m_ctr3.assign(nkb * 4, m_p_init);
+    m_ghist = 0;
+    m_ctr4.assign(static_cast<size_t>(std::max(m_levels, 1)) * 64, m_p_init);
+    m_sel.assign(num_banks, 1);
+    m_run_row.assign(num_banks, -1);
+    m_run_len.assign(num_banks, 0);
+    m_loop_len.assign(num_banks, 0);
+    m_loop_conf.assign(num_banks, 0);
+    m_lhist.assign(nkb, 0);
+    m_tage.assign(static_cast<size_t>(std::max(m_levels, 1)) * 3 * kTageSize, TEntry{});
     m_future.assign(num_banks, {});
     m_arrived.assign(num_banks, 0);
     m_oracle_closing.assign(num_banks, false);
@@ -274,15 +445,58 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
   }
 
   // a1: judge prediction (bank, b) with the row of the next request in arrival order.
+  static void bump(int& c, bool up) { c = up ? std::min(c + 1, 3) : std::max(c - 1, 0); }
+
   void resolve(int bank, int b, int next_row) {
     Pred& pr = m_pred[bank * m_levels + b];
     bool same = (next_row == pr.row);
-    int& p = m_p[bank * m_levels + b];
+    if (m_decide == 1 && m_open_row[bank] == pr.row) {
+      m_dec[k(bank, b)] = same ? 1 : 0;
+    }
     m_s_pred_n[b]++;
     if (pr.cont == same) {
       m_s_pred_correct[b]++;
     }
-    p = same ? std::min(p + 1, 3) : std::max(p - 1, 0);
+    bump(m_p[k(bank, b)], same);  // A1 counters: the predictor of a1 / a6, the base of a7
+    if (m_mode == 5 || m_mode == 7) {
+      bump(m_ctr3[k(bank, b) * 4 + pr.h3], same);
+      m_hist3[k(bank, b)] = ((m_hist3[k(bank, b)] << 1) | (same ? 1 : 0)) & 3;
+    }
+    if (m_mode == 6 || m_mode == 7) {
+      bump(m_ctr4[pr.i4], same);
+      m_ghist = ((m_ghist << 1) | (same ? 1 : 0)) & 63;
+    }
+    if (m_mode == 7 && pr.c3 != pr.c4) {
+      bump(m_sel[bank], pr.c4 == same);
+    }
+    if (m_mode == 9) {
+      if (pr.prov >= 0) {
+        TEntry& e = m_tage[pr.idx[pr.prov]];
+        if (e.tag == pr.tag[pr.prov]) {  // may have been replaced since the prediction
+          bump(e.ctr, same);
+          if (pr.cont != pr.alt) {
+            bump(e.u, pr.cont == same);
+          }
+        }
+      }
+      if (pr.cont != same && pr.prov < 2) {
+        bool done = false;
+        for (int t = pr.prov + 1; t < 3 && !done; t++) {
+          TEntry& e = m_tage[pr.idx[t]];
+          if (e.u == 0) {
+            e.tag = pr.tag[t];
+            e.ctr = same ? 2 : 1;
+            done = true;
+          }
+        }
+        if (!done) {
+          for (int t = pr.prov + 1; t < 3; t++) {
+            bump(m_tage[pr.idx[t]].u, false);
+          }
+        }
+      }
+      m_lhist[k(bank, b)] = ((m_lhist[k(bank, b)] << 1) | (same ? 1 : 0)) & 255;
+    }
     pr.valid = false;
   }
 
@@ -331,8 +545,25 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       m_fifo[bank].emplace_back(row, req.addr_vec[m_col_level]);
       return;
     }
-    if (m_mode != 1) {
+    if (!is_pred()) {
       return;
+    }
+    if (m_mode == 8) {  // a6: runs of same-row arrivals
+      if (row == m_run_row[bank]) {
+        m_run_len[bank]++;
+      } else {
+        if (m_run_row[bank] != -1) {
+          int n = m_run_len[bank];
+          if (n == m_loop_len[bank]) {
+            m_loop_conf[bank] = std::min(m_loop_conf[bank] + 1, 3);
+          } else {
+            m_loop_len[bank] = n;
+            m_loop_conf[bank] = 0;
+          }
+        }
+        m_run_row[bank] = row;
+        m_run_len[bank] = 1;
+      }
     }
     if (m_fifo[bank].empty()) {  // open predictions wait only when nothing was buffered
       for (int b = 0; b < m_levels; b++) {
@@ -388,7 +619,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       if (bank >= 0) {
         int row = req.addr_vec[m_row_level];
         m_fragment[bank] = (m_mode == 3 && m_pending[bank] && row == m_closed_row[bank]);
-        if (m_mode != 1 && m_pending[bank]) {
+        if (!is_pred() && m_pending[bank]) {
           if (row == m_closed_row[bank]) {
             m_ctr[bank] = std::min(m_ctr[bank] + 1, m_ctr_max);
             m_s_premature++;
@@ -432,7 +663,10 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
             }
             m_s_policy_close[lvl]++;
             log_close(id, m_open_row[id], m_col_accesses[id], cap, "cap");
-            if (m_mode != 1) {
+            if (loop_active(id)) {
+              m_s_loop_cap++;
+            }
+            if (!is_pred()) {
               m_closed_row[id] = m_open_row[id];
               m_pending[id] = true;
               m_pending_lo[id] = lvl == 0;
@@ -459,7 +693,7 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
             log_close(id, m_open_row[id], m_col_accesses[id], cap_of(id), "ab");
           }
           m_pending[id] = false;
-          if (m_mode == 1) {
+          if (is_pred()) {
             for (int b = 0; b < m_levels; b++) {
               Pred& pr = m_pred[id * m_levels + b];
               if (pr.valid) {
@@ -474,6 +708,9 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
         m_open_row[id] = -1;
         m_fragment[id] = false;
         m_oracle_closing[id] = false;
+        for (int b = 0; b < m_levels; b++) {
+          m_dec[k(id, b)] = -1;
+        }
       });
     }
 
@@ -481,18 +718,20 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
       int bank = bank_of(req);
       if (bank >= 0) {
         int acc = ++m_col_accesses[bank];
-        if (m_mode == 1 && m_open_row[bank] != -1) {
+        if (is_pred() && m_open_row[bank] != -1) {
           // Boundary b is reached at access cap_lo << b; it is consulted only if every
-          // earlier boundary predicted "continue" (i.e. the current cap is at least it).
+          // earlier boundary predicted "continue" (i.e. the predicted cap is at least it).
+          // a6 trains its A1 counters here even while a learned loop length sets the cap.
           for (int b = 0; b < m_levels; b++) {
-            if (acc == (m_cap_lo << b) && cap_of(bank) >= acc) {
+            if (acc == (m_cap_lo << b) && pred_cap(bank) >= acc) {
               Pred& pr = m_pred[bank * m_levels + b];
               if (pr.valid) {  // an older prediction was never resolved: drop it
                 m_s_pred_discarded++;
               }
               pr.valid = true;
               pr.row = m_open_row[bank];
-              pr.cont = m_p[bank * m_levels + b] >= 2;
+              pr.cont = predict(bank, b, &pr);
+              m_dec[k(bank, b)] = pr.cont ? 1 : 0;
               if (pr.cont) {
                 m_s_pred_cont[b]++;
               }
@@ -561,10 +800,10 @@ class PredCAPRowPolicy : public IRowPolicy, public Implementation {
     out << fmt::format(
         "{{\"policy_close_by_level\": \"{}\", \"premature\": {}, \"confirmed\": {}, \"early_close\": {}, "
         "\"banks_by_level_at_end\": \"{}\", \"pred_n\": \"{}\", \"pred_correct\": \"{}\", "
-        "\"pred_cont\": \"{}\", \"pred_discarded\": {}, \"fifo_left\": {}, \"fragment_close\": {}, \"oracle_mismatch\": {}}}\n",
+        "\"pred_cont\": \"{}\", \"pred_discarded\": {}, \"fifo_left\": {}, \"fragment_close\": {}, \"oracle_mismatch\": {}, \"loop_cap\": {}}}\n",
         fmt::join(m_s_policy_close, "|"), m_s_premature, m_s_confirmed, m_s_early_close, fmt::join(banks_at, "|"),
         fmt::join(m_s_pred_n, "|"), fmt::join(m_s_pred_correct, "|"), fmt::join(m_s_pred_cont, "|"),
-        m_s_pred_discarded, fifo_left, m_s_fragment_close, m_s_oracle_mismatch);
+        m_s_pred_discarded, fifo_left, m_s_fragment_close, m_s_oracle_mismatch, m_s_loop_cap);
   }
 };
 

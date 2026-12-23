@@ -1857,3 +1857,87 @@ gap is Ramulator's RDA-vs-PRE timing, not the decisions. Use max(Oracle, OracleP
 Mismatch 0 everywhere (1 and 16 ch), so arrival order is indeed policy-independent here.
 The oracle beats every fixed cap, Open, Closed and A0 on all six. First sign that headroom
 over A0 is well above 3% on some traces; the gate itself is C3.
+
+## 2026-12-22 — C3: pilot + gate
+
+`configs/c3_pilot.yaml`, results `results/partC_row_predictors/c3_pilot_gate/`, summary
+`analysis/c3_pilot.py` (c3_gate.csv, c3_cap_ceiling_diag.csv). 1 ch, KVX128, seed 33, 4 traces x
+8 policies = 32 jobs, 0 failed, ~1 min. Traces chosen for the plan's classes: whole-block KV =
+a2_b16_scattered_whole, split per-head KV = a2_b16_scattered_per_head, mixed MoE decode 2% drift
+= a5_serial_B16_ctx1K_dr02, plus a3_B4_whole. A0 run as PA0. Checks: CAP4 == C0 on all 4;
+oracle mismatch 0, premature 0.
+
+Bandwidth vs A0 (headroom = max(Oracle, OraclePRE)):
+
+| trace | CAP4 | A0-2 | A1 | A1-2 | A2r | Oracle | OraclePRE | headroom |
+|---|---|---|---|---|---|---|---|---|
+| KV whole block (a2_b16 whole) | 0.740 | 1.000 | 1.000 | 1.000 | 0.999 | 1.177 | 1.174 | **17.7%** |
+| KV split per head (a2_b16 per_head) | 0.604 | 0.996 | 1.019 | 1.019 | 1.008 | 1.029 | 1.022 | 2.9% |
+| mixed MoE decode, drift (a5 B16 dr02) | 1.001 | 0.965 | 1.001 | 1.001 | 0.989 | 1.007 | 1.001 | 0.7% |
+| a3_B4_whole | 1.131 | 0.991 | 1.090 | 1.090 | 1.044 | 1.172 | 1.171 | **17.2%** |
+
+**Gate by the plan's rule: PASS** (>= 3% on 2 of 4 traces). But the two big gaps are different:
+
+- *Whole-block KV: a cap-ceiling effect, not prediction.* Rows hold ~30 accesses (the full 1 KB
+  row); every ladder policy stops at 16 and splits each row (acc/act 15). Diagnostic (extra runs):
+  CAP32 1.166, A1 with ladder 4..64 1.166 (acc/act 29.6), A0 4..64 only 1.066, Oracle 1.177. So
+  raising cap_hi to 32 with A1 captures ~94% of the gap. Never seen before because B-series fixed
+  caps stopped at 16.
+- *a3_B4_whole: a real prediction gap.* CAP4 1.131 > A1 1.090 > A0 1.0; oracle 1.172 (+3.6% over
+  the best existing, CAP4; +7.5% over A1). A1 4..64 does not help (1.084).
+- Policies: A1 >= A0 on every trace (+0-9%), A1-2 == A1 here; A2r between A0 and A1 (worse than
+  A0 on mixed MoE, 0.989); A0-2 never helps (0.965-1.0).
+- Gate decision: to discuss with the user.
+
+## 2026-12-24 — Gate step: A1 with cap 32, A3–A7 built, decide modes; C2 extended, C3 re-pilot
+
+**A1 with cap 32** (PA1_4_32, PA1_2_32; 8 runs added to C3): closes the whole-block KV gap
+(1.166 vs oracle 1.177, 0.9% left) and changes nothing elsewhere. a3_B4_whole still has 8.1% left
+over A1-32 (3.5% over CAP4), so A3–A7 were built as recommended.
+
+**Why a3_B4_whole is hard.** A1's prediction at the cap-4 boundary is right 98–99% of the time on
+the other pilot traces but only 78% here (4 interleaved sequences).
+
+**New code** (pred_cap.cpp, A1's framework: same boundaries, cap walk and arrival-order label):
+a3 local history (2 bits -> 4 counters per bank and boundary), a4 GShare (6-bit channel history
+XOR bank, 64 counters per boundary), a5 tournament (a3 vs a4, 2-bit selector per bank), a6 loop
+count (repeated run length of same-row arrivals, seen twice -> exact cap up to cap_hi, else A1),
+a7 TAGE-style (A1 base + tagged tables with 2/4/8 bits of local history). run_one: PA3..PA7.
+New stat loop_cap (a6). Regression: C3 A0/A1/A2r/Oracle runs 24/24 identical, verify PASS,
+old C2 rows identical.
+
+**Bug found and made explicit: `decide`.** A boundary prediction that is resolved at once (next
+request already buffered) retrains the predictor, and the cap was recomputed from the new state.
+For a history predictor the index shifts, so the open row got the NEXT run's prediction (A3/A7
+split 25% of the alternating runs). A1 mostly escapes it but gets a partial free look at the queue.
+New param decide: legacy (old behaviour, default for a1 so earlier numbers still hold), peek
+(recorded prediction until resolved, then the actual outcome: the controller uses its queue;
+default for a3..a7), pure (recorded prediction only). run_one suffix P / N / L (PA1P_4_32,
+PA7N_4_32).
+
+**C2 extended** (sim/c2_directed.py): new tests periodic (4,4,4,16), gradual (4->16->4 in steps
+of 2), across_banks (bank 0 4-runs, bank 1 16-runs), mixed (4 banks request-interleaved: stable
+4, stable 16, alternating 4/16, loop 12). Mean cycles vs oracle over 12 tests: CAP16 1.002,
+A0 1.215, A1 1.024, **A1P 1.002, A3/A4/A5 1.002, A7 1.003** (with peek C2 always has the next
+request buffered, so prediction barely matters), A6 1.051; pure: A1N 1.056, A3N 1.052,
+**A7N 1.034** (best predictor on its own; periodic 1.024 vs A1N 1.321).
+
+**C3 re-pilot** (36 runs added, 76 total; caps 4..32; bandwidth vs A0):
+
+| trace | CAP4 | A1-32 | A1P | A1N | A3 | A4 | A5 | A6 | A7 | A7N | oracle |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| KV whole block | 0.740 | 1.166 | 1.166 | 1.166 | 1.165 | 1.166 | 1.166 | 1.166 | 1.163 | 1.159 | 1.177 |
+| KV split per head | 0.604 | 1.019 | 1.019 | 1.018 | 1.019 | 1.019 | 1.019 | 1.019 | 1.019 | 1.018 | 1.029 |
+| mixed MoE drift | 1.001 | 1.001 | 1.001 | 0.999 | 1.002 | 0.999 | 1.001 | 0.998 | 0.997 | 0.997 | 1.007 |
+| a3_B4_whole | 1.131 | 1.084 | 1.089 | 1.085 | 1.085 | 1.058 | 1.082 | **1.110** | 1.063 | 1.064 | 1.172 |
+
+- **History does not close the a3_B4_whole gap.** Accuracy at the cap-4 boundary stays 77–79% for
+  every predictor (A1 0.777, A3 0.788, A6 0.791, A7 0.767): the outcome history does not carry
+  the information. Predictors keep rows open and raise conflicts (1.2–2.0% vs CAP4 0.7%); the
+  oracle gets both more hits (0.846) and fewer conflicts (0.49%). Best real policy there is still
+  CAP4 (1.131); A6 (loop) is the best predictor (1.110).
+- Peek vs pure changes little on real traces (<0.5%).
+- Reading: the remaining headroom needs information about which stream comes next, not a better
+  outcome predictor; that points to Stage C (region / stream information).
+- Note: results.csv here has no pol_loop_cap column (file older than the column; sweep keeps
+  the existing header).

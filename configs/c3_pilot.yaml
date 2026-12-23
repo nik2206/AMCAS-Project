@@ -1,0 +1,23 @@
+# C3: pilot + go/no-go gate (Part C, Phase 3; run plan v3 section 6).
+# Headroom = best of {Oracle, OraclePRE} / A0. Gate: < 3% on all four traces -> skip A3-A7
+# and focus on Stage C (regions); >= 3% on any -> build A3-A7.
+# 4 traces x seed 33 x KVX128 x 1 ch x 10 policies = 40 jobs (Oracle* run two passes each).
+# PA1_4_32 / PA1_2_32 added after the first pass: whole-block KV rows hold ~30 accesses,
+# beyond the 16 cap of every ladder policy (see notes/log.md, C3).
+# Then A3-A7 (gate passed) and the decide variants (P = peek at the queue, N = pure), caps 4..32.
+# A0 runs as PA0 (identical to Adaptive, verify_predcap) so its counters are comparable.
+exp: c3
+results_dir: partC_row_predictors/c3_pilot_gate
+
+traces:
+  - {name: a2_b16_scattered_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 4096}}
+  - {name: a2_b16_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: a5_serial_B16_ctx1K_dr02, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, mode: serial, drift: 0.02}}
+  - {name: a3_B4_whole, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: whole, seq_len: 256, batch: 4}}
+
+seeds: [33]
+drams: [hbm3]
+channels: [1]
+mappers: [KVX128]
+policies: [ClosedCAP4, PA0, PA0_2_16, PA1, PA1_2_16, PA2R, Oracle, OraclePRE, PA1_4_32, PA1_2_32,
+           PA1P_4_32, PA1N_4_32, PA3_4_32, PA4_4_32, PA5_4_32, PA6_4_32, PA7_4_32, PA3N_4_32, PA7N_4_32]

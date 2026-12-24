@@ -7,6 +7,8 @@
 2. PA0 (PredCAP mode a0) must match AdaptiveCAP exactly on the same jobs.
 3. PA1_4_4, PA2_4_4 and PA2R_4_4 must match ClosedCAP4 from C0 (seed 33) exactly.
 "Exactly" = same row hits, misses, conflicts and cycles. Writes nothing in results/.
+Missing traces (e.g. after data/traces cleanup) are regenerated from the configs first;
+generation is deterministic, so they are the same files.
 """
 import argparse
 import os
@@ -14,6 +16,7 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 
 import pandas as pd
+import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "sim"))
@@ -22,6 +25,18 @@ import sweep  # noqa: E402
 TRACES = ["a0_seq", "a0_rand", "a3_B4_whole", "a3_B64_per_head", "a4_e8k2_t16_uniform_dr02",
           "a5_serial_B1_ctx1K", "a5_serial_B16_ctx1K_dr02", "a2_b16_scattered_per_head"]
 FIELDS = ["row_hits", "row_misses", "row_conflicts", "cycles"]
+
+
+def ensure_inputs(jobs):
+    """Regenerate any missing trace / remap the checks use (from configs/b8_kv.yaml and
+    configs/c0_cap4_check.yaml, which list the same trace specs)."""
+    specs = {}
+    for exp, cfg in (("b8", "b8_kv.yaml"), ("c0", "c0_cap4_check.yaml")):
+        with open(os.path.join(ROOT, "configs", cfg)) as f:
+            specs[exp] = {t["name"]: t for t in yaml.safe_load(f)["traces"]}
+    for exp, name, seed, mapper, _, ch in sorted(set(jobs)):
+        base = sweep.ensure_trace(exp, specs[exp][name], seed, 32)
+        sweep.make_remap(base, mapper, ch)
 
 
 def run(args):
@@ -42,6 +57,7 @@ def main():
         for ch in (1, 16):
             jobs += [("b8", t, 30, "KVX128", "Adaptive", ch), ("b8", t, 30, "KVX128", "PA0", ch)]
             jobs += [("c0", t, 33, "KVX128", pol, ch) for pol in ("PA1_4_4", "PA2_4_4", "PA2R_4_4")]
+    ensure_inputs(jobs)
     with ProcessPoolExecutor(a.jobs) as pool:
         out = list(pool.map(run, jobs))
     got = {k: r for k, r in out}

@@ -301,6 +301,10 @@ REGION_MAPPERS = {f"RA128{s}": (f"KVX128{s}", f"MOP4CLXORX{s}") for s in HASH_SU
 # (KVP128: run spread over 512 B; KVX512: 512 B run). Per channel, v1 hash.
 REGION_MAPPERS["RWP128"] = ("KVX128", "KVP128")
 REGION_MAPPERS["RWX512"] = ("KVX128", "KVX512")
+# C4c / Stage C layouts R2 / R3: split per-head KV region on KVP128, weights on KVX128 (RPX128)
+# or on the prior-art hash (RPA128). R0 = KVX128, R1 = RA128.
+REGION_MAPPERS["RPX128"] = ("KVP128", "KVX128")
+REGION_MAPPERS["RPA128"] = ("KVP128", "MOP4CLXORX")
 ROWSET_BYTES = TX_BYTES << (sum(BITS.values()) - BITS["row"])  # 64 KB
 
 

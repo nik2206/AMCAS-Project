@@ -1,0 +1,25 @@
+# C4c / Stage C: regions and training (Part C, run plan v3 section 6).
+# Six new mixed decode-step traces (attention weights, KV, experts; as a5_serial_B16_ctx1K at 2% drift):
+# KV read order whole / split per head / mixed (even sequences whole, odd per head) x schedule
+# serial / overlap (weights and KV read at the same time).
+# Layouts: R0 = KVX128, R1 = RA128 (KV KVX128, weights prior-art hash) at 1 and 16 ch;
+# R2 = RPX128 (KV KVP128, weights KVX128), R3 = RPA128 (KV KVP128, weights prior-art hash) at 16 ch on
+# the four traces with split heads (split, mixed).
+# Policies: A0 and the two Stage B picks (A6, A1P-32) x training mode shared / -RA (weight rows CAP4,
+# no training) / -SEP (own predictor state for weight rows), plus Oracle / OraclePRE for headroom.
+# Seeds 33-35. Configs: c4c_r01 (792 jobs), c4c_r23 (264 jobs).
+exp: c4c
+results_dir: partC_row_predictors/c4c_stageC_regions
+# This file: R2 and R3, the four split-head traces, 16 channels.
+
+traces:
+  - {name: c4c_split_serial, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: serial, order: per_head}}
+  - {name: c4c_split_overlap, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: overlap, order: per_head}}
+  - {name: c4c_mixed_serial, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: serial, order: mixed}}
+  - {name: c4c_mixed_overlap, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: overlap, order: mixed}}
+
+seeds: [33, 34, 35]
+drams: [hbm3]
+channels: [16]
+mappers: [RPX128, RPA128]
+policies: [PA0, PA0-RA, PA0-SEP, PA6_4_32, PA6_4_32-RA, PA6_4_32-SEP, PA1P_4_32, PA1P_4_32-RA, PA1P_4_32-SEP, Oracle, OraclePRE]

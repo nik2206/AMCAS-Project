@@ -1991,3 +1991,36 @@ Vs the reference design (KVX128 / LA + A0), the best other combination is prior-
 - A6 again high variance (RoBaRaCoCh 16 ch 0.977).
 - Next: freeze candidates for Stage D after Stage C. Stage C (regions) is the main open lever: the
   16 ch headroom is concentrated in mixed decode steps (KV + weights).
+
+## 2026-12-24 — Stage C (C4c): regions and training
+
+**New code.** `traces/gen_trace.py`: mixed pattern `--order whole / per_head / mixed` (mixed = even
+sequences whole, odd per head; existing a5 traces regenerate byte-identical). `sim/dram_model.py`:
+region mappers RPX128 (KV KVP128, weights KVX128) and RPA128 (KV KVP128, weights MOP4CLXORX);
+bijective at 1 and 16 ch. PredCAP `region_mode` shared / radaptive / separate + `weight_rows`
+(run_one suffix -RA / -SEP; weight rows from the trace meta as for RAdaptive). Checks: PA0-RA ==
+RAdaptive (B4e build) exactly on a test trace; shared mode reproduces C3 (24/24) and verify (80/80;
+verify_predcap now regenerates missing traces, as b4g / b4h / b8 traces were deleted to free disk).
+
+**Run** (`configs/c4c_r01.yaml`, `c4c_r23.yaml`; results `results/partC_row_predictors/c4c_stageC_regions/`;
+analysis `analysis/c4c_regions.py`; 1,056 jobs, 0 failed, ~50 min). Six mixed decode-step traces
+(KV order whole / split / mixed x serial / overlap, 2% drift), layouts R0 KVX128 and R1 RA128 at 1 and
+16 ch, R2 RPX128 and R3 RPA128 at 16 ch on the four split-head traces; A0, A6, A1P-32 x shared /
+radaptive / separate, plus oracles; seeds 33-35.
+
+1. **Training mode vs shared** (same policy and layout): at 1 ch no effect (1.000). At 16 ch:
+   A0 radaptive +0.4-1.3%, separate 0-0.7%; A1P-32 within +-0.4%; **A6 separate +0.6-2.4%, A6
+   radaptive -4.5 to -7.4%** (fixing weight rows at CAP4 throws away what A6's loop count learns on
+   weight streams).
+2. **Layout vs R0**: R1 (weights on the prior-art hash) +2.6% at 1 ch but 0.71-0.73 at 16 ch (as B4c:
+   region-aware mapping helps only at 1 ch). **R2 (split-head KV region on KVP128) +10-16% at 16 ch**
+   for every policy. R3 0.79-0.82.
+3. **Vs the reference R0 + A0 shared** (16 ch overlap / serial): R0 A6 shared 1.083 / 1.076,
+   R0 A6-SEP 1.137 / 1.075; R2 A0 1.084 / 1.142; **R2 A6-SEP 1.257 / 1.241** (best). 1 ch: all
+   R0 = 1.000, all R1 = 1.026.
+4. **Adoption rule** (R0 / R1, four groups 1/16 ch x serial/overlap): R0 A6-SEP passes (mean 1.051,
+   worst group 0.9996, worst trace 0.998) and R0 A6 shared passes (1.039); nothing else does. Caveat:
+   these six traces are mixed decode steps, where A6 is strong; Stage A showed A6 losing up to 16% on
+   10 of 41 traces at 16 ch, so adoption needs Stage D over all traces.
+5. **Headroom** (oracle vs A0 shared, same layout): 1 ch 0.8-1.2%; 16 ch 16-27% (c4c_headroom.csv).
+   A6-SEP closes a large part of it at 16 ch; region training alone (A0 / A1P with -RA / -SEP) does not.

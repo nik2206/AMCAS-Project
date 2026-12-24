@@ -23,3 +23,6 @@ class PredCAP(Component):
     arrivals_in = Param(str, default='')
     oracle_ap = Param(int, default=1)
     decide = Param(str, default='')
+    weight_rows = Param(str, default='')
+    region_mode = Param(str, default='shared')
+    weight_cap = Param(int, default=4)

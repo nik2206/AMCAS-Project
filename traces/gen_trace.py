@@ -228,7 +228,10 @@ def pattern_moe(rng, n, footprint, experts, top_k, tokens, routing, zipf_s, expe
 
 def pattern_mixed(rng, n, footprint, batch, seq_len, block_size, kv_heads, head_dim, attn_bytes,
                   weight_streams, experts, top_k, expert_bytes, kv_region_bytes, mode, interleave_bytes, jitter,
-                  real_log=None, kv_layout="split", **_):
+                  real_log=None, kv_layout="split", order="whole", **_):
+    """order (split layout only; C4c / Stage C): how each sequence's KV is read. whole = block
+    by block; per_head = one head's slice of every token, head by head (the split per-head
+    layout); mixed = even sequences whole, odd sequences per head."""
     head_bytes = head_dim * 2
     block_bytes = block_size * kv_heads * head_bytes
     kv_base = attn_bytes
@@ -258,8 +261,9 @@ def pattern_mixed(rng, n, footprint, batch, seq_len, block_size, kv_heads, head_
         if kv_layout == "vllm":  # one stream per (sequence, KV head), as FlashAttention reads it
             kv = [st for t in tables for st in vllm_streams(t, kv_base, block_size, kv_heads, head_bytes, "per_head")]
         else:
-            kv = [kv_seq_lines(t, kv_base, kv_base + kv_region_bytes // 2, block_bytes, "whole",
-                               block_size, kv_heads, head_bytes) for t in tables]
+            orders = [order if order != "mixed" else ("whole", "per_head")[i % 2] for i in range(len(tables))]
+            kv = [kv_seq_lines(t, kv_base, kv_base + kv_region_bytes // 2, block_bytes, o,
+                               block_size, kv_heads, head_bytes) for t, o in zip(tables, orders)]
         moe = [ex_base + e * expert_bytes + lines(expert_bytes) for e in np.unique(picks)]
         if mode == "serial":
             return np.concatenate([interleave(s, interleave_bytes, jitter) for s in (weights, kv, moe)])
@@ -330,7 +334,7 @@ PATTERN_ARGS = {
             "skew_bytes", "drift", "real_log"],
     "mixed": ["batch", "seq_len", "block_size", "kv_heads", "head_dim", "attn_bytes", "weight_streams",
               "experts", "top_k", "expert_bytes", "kv_region_bytes", "mode", "interleave_bytes",
-              "skew_bytes", "drift", "real_log", "kv_layout"],
+              "skew_bytes", "drift", "real_log", "kv_layout", "order"],
 }
 
 
@@ -383,7 +387,8 @@ def main(argv=None):
     kv = p.add_argument_group("kv pattern (defaults: Llama-3-8B-like KV shapes)")
     kv.add_argument("--block-size", type=int, default=16, help="tokens per KV block")
     kv.add_argument("--alloc", default="scattered", choices=["contiguous", "scattered", "fragmented"])
-    kv.add_argument("--order", default="whole", choices=["whole", "per_head"])
+    kv.add_argument("--order", default="whole", choices=["whole", "per_head", "mixed"],
+                    help="mixed: mixed pattern only, even sequences whole, odd per head")
     kv.add_argument("--seq-len", type=int, default=4096, help="tokens per sequence")
     kv.add_argument("--batch", type=int, default=1, help="sequences decoded together")
     kv.add_argument("--layers", type=int, default=4, help="layers sharing the footprint")

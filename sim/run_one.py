@@ -23,6 +23,8 @@ Row policies:
               A5 tournament, A6 loop count, A7 TAGE-style (A1's framework, pred_cap.cpp).
               Suffix P / N / L after the digit (PA1P, PA7N_4_32): decide = peek / pure /
               legacy (default: legacy for PA1, peek for PA3..PA7; see pred_cap.cpp).
+              Suffix -RA / -SEP (PA0-RA, PA6_4_32-SEP): region training mode radaptive /
+              separate, with the trace's weight regions (C4c; default shared).
               --policy-log writes one line per row close.
   Oracle      look-ahead policy oracle (upper bound, PredCAP mode oracle): two passes. Pass 1
               runs CAP4 and records every controller's arrival sequence (bank, row); pass 2
@@ -119,6 +121,7 @@ def weight_rows(trace, dram, channels):
 
 ORACLES = ("Oracle", "OraclePRE")
 DECIDE = {"P": "peek", "N": "pure", "L": "legacy"}
+REGION_SUFFIX = {"-RA": "radaptive", "-SEP": "separate"}  # C4c: region training modes for PA*
 
 
 def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in=""):
@@ -142,6 +145,10 @@ def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in="
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
         return ramulator.row_policy.AdaptiveCAP(cap_lo=lo, cap_hi=hi, stats_path=stats_path)
     if name[:3] in ("PA0", "PA1", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7"):  # Part C PredCAP (pred_cap.cpp): PA1, PA1_2_16, PA2R, ...
+        region = "shared"
+        for suf, rm in REGION_SUFFIX.items():
+            if name.endswith(suf):
+                name, region = name[:-len(suf)], rm
         mode = "a2r" if name.startswith("PA2R") else "a" + name[2]
         rest = name[len(mode) + 1:]
         decide = ""
@@ -149,7 +156,10 @@ def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in="
             decide, rest = DECIDE[rest[0]], rest[1:]
         caps = rest.lstrip("_")
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
+        if region != "shared" and not wrows:
+            raise SystemExit("region training modes need a trace with weight regions in its meta")
         return ramulator.row_policy.PredCAP(mode=mode, cap_lo=lo, cap_hi=hi, decide=decide,
+                                            region_mode=region, weight_rows=wrows if region != "shared" else "",
                                             stats_path=stats_path, log_path=log_path)
     raise SystemExit(f"unknown policy {name}")
 
@@ -216,7 +226,8 @@ def _simulate(trace, dram, mapper, policy, channels, policy_log="", arr_out="", 
     native = mapper if mapper in dram_model.BASELINES else "RoBaRaCoCh"
     # AdaptiveCAP writes its counters here at finalize (unique per trace/mapper/policy).
     stats_path = f"{trace}.{mapper}.{policy}.policy_stats.json" if is_stateful(policy) and not arr_out else ""
-    wrows = weight_rows(trace, dram, channels) if policy.startswith("RAdaptive") else ""
+    wrows = weight_rows(trace, dram, channels) if policy.startswith("RAdaptive") or policy.endswith(
+        tuple(REGION_SUFFIX)) else ""
     d = DRAMS[dram]
     ctrls = [
         d["controller"](

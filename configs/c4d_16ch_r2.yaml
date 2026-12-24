@@ -1,0 +1,25 @@
+# C4d / Stage D: held-out seeds 36-38 (never used before) for the frozen candidates (run plan v3 section 6).
+# Frozen after Stage C (notes/log.md, 2026-12-24). Traces: the 41 standard traces + the 6 Stage C
+# traces. Per channel count, 6 setups:
+#   1 ch (KVX128):  A0 (reference), A1P-32, A6, A6-SEP, RA128 + A0, Oracle (+ OraclePRE)
+#   16 ch (LA):     A0 (reference), A1P-32, A6, A6-SEP, LA-R2 + A6-SEP, Oracle (+ OraclePRE)
+# LA = KVP128 on split per-head KV traces, KVX128 elsewhere (B4i); LA-R2 = LA, except RPX128 (KV region
+# on KVP128, weights KVX128) on the Stage C split / mixed traces. RA128 and LA-R2 run only where they
+# differ from the reference (traces with weight regions / the 4 split Stage C traces); -SEP equals
+# shared on traces without weight regions.
+# Configs: c4d_1ch, c4d_1ch_ra, c4d_16ch_kvx, c4d_16ch_kvp, c4d_16ch_r2.
+exp: c4d
+results_dir: partC_row_predictors/c4d_stageD_heldout
+# This file: 16 channels, the 4 split Stage C traces, RPX128 (LA-R2).
+
+traces:
+  - {name: c4c_split_serial, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: serial, order: per_head}}
+  - {name: c4c_split_overlap, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: overlap, order: per_head}}
+  - {name: c4c_mixed_serial, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: serial, order: mixed}}
+  - {name: c4c_mixed_overlap, pattern: mixed, params: {n: 1000000, footprint: 512M, kv_heads: 16, experts: 64, top_k: 8, batch: 16, seq_len: 32, drift: 0.02, mode: overlap, order: mixed}}
+
+seeds: [36, 37, 38]
+drams: [hbm3]
+channels: [16]
+mappers: [RPX128]
+policies: [PA0, PA6_4_32-SEP, Oracle, OraclePRE]

@@ -2024,3 +2024,36 @@ radaptive / separate, plus oracles; seeds 33-35.
    10 of 41 traces at 16 ch, so adoption needs Stage D over all traces.
 5. **Headroom** (oracle vs A0 shared, same layout): 1 ch 0.8-1.2%; 16 ch 16-27% (c4c_headroom.csv).
    A6-SEP closes a large part of it at 16 ch; region training alone (A0 / A1P with -RA / -SEP) does not.
+
+## 2026-12-24 — Part C, Stage D (C4d): frozen candidates on held-out seeds 36-38
+
+**Run** (`configs/c4d_1ch.yaml`, `c4d_1ch_ra.yaml`, `c4d_16ch_kvx.yaml`, `c4d_16ch_kvp.yaml`,
+`c4d_16ch_r2.yaml`; results `results/partC_row_predictors/c4d_stageD_heldout/`; analysis
+`analysis/c4d_heldout.py`; 1,818 jobs, 0 failed, done 13:59). All 47 traces (41 Stage A + 6 Stage C) on
+fresh seeds. Setups frozen after Stage C. 1 ch, KVX128: A0 (reference), A1P-32, A6, A6-SEP,
+RA128 + A0, oracle. 16 ch, LA: A0 (reference), A1P-32, A6, A6-SEP, LA-R2 + A6-SEP (RPX128 on the 4
+split-head Stage C traces), oracle. `sim/run_one.py`: -SEP on a trace with no weight regions now
+falls back to shared (all rows are KV, so the two modes are the same).
+Groups: lock step vs 2% drift; the Stage C traces count as drift.
+
+| setup | 1 ch vs A0 | worst trace | ADOPT | 16 ch vs A0 | worst trace | ADOPT |
+|---|---|---|---|---|---|---|
+| A1P-32 | 1.021 (dev 1.024) | 0.998 | yes, just (mean 1.0200) | 1.011 (dev 1.012) | 0.996 | no (gain < 2%) |
+| A6 | 1.032 (dev 1.037) | 0.997 | yes | 1.018 (dev 1.014) | 0.843 | no (12 traces lose >= 3%) |
+| A6-SEP | 1.032 | 0.997 | yes | 1.022 | 0.843 | no (same losers) |
+| RA128 + A0 / LA-R2 + A6-SEP | 0.992 | 0.707 | no | 1.031 | 0.843 | no (same losers) |
+| oracle (headroom) | 1.046 | | | 1.115 | | |
+
+1. **The dev results hold on held-out seeds**: every gain is within 0.5% of its Stage A value and the
+   seed spread is tiny (std <= 0.4%), so nothing was tuned to seeds 33-35.
+2. **1 ch: A6 (= A6-SEP) passes the rule** (+3.2%, worst 0.997, no trace loses). A1P-32 passes only
+   just. Without the four synthetic sanity traces (a0_*, where A6 gives 1.31x) A6 is +2.1% and
+   A1P-32 +1.8% (below 2%). So A6 is the 1 ch candidate, with a margin of about 0.1%.
+3. **16 ch: nothing passes.** A6 helps the mixed, chunked and Stage C traces (+5-11%) but loses 3-16%
+   on 12 traces: KV batched B16/B64, MoE e8k2/e64k8, serial a5. A6-SEP and LA-R2 keep those losers;
+   LA-R2 + A6-SEP has the best mean (1.031, Stage C traces 1.19) but the same worst trace (0.843). A1P-32
+   never loses but gains only 1.1%.
+4. **RA128 at 1 ch** gains on MoE (+6%) and the Stage C traces (+3%) but loses 26-29% on the 4 serial
+   a5 traces, so it is not adopted.
+5. **Headroom**: 1 ch 4.6% (A6 gets about 70% of it); 16 ch 11.5% (A6-SEP about 19%). The oracle
+   never loses on any trace, so the 16 ch losses come from A6 mispredicting.

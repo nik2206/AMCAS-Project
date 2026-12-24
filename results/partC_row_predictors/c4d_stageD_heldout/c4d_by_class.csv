@@ -1,0 +1,71 @@
+channels,setup,class,vs_ref
+1,A1P-32,KV batched,1.0080
+1,A1P-32,KV single seq,1.0985
+1,A1P-32,MoE,1.0026
+1,A1P-32,Stage C mixed (regions),1.0010
+1,A1P-32,chunked,1.0310
+1,A1P-32,mixed decode,1.0128
+1,A1P-32,sanity,1.0878
+1,A6,KV batched,1.0129
+1,A6,KV single seq,1.0983
+1,A6,MoE,1.0074
+1,A6,Stage C mixed (regions),1.0009
+1,A6,chunked,1.0302
+1,A6,mixed decode,1.0168
+1,A6,sanity,1.3074
+1,A6-SEP,KV batched,1.0129
+1,A6-SEP,KV single seq,1.0983
+1,A6-SEP,MoE,1.0074
+1,A6-SEP,Stage C mixed (regions),1.0007
+1,A6-SEP,chunked,1.0302
+1,A6-SEP,mixed decode,1.0182
+1,A6-SEP,sanity,1.3074
+1,RA128 + A0,KV batched,1.0000
+1,RA128 + A0,KV single seq,1.0000
+1,RA128 + A0,MoE,1.0628
+1,RA128 + A0,Stage C mixed (regions),1.0266
+1,RA128 + A0,chunked,1.0000
+1,RA128 + A0,mixed decode,0.9167
+1,RA128 + A0,sanity,1.0000
+1,Oracle,KV batched,1.0286
+1,Oracle,KV single seq,1.1086
+1,Oracle,MoE,1.0307
+1,Oracle,Stage C mixed (regions),1.0118
+1,Oracle,chunked,1.0400
+1,Oracle,mixed decode,1.0264
+1,Oracle,sanity,1.3221
+16,A1P-32,KV batched,1.0022
+16,A1P-32,KV single seq,1.0213
+16,A1P-32,MoE,1.0041
+16,A1P-32,Stage C mixed (regions),1.0106
+16,A1P-32,chunked,0.9989
+16,A1P-32,mixed decode,1.0113
+16,A1P-32,sanity,1.0907
+16,A6,KV batched,0.9681
+16,A6,KV single seq,1.0211
+16,A6,MoE,0.9642
+16,A6,Stage C mixed (regions),1.0783
+16,A6,chunked,1.0602
+16,A6,mixed decode,1.0463
+16,A6,sanity,1.1579
+16,A6-SEP,KV batched,0.9681
+16,A6-SEP,KV single seq,1.0211
+16,A6-SEP,MoE,0.9642
+16,A6-SEP,Stage C mixed (regions),1.1075
+16,A6-SEP,chunked,1.0602
+16,A6-SEP,mixed decode,1.0476
+16,A6-SEP,sanity,1.1579
+16,LA-R2 + A6-SEP,KV batched,0.9681
+16,LA-R2 + A6-SEP,KV single seq,1.0211
+16,LA-R2 + A6-SEP,MoE,0.9642
+16,LA-R2 + A6-SEP,Stage C mixed (regions),1.1869
+16,LA-R2 + A6-SEP,chunked,1.0602
+16,LA-R2 + A6-SEP,mixed decode,1.0476
+16,LA-R2 + A6-SEP,sanity,1.1579
+16,Oracle,KV batched,1.0551
+16,Oracle,KV single seq,1.0280
+16,Oracle,MoE,1.0725
+16,Oracle,Stage C mixed (regions),1.2909
+16,Oracle,chunked,1.1002
+16,Oracle,mixed decode,1.1497
+16,Oracle,sanity,1.2061

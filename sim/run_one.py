@@ -156,8 +156,8 @@ def make_policy(name, stats_path="", wrows="", log_path="", arr_out="", arr_in="
             decide, rest = DECIDE[rest[0]], rest[1:]
         caps = rest.lstrip("_")
         lo, hi = (4, 16) if not caps else map(int, caps.split("_"))
-        if region != "shared" and not wrows:
-            raise SystemExit("region training modes need a trace with weight regions in its meta")
+        if not wrows:  # no weight regions in the trace: every row is KV, the same as shared
+            region = "shared"
         return ramulator.row_policy.PredCAP(mode=mode, cap_lo=lo, cap_hi=hi, decide=decide,
                                             region_mode=region, weight_rows=wrows if region != "shared" else "",
                                             stats_path=stats_path, log_path=log_path)

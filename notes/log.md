@@ -1941,3 +1941,53 @@ request buffered, so prediction barely matters), A6 1.051; pure: A1N 1.056, A3N 
   outcome predictor; that points to Stage C (region / stream information).
 - Note: results.csv here has no pol_loop_cap column (file older than the column; sweep keeps
   the existing header).
+
+## 2026-12-24 — Stage A (C4a) and Stage B (C4b)
+
+**Stage A** (`configs/c4a_1ch.yaml`, `c4a_16ch_kvx.yaml`, `c4a_16ch_kvp.yaml`; results
+`results/partC_row_predictors/c4a_stageA_policies/`; 2,214 jobs, 0 failed, 00:44-01:10). Core set
+CAP4, A0, A1-32, A1P-32, A6, A7, A7N, Oracle, OraclePRE on the reference mapping (KVX128 at 1 ch,
+LA at 16 ch), 41 traces, seeds 33-35. Summary `analysis/c4ab_summary.py` (c4a_summary.csv,
+c4a_by_class.csv, c4a_per_trace.csv). Geomean bandwidth vs A0 (traces >= 3% better / worse):
+
+| policy | 1 ch | 16 ch |
+|---|---|---|
+| CAP4 | 0.951 (7 / 9) | 0.984 (2 / 4) |
+| A1-32 | 1.024 (10 / 0) | 1.010 (2 / 0) |
+| **A1P-32** | **1.024 (10 / 0)** | **1.012 (2 / 0)** |
+| A6 | **1.037** (13 / 0) | 1.014 (13 / **10**) |
+| A7 | 1.019 (8 / 0) | 1.004 (2 / 1) |
+| A7N | 1.019 (7 / 0) | 1.001 (1 / 1) |
+| headroom (oracle) | 1.051 | 1.090 |
+
+- **A1P-32 is the safe winner**: never loses 3% on any trace at either channel count. Its gain
+  comes from cap 32 (KV single seq +9.8% at 1 ch, a0_seq +18%) and the cap floor (chunked +3%).
+- **A6 is high variance.** 1 ch: its extra over A1P is almost all a0_rand (1.448: it learns run
+  length 1, which no ladder policy can do). 16 ch: +16% on mixed decode / overlap traces, but
+  -8 to -16% on batched KV and MoE drift (a4_e8k2_t16_dr02 0.843): the arrival run length it
+  learns is unstable when many streams interleave.
+- **A7 / A7N do not beat A1.** Peek vs pure: < 0.5%.
+- **Headroom is larger at 16 ch** (9.0%; mixed decode step 15-16%, chunked 9.8%) than at 1 ch
+  (5.1%). A1P captures ~half of it at 1 ch and ~1/8 at 16 ch.
+
+**Stage B** (`sim/c4b_queue.py` picked A6 and A1P-32 by the pre-declared rule: Stage A geomean
+1.0258 / 1.0184; `configs/c4b_1ch.yaml`, `c4b_16ch.yaml`; results
+`results/partC_row_predictors/c4b_stageB_mappings/`; 4,428 jobs, 0 failed, done 02:48).
+Geomean vs A0 on the same mapping:
+
+| policy | 1 ch MOP4CLXOR | 1 ch prior-art hash | 1 ch RoBaRaCoCh | 16 ch MOP4CLXOR | 16 ch prior-art | 16 ch RoBaRaCoCh |
+|---|---|---|---|---|---|---|
+| CAP4 | 1.021 | 1.024 | 0.560 | 1.005 | 1.006 | 0.870 |
+| A1P-32 | 1.021 | 1.026 | 1.303 | 1.006 | 1.006 | 1.057 |
+| A6 | 1.081 | 1.111 | 1.315 | 1.063 | 1.066 | 0.977 |
+| headroom | 1.094 | 1.130 | 1.322 | 1.135 | 1.148 | 1.212 |
+
+Vs the reference design (KVX128 / LA + A0), the best other combination is prior-art hash + A6:
+0.995 at 1 ch and 0.726 at 16 ch; RoBaRaCoCh stays at 0.45-0.49.
+
+- **The policy gain transfers to other mappings** (and is larger there, as those mappings leave
+  more row locality to the policy), but **the mapping dominates**: no policy on another mapping
+  reaches the reference at 16 ch (best 0.726). KVX128 / LA stays the design; the policy adds on top.
+- A6 again high variance (RoBaRaCoCh 16 ch 0.977).
+- Next: freeze candidates for Stage D after Stage C. Stage C (regions) is the main open lever: the
+  16 ch headroom is concentrated in mixed decode steps (KV + weights).

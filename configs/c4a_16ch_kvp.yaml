@@ -1,0 +1,24 @@
+# C4a / Stage A: policies on the reference mapping (Part C, run plan v3 section 6).
+# Core set after the C3 gate (notes/log.md, 2026-12-24): CAP4, A0 (PA0), A1 with cap 32 (PA1_4_32,
+# decide legacy), A1 with queue peek (PA1P_4_32), A6 loop (PA6_4_32), A7 TAGE-style peek / pure
+# (PA7_4_32, PA7N_4_32), Oracle, OraclePRE. Dev seeds 33-35.
+# Reference mapping: KVX128 at 1 ch; LA at 16 ch = KVP128 on split per-head KV traces, KVX128
+# elsewhere (B4i). Configs: c4a_1ch (41 traces), c4a_16ch_kvx (35), c4a_16ch_kvp (6).
+# 9 policies x 41 traces x 2 channel counts x 3 seeds = 2,214 jobs.
+exp: c4a
+results_dir: partC_row_predictors/c4a_stageA_policies
+# This file: 16 channels, the 6 split per-head KV traces, KVP128 (LA rule).
+
+traces:
+  - {name: a2_b16_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: a2_b32_scattered_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 32, alloc: scattered, order: per_head, seq_len: 4096}}
+  - {name: a3_B16_per_head_i256, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 16, interleave_bytes: 256}}
+  - {name: a3_B64_per_head, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 64}}
+  - {name: a3_B16_per_head_i256_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 16, interleave_bytes: 256, drift: 0.02}}
+  - {name: a3_B64_per_head_dr02, pattern: kv, params: {n: 1000000, footprint: 256M, block_size: 16, alloc: scattered, order: per_head, seq_len: 256, batch: 64, drift: 0.02}}
+
+seeds: [33, 34, 35]
+drams: [hbm3]
+channels: [16]
+mappers: [KVP128]
+policies: [ClosedCAP4, PA0, PA1_4_32, PA1P_4_32, PA6_4_32, PA7_4_32, PA7N_4_32, Oracle, OraclePRE]
